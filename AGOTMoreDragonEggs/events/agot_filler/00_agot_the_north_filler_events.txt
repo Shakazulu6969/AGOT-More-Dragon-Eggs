@@ -24,14 +24,16 @@ agot_filler_north.0001 = { # Encounter Wildling
 	}
 
 	right_portrait = {
-		character = scope:agot_filler_wildling_male
+		character = scope:agot_filler_wildling
 		animation = personality_callous
+		hide_info = yes
 	}
 
 	trigger = {
 		is_available = yes
 		is_at_war = no
 		effective_age >= 8
+		employs_court_position = court_physician_court_position
 		any_held_county = {
 			title_province = { geographical_region = world_westeros_the_north }
 		}
@@ -51,13 +53,11 @@ agot_filler_north.0001 = { # Encounter Wildling
 		create_character = {
 			location = root.capital_province
 			template = agot_wildling_character
-			save_scope_as = agot_filler_wildling_male
-			gender = root
+			save_scope_as = agot_filler_wildling
 		}
 	}
 
-	# With Wildlings, its kill or be killed...
-	option = {
+	option = { # With Wildlings, its kill or be killed...
 		name = agot_filler_north.0001.a
 		custom_tooltip = agot_filler_north.0001.a.tt
 		trigger = {
@@ -67,36 +67,40 @@ agot_filler_north.0001 = { # Encounter Wildling
 		configure_start_single_combat_effect = {
 			SC_INITIATOR = root
 			SC_ATTACKER = root
-			SC_DEFENDER = scope:agot_filler_wildling_male
+			SC_DEFENDER = scope:agot_filler_wildling
 			FATALITY = always
 			FIXED = no
 			LOCALE = terrain_scope
 			OUTPUT_EVENT = single_combat.1006
 			INVALIDATION_EVENT = single_combat.1006
 		}
-		#remove_variable = duel_encounter
+		stress_impact = {
+			base = minor_stress_impact_gain
+			sadistic = minor_stress_impact_loss
+		}
 	}
 
-	# The Wildlings are just like us!
-	option = {
+	option = { # The Wildlings are just like us!
 		name = agot_filler_north.0001.b
 		custom_tooltip = agot_filler_north.0001.b.tt
 		trigger = {
 			is_ai = no
-			has_trait = compassionate
 			NOR = {
 				has_trait = callous
 				has_trait = paranoid
 			}
 		}
-		trait = compassionate
 		trigger_event = {
 			id = agot_filler_north.0002
 		}
+		stress_impact = {
+			base = minor_stress_impact_loss
+			compassionate = major_stress_impact_loss
+			sadistic = major_stress_impact_gain
+		}
 	}
 
-		# Try to hide
-	option = {
+	option = { # Try to hide
 		name = agot_filler_north.0001.c
 		custom_tooltip = agot_filler_north.0001.c.tt
 		add_prestige = miniscule_prestige_loss
@@ -126,12 +130,16 @@ agot_filler_north.0001 = { # Encounter Wildling
 				add_trait = paranoid
 			}
 		}
+		stress_impact = {
+			base = medium_stress_impact_gain
+			brave = major_stress_impact_gain
+			craven = major_stress_impact_loss
+		}
 
 	}
 }
 
-# Show compassion to the Wildling
-agot_filler_north.0002 = {
+agot_filler_north.0002 = { # Show compassion to the Wildling
 	type = character_event
 	title = agot_filler_north.0002.t
 	desc = agot_filler_north.0002.desc
@@ -146,14 +154,14 @@ agot_filler_north.0002 = {
 	}
 
 	right_portrait = {
-		character = scope:agot_filler_wildling_male
+		character = scope:agot_filler_wildling
 		animation = admiration
 	}
 
 	option = {
 		name = agot_filler_north.0002.a
 
-		scope:agot_filler_wildling_male = {
+		scope:agot_filler_wildling = {
 			set_character_faith = root.faith
 		}
 
@@ -161,7 +169,7 @@ agot_filler_north.0002 = {
 		add_character_modifier = {
 			modifier = agot_modifiers_invited_wildling_modifier
 			years = 5 }
-		add_courtier = scope:agot_filler_wildling_male
+		add_courtier = scope:agot_filler_wildling
 	}
 }
 
@@ -797,9 +805,9 @@ agot_filler_north.0031 = {
 
 	#compensate the farmer for the destroyed crops
 	option = {
-	   name = agot_filler_north.0031.a
-	   remove_short_term_gold = minor_gold_value
-	   stress_impact = {
+		name = agot_filler_north.0031.a
+		remove_short_term_gold = minor_gold_value
+		stress_impact = {
 			 greedy = minor_stress_impact_gain
 			generous = medium_stress_impact_loss
 		}
@@ -1015,8 +1023,8 @@ agot_filler_north.0033 = {
 
 	#such a nice tree
 	option = {
-	   name = agot_filler_north.0033.a
-	   add_stress = minor_stress_loss
+		name = agot_filler_north.0033.a
+		add_stress = minor_stress_loss
 	}
 
 	#glad the tree is safe
@@ -1087,15 +1095,15 @@ agot_filler_north.0034 = {
 	}
 
 	option = {
-	   name = agot_filler_north.0034.a
-	   add_character_modifier = {
-		   modifier = agot_filler_hunting_boom
-		   years = 5
-	   }
-	   stress_impact = {
-		just = minor_stress_impact_loss
-		#lifestyle_hunter = medium_stress_impact_loss
-	  }
+		name = agot_filler_north.0034.a
+		add_character_modifier = {
+			modifier = agot_filler_hunting_boom
+			years = 5
+		}
+		stress_impact = {
+			just = minor_stress_impact_loss
+			#lifestyle_hunter = medium_stress_impact_loss
+		}
 	}
 
 	option = {
@@ -1179,10 +1187,10 @@ agot_filler_north.0035 = {
 
 	#Only let the most experienced gardeners do it.
 	option = {
-	   name = agot_filler_north.0035.a
-	   stress_impact = {
-		lifestyle_gardener = minor_stress_impact_loss
-	  }
+		name = agot_filler_north.0035.a
+		stress_impact = {
+			lifestyle_gardener = minor_stress_impact_loss
+		}
 	}
 
 	#Okay, what can go wrong?
@@ -1199,12 +1207,12 @@ agot_filler_north.0035 = {
 			chance = 33
 			add_character_modifier = {
 				years = 10
-				modifier = agot_filler_embarassing_godswood
+				modifier = agot_filler_embarrassing_godswood
 			}
 		}
 		stress_impact = {
-		 paranoid = medium_stress_impact_gain
-	   }
+			paranoid = medium_stress_impact_gain
+		}
 	 }
 
 	#No - I don't want to risk it. The Heart Tree is too sacred.
@@ -1215,9 +1223,9 @@ agot_filler_north.0035 = {
 			add_piety = 10
 		}
 		stress_impact = {
-		 lifestyle_gardener = miniscule_stress_impact_loss
-		 zealous = miniscule_stress_impact_loss
-	   }
+			lifestyle_gardener = miniscule_stress_impact_loss
+			zealous = miniscule_stress_impact_loss
+		}
 	 }
 
 	#No, I'll do it myself!
@@ -1228,21 +1236,21 @@ agot_filler_north.0035 = {
 		}
 		trait = lifestyle_gardener
 		stress_impact = {
-		 lifestyle_gardener = medium_stress_impact_loss
-	   }
-	   random = {
+			lifestyle_gardener = medium_stress_impact_loss
+		}
+		random = {
 			chance = 66
 			add_character_modifier = {
-			years = 10
-			modifier = agot_filler_magnificent_godswood
-				}
+				years = 10
+				modifier = agot_filler_magnificent_godswood
+			}
 		}
 		random = {
 			chance = 5
 			add_character_modifier = {
 				years = 10
-				modifier = agot_filler_embarassing_godswood
-				}
+				modifier = agot_filler_embarrassing_godswood
+			}
 		}
 	 }
 }
@@ -1302,7 +1310,7 @@ agot_filler_north.0036 = {
 
 	#Relax, sitdown, and enjoy a nice day.
 	option = {
-	   name = agot_filler_north.0036.a
+		name = agot_filler_north.0036.a
 		add_stress = minor_stress_loss
 	}
 
@@ -1329,8 +1337,8 @@ agot_filler_north.0036 = {
 			}
 		}
 		stress_impact = {
-		 gregarious = minor_stress_impact_loss
-	   }
+			gregarious = minor_stress_impact_loss
+		}
 	 }
 
 	#No, no, STOP THEM! NO FUN IN MY DOMAIN!
@@ -1341,9 +1349,9 @@ agot_filler_north.0036 = {
 			modifier = agot_filler_disrupted_local_activities
 		}
 		stress_impact = {
-		 gregarious = massive_stress_impact_gain
-	   }
-	 }
+			gregarious = massive_stress_impact_gain
+		}
+	}
 }
 
 #########################################
@@ -1392,11 +1400,11 @@ agot_filler_north.0037 = {
 	}
 
 	option = {
-	   name = agot_filler_north.0037.a
-	   add_learning_skill = 2
-	   stress_impact = {
+		name = agot_filler_north.0037.a
+		add_learning_skill = 2
+		stress_impact = {
 			scholar = minor_stress_impact_loss
-		  }
+		}
 	}
 
 	option = {
@@ -1447,10 +1455,10 @@ agot_filler_north.0038 = {
 		}
 		culture = {
 			NOT = {
-				has_cultural_tradition = agot_tradition_skagosi
+				has_cultural_tradition = tradition_agot_stoneborn
 			}
 		}
-		NOT = {
+		NOR = {
 			has_title = title:c_dreggan_arer
 			has_title = title:c_drihisesk
 			has_title = title:c_molksyr
@@ -1479,8 +1487,8 @@ agot_filler_north.0038 = {
 
 	#sounds interesting, I'd like to see it one day.
 	option = {
-	   name = agot_filler_north.0038.a
-	   stress_impact = {
+		name = agot_filler_north.0038.a
+		stress_impact = {
 			brave = minor_stress_impact_loss
 			craven = medium_stress_impact_gain
 		}
@@ -1583,12 +1591,12 @@ agot_filler_north.0039 = {
 
 	#What have you caught so far?
 	option = {
-	   name = agot_filler_north.0039.a
-	   add_character_modifier = {
+		name = agot_filler_north.0039.a
+		add_character_modifier = {
 			modifier = agot_filler_rubbing_elbows_with_smallfolk
 			days = 60
-	   }
-	   stress_impact = {
+		}
+		stress_impact = {
 			gregarious = medium_stress_impact_loss
 			generous = minor_stress_impact_loss
 			arrogant = medium_stress_impact_gain
@@ -1678,12 +1686,12 @@ agot_filler_north.0040 = {
 
 	#AHHHH!
 	option = {
-	   name = agot_filler_north.0040.a
-	   add_prestige = miniscule_prestige_loss
-	   stress_impact = {
+		name = agot_filler_north.0040.a
+		add_prestige = miniscule_prestige_loss
+		stress_impact = {
 			gregarious = miniscule_stress_impact_loss
 			arrogant = minor_stress_impact_gain
-		  }
+		}
 	}
 
 	#RUN AWAY! ALL THE WAY HOME!
@@ -1779,10 +1787,10 @@ agot_filler_north.0041 = {
 
 	#Help, someone help!
 	option = {
-	   name = agot_filler_north.0041.a
-	   random = {
-		   chance = 75
-		   send_interface_toast = {
+		name = agot_filler_north.0041.a
+		random = {
+			chance = 75
+			send_interface_toast = {
 				title = agot_filler_north.0041.drowning.toast.title
 				left_icon = root
 				root = {
@@ -1796,13 +1804,12 @@ agot_filler_north.0041 = {
 		random = {
 			chance = 25
 			send_interface_toast = {
-				 title = agot_filler_north.0041.drowning.toast.alternate.title
-				 left_icon = root
-				 increase_wounds_no_death_effect = {
-					 REASON = FALL
-				 }
-
-			  }
+				title = agot_filler_north.0041.drowning.toast.alternate.title
+				left_icon = root
+				increase_wounds_no_death_effect = {
+					REASON = FALL
+				}
+			}
 		}
 		if = {
 			limit = { is_alive = yes }
@@ -2249,7 +2256,7 @@ agot_filler_north.0051 = { #zombie event
 					trigger_event = agot_filler_north.0045
 				}
 				70 = {
-				trigger_event = agot_filler_north.0048
+					trigger_event = agot_filler_north.0048
 				}
 			}
 		}
@@ -2516,11 +2523,11 @@ agot_filler_north.0054 = { #End - Same as first to keep from creating new char
 				add_piety = medium_piety_gain
 				if = {
 					limit = {
-					number_of_personality_traits < personality_trait_limit
-					NOT = {
-						has_trait = just
+						number_of_personality_traits < personality_trait_limit
+						NOT = {
+							has_trait = just
+						}
 					}
-				}
 					random = {
 						chance = 10
 						add_trait = just
@@ -2805,7 +2812,7 @@ agot_filler_north.0062 = { #Start of chain
 		custom_tooltip = agot_filler_north.0062.a.tt
 		trigger = {
 			NOT = {
-			has_trait = drunkard
+				has_trait = drunkard
 			}
 		}
 		hidden_effect = {
@@ -3668,6 +3675,10 @@ agot_filler_north.0082 = { #Start of chain
 	option = { #- send to wall
 		name = agot_filler_north.0082.d
 		custom_tooltip = agot_filler_north.0082.d.tt
+		trigger = {
+			scope:heroic_poacher = { agot_valid_potential_nw_member = yes }
+		}
+
 		agot_send_to_nightswatch_effect = { ACTOR = root NIGHTSWATCH_CANDIDATE = scope:heroic_poacher }
 
 		reverse_add_opinion = {
@@ -3747,7 +3758,7 @@ agot_filler_north.0084 = { #Start
 	option = { #climb out
 		name = agot_filler_north.0084.a
 		custom_tooltip = agot_filler_north.0084.a.tt
-			random_list = {
+		random_list = {
 			50 = {
 				add_prestige = minor_prestige_gain
 				trigger_event = agot_filler_north.0085 #successful climb out
@@ -4045,12 +4056,12 @@ agot_filler_north.0091 = { #find body
 				add_gold = 100
 				if = {
 					limit = {
-					number_of_personality_traits < personality_trait_limit
+						number_of_personality_traits < personality_trait_limit
 						NOT = {
-						has_trait = brave
+							has_trait = brave
 						}
 					}
-				add_trait = greedy
+					add_trait = greedy
 				}
 			}
 		}
@@ -4957,7 +4968,7 @@ agot_filler_north.0111 = { #worg - wildling
 	}
 
 	option = { #watch the herd tonight
-	trigger = { martial <= 8 }
+		trigger = { martial <= 8 }
 		name = agot_filler_north.0111.a
 		trigger_event= agot_filler_north.0112
 	}
@@ -4966,8 +4977,7 @@ agot_filler_north.0111 = { #worg - wildling
 		name = agot_filler_north.0111.b
 		trigger = { martial >= 9 }
 		trigger_event= agot_filler_north.0113
-
-		}
+	}
 
 	option = { #turn down hunt
 		name = agot_filler_north.0111.c
@@ -5176,8 +5186,8 @@ agot_filler_north.0114 = { #Start
 		custom_tooltip = agot_filler_north.0114.c.tt
 		trigger = {
 			OR = {
-			has_trait = callous
-			has_trait = wrathful
+				has_trait = callous
+				has_trait = wrathful
 			}
 		}
 		trigger_event = agot_filler_north.0116
@@ -5193,9 +5203,9 @@ agot_filler_north.0114 = { #Start
 						number_of_personality_traits < personality_trait_limit
 						NOT = {
 							has_trait = brave
+						}
 					}
-				}
-				add_trait = craven
+					add_trait = craven
 				}
 				add_prestige = minor_prestige_loss
 			}
@@ -5592,10 +5602,10 @@ agot_filler_north.0121 = { #play joke
 						limit = {
 							number_of_personality_traits < personality_trait_limit
 							NOT = {
-							has_trait = brave
+								has_trait = brave
 							}
 						}
-					add_trait = deceitful
+						add_trait = deceitful
 					}
 				}
 			}
@@ -5687,28 +5697,26 @@ agot_filler_north.0123 = { #marshall games
 	option = {
 		name = agot_filler_north.0123.a
 		hidden_effect = {
-		duel = {
-			skill = martial
-			target = cp:councillor_marshal
-
-			50 = {
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = 3.5
-					min = -49
+			duel = {
+				skill = martial
+				target = cp:councillor_marshal
+				50 = {
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					trigger_event = agot_filler_north.0126
 				}
-				trigger_event = agot_filler_north.0126
-			}
-			50 = { #failure
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = -3.5
-					min = -49
+				50 = { #failure
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					trigger_event = agot_filler_north.0127
 				}
-
-				trigger_event = agot_filler_north.0127
 			}
-		}
 		}
 	}
 	after = {
@@ -5853,9 +5861,6 @@ agot_filler_north.0128 = {
 		dynasty = dynasty:dynn_Stark
 	}
 
-	immediate = {
-	}
-
 	option = {
 		name = agot_filler_north.0128.a
 		if = { 
@@ -5885,6 +5890,7 @@ agot_filler_north.0128 = {
 						trigger_event = agot_filler_north.0129
 					}
 					1 = {
+						trigger = { game_start_date > 8129.6.1 }
 						modifier = {
 							factor = 0
 							has_global_variable = winterfell_dragon_egg_found
@@ -5927,6 +5933,7 @@ agot_filler_north.0128 = {
 						trigger_event = agot_filler_north.0129
 					}
 					1 = {
+						trigger = { game_start_date > 8129.6.1 }
 						modifier = {
 							factor = 0
 							has_global_variable = winterfell_dragon_egg_found
@@ -5937,7 +5944,6 @@ agot_filler_north.0128 = {
 				}
 			}
 		}
-		else = { }
 	}
 
 	option = {
@@ -6550,7 +6556,7 @@ agot_filler_north.0150 = {
 		has_title = title:c_winterfell
 		NOT = { has_global_variable = winterfell_dragon_egg_found }
 		any_child = {
-			is_character_stark_7 = yes
+			has_character_flag = is_Stark_7
 			is_adult = no
 			age > 5
 		}
@@ -6559,7 +6565,7 @@ agot_filler_north.0150 = {
 	immediate = {
 		random_child = {
 			limit = {
-				is_character_stark_7 = yes
+				has_character_flag = is_Stark_7
 			}
 			save_scope_as = jon_snow
 		}

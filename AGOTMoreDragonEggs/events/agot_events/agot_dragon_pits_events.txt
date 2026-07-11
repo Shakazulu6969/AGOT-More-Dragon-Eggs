@@ -105,7 +105,7 @@ agot_dragon_pits.0001 = {
 			if = {
 				limit = {
 					amenity_level = {
-						type = agot_dragonpit_amenities
+						target = agot_dragonpit_amenities
 						value < 3
 					}
 				}
@@ -591,7 +591,7 @@ agot_dragon_pits.1200 = {
 					}
 					modifier = {
 						add = 10
-						knows_language = language_valyrian
+						knows_language = language_agot_valyrian
 					}
 					modifier = {
 						add = {
@@ -637,7 +637,7 @@ agot_dragon_pits.1200 = {
 					}
 					scope:wild_dragon = {
 						agot_set_as_owned_dragon = { OWNER = root DRAGON = scope:wild_dragon}
-						agot_send_to_dragonpit = { DRAGON = scope:wild_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragon_pit_location }
+						agot_send_to_dragonpit_effect = { DRAGON = scope:wild_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragon_pit_location }
 					}
 				}
 				45 = {
@@ -663,17 +663,23 @@ agot_dragon_pits.1200 = {
 							random_list = {
 								60 = {
 									scope:head_dragonkeeper = {
-										death = {
-											death_reason = death_dragon_fire
-											killer = scope:wild_dragon
+										custom_tooltip = {
+											text = reason_death_dragon_burned_keeper
+											death = {
+												death_reason = death_dragon_fire
+												killer = scope:wild_dragon
+											}
 										}
 									}
 								}
 								40 = {
 									scope:head_dragonkeeper = {
-										death = {
-											death_reason = death_dragon_ate
-											killer = scope:wild_dragon
+										custom_tooltip = {
+											text = reason_death_dragon_ate_keeper
+											death = {
+												death_reason = death_dragon_ate
+												killer = scope:wild_dragon
+											}
 										}
 									}
 								}
@@ -692,7 +698,7 @@ agot_dragon_pits.1200 = {
 		set_variable = {
 			name = capture_cd
 			value = yes
-			days = capture_cd_val
+			days = capture_cd_val # MDE Modified
 		}
 		ai_chance = {
 			base = 100
@@ -730,7 +736,7 @@ agot_dragon_pits.1200 = {
 				}
 				modifier = {
 					add = 10
-					knows_language = language_valyrian
+					knows_language = language_agot_valyrian
 				}
 				modifier = {
 					add = scope:wild_dragon.temperament
@@ -755,7 +761,7 @@ agot_dragon_pits.1200 = {
 				}
 				scope:wild_dragon = {
 					agot_set_as_owned_dragon = { OWNER = root DRAGON = scope:wild_dragon}
-					agot_send_to_dragonpit = { DRAGON = scope:wild_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragon_pit_location }
+					agot_send_to_dragonpit_effect = { DRAGON = scope:wild_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragon_pit_location }
 				}
 
 			}
@@ -781,17 +787,23 @@ agot_dragon_pits.1200 = {
 					random_list = {
 						60 = {
 							root = {
-								death = {
-									death_reason = death_dragon_fire
-									killer = scope:wild_dragon
+								custom_tooltip = {
+									text = reason_death_dragon_burned
+									death = {
+										death_reason = death_dragon_fire
+										killer = scope:wild_dragon
+									}
 								}
 							}
 						}
 						40 = {
 							root = {
-								death = {
-									death_reason = death_dragon_ate
-									killer = scope:wild_dragon
+								custom_tooltip = {
+									text = reason_death_dragon_ate
+									death = {
+										death_reason = death_dragon_ate
+										killer = scope:wild_dragon
+									}
 								}
 							}
 						}
@@ -808,7 +820,7 @@ agot_dragon_pits.1200 = {
 		set_variable = {
 			name = capture_cd
 			value = yes
-			days = capture_cd_val
+			days = capture_cd_val # MDE Modified
 		}
 		ai_chance = {
 			base = 0
@@ -826,6 +838,7 @@ agot_dragon_pits.1200 = {
 				vassal_can_be_used_to_force_dragon_into_pit = yes
 				count > 0
 			}
+			NOT = { exists = var:si_selected_character }
 		}
 		trigger_event = agot_dragon_pits.1201
 		ai_chance = {
@@ -947,7 +960,7 @@ agot_dragon_pits.1201 = {
 							}
 							modifier = {
 								add = 10
-								knows_language = language_valyrian
+								knows_language = language_agot_valyrian
 							}
 							modifier = {
 								add = scope:wild_dragon.temperament
@@ -976,7 +989,7 @@ agot_dragon_pits.1201 = {
 							}
 							scope:wild_dragon = {
 								agot_set_as_owned_dragon = { OWNER = root DRAGON = scope:wild_dragon}
-								agot_send_to_dragonpit = { DRAGON = scope:wild_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragon_pit_location }
+								agot_send_to_dragonpit_effect = { DRAGON = scope:wild_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragon_pit_location }
 							}
 						}
 						55 = {
@@ -1067,7 +1080,7 @@ agot_dragon_pits.1201 = {
 		set_variable = {
 			name = capture_cd
 			value = yes
-			days = capture_cd_val
+			days = capture_cd_val # MDE Modified
 		}
 	}
 	# Actually, nevermind
@@ -1134,7 +1147,7 @@ agot_dragon_pits.1301 = {
 
 	option = {
 		name = agot_dragon_pits.1301.a
-		agot_send_to_dragonpit = { DRAGON = scope:baby_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragonpit_title }
+		agot_send_to_dragonpit_effect = { DRAGON = scope:baby_dragon DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:dragonpit_title }
 	}
 
 	option = {

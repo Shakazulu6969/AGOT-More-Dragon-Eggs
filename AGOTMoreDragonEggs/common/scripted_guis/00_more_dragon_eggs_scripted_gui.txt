@@ -44,6 +44,14 @@ mde_relation_check_host = {
 	}
 }
 
+mde_rider_has_dragon = {
+	scope = character
+	is_shown = {
+		is_alive = yes
+		has_variable = current_dragon
+	}
+}
+
 
 
 mde_relation_check_free = {
@@ -126,8 +134,7 @@ dp_rider_unpitted = {
 	}
 }
 
-dp_show_dragon_button = {
-	scope = character
+mde_show_dragon_button = {
 	
 	is_shown = {
 		OR = {
@@ -135,22 +142,46 @@ dp_show_dragon_button = {
 			has_game_rule = realm_affairs_extended_decisions_and_buttons
 		}
 		agot_dragon_population_extinct = no
+		has_variable = mde_dragon_button_toggle_on
 	}
 
 	effect = {
 		if = {
 			limit = {
-				NOT = { has_variable = dp_dragon_button_open }
+				NOT = { has_variable = mde_dragon_button_open }
 			}
 			selected_set_error_fixer = yes
 			trigger_event = more_dragon_eggs_events.0014
-			set_variable = dp_dragon_button_open
+			set_variable = mde_dragon_button_open
 		}
 	}
 }
 
-dp_show_egg_button = {
-	scope = character
+mde_show_dragon_button_enabled = {
+	is_shown = {
+		agot_dragon_population_extinct = no
+	}
+}
+
+mde_show_dragon_button_menu_toggle = {
+	is_shown = {
+		has_variable = mde_dragon_button_toggle_on
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = mde_dragon_button_toggle_on
+			}
+			remove_variable = mde_dragon_button_toggle_on
+		}
+		else = {
+			set_variable = mde_dragon_button_toggle_on
+		}
+	}
+}
+
+mde_show_egg_button = {
 	
 	is_shown = {
 		OR = {
@@ -161,22 +192,49 @@ dp_show_egg_button = {
 			has_variable = dragon_egg
 			count > 0
 		}
+		has_variable = mde_egg_button_toggle_on
 	}
 
 	effect = {
 		if = {
 			limit = {
-				NOT = { has_variable = dp_egg_button_open }
+				NOT = { has_variable = mde_egg_button_open }
 			}
 			trigger_event = agot_dragon_maintenance.0802
-			set_variable = dp_egg_button_open
+			set_variable = mde_egg_button_open
 		}
 		
 	}
 }
 
-dp_show_dragonpit_button = {
-	scope = character
+mde_show_egg_button_enabled = {
+	is_shown = {
+		any_artifact = {
+			has_variable = dragon_egg
+			count > 0
+		}
+	}
+}
+
+mde_show_egg_button_menu_toggle = {
+	is_shown = {
+		has_variable = mde_egg_button_toggle_on
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = mde_egg_button_toggle_on
+			}
+			remove_variable = mde_egg_button_toggle_on
+		}
+		else = {
+			set_variable = mde_egg_button_toggle_on
+		}
+	}
+}
+
+mde_show_dragonpit_button = {
 	
 	is_shown = {
 		OR = {
@@ -185,22 +243,147 @@ dp_show_dragonpit_button = {
 		}
 		mde_live_dragonpits = yes
 		agot_has_an_active_dragonpit = yes
+		has_variable = mde_dragonpit_button_toggle_on
 	}
 
 	effect = {
 		if = {
 			limit = {
-				NOT = { has_variable = dp_dragonpit_button_open }
+				NOT = { has_variable = mde_dragonpit_button_open }
 			}
-			selected_set_error_fixer = yes
 			trigger_event = more_dragon_eggs_events.0015
-			set_variable = dp_dragonpit_button_open
+			set_variable = mde_dragonpit_button_open
 		}
 		
 	}
 }
 
-dp_has_dragon = {
+mde_show_dragonpit_button_enabled = {
+	is_shown = {
+		mde_live_dragonpits = yes
+		agot_has_an_active_dragonpit = yes
+	}
+}
+
+mde_show_dragonpit_button_menu_toggle = {
+	is_shown = {
+		has_variable = mde_dragonpit_button_toggle_on
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = mde_dragonpit_button_toggle_on
+			}
+			remove_variable = mde_dragonpit_button_toggle_on
+		}
+		else = {
+			set_variable = mde_dragonpit_button_toggle_on
+		}
+	}
+}
+
+mde_show_kingsguard_button = {
+	
+	is_shown = {
+		OR = {
+			has_game_rule = realm_affairs_extended_buttons
+			has_game_rule = realm_affairs_extended_decisions_and_buttons
+		}
+		exists = title:d_kingsguard.holder
+		has_variable = mde_kingsguard_button_toggle_on
+	}
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = mde_kingsguard_button_open }
+			}
+			trigger_event = mde_menu_events.0002
+			set_variable = mde_kingsguard_button_open
+		}
+		
+	}
+}
+
+mde_show_kingsguard_button_enabled = {
+	is_shown = {
+		exists = title:d_kingsguard.holder
+	}
+}
+
+mde_show_kingsguard_button_menu_toggle = {
+	is_shown = {
+		has_variable = mde_kingsguard_button_toggle_on
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = mde_kingsguard_button_toggle_on
+			}
+			remove_variable = mde_kingsguard_button_toggle_on
+		}
+		else = {
+			set_variable = mde_kingsguard_button_toggle_on
+		}
+	}
+}
+
+mde_show_valyrian_steel_button = {
+	
+	is_shown = {
+		OR = {
+			has_game_rule = realm_affairs_extended_buttons
+			has_game_rule = realm_affairs_extended_decisions_and_buttons
+		}
+		any_artifact = {
+			has_variable = valyrian_steel
+			count > 0
+		}
+		has_variable = mde_valyrian_steel_button_toggle_on
+	}
+
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = mde_valyrian_steel_button_open }
+			}
+			trigger_event = mde_menu_events.0003
+			set_variable = mde_valyrian_steel_button_open
+		}
+		
+	}
+}
+
+mde_show_valyrian_steel_button_enabled = {
+	is_shown = {
+		any_artifact = {
+			has_variable = valyrian_steel
+			count > 0
+		}
+	}
+}
+
+mde_show_valyrian_steel_button_menu_toggle = {
+	is_shown = {
+		has_variable = mde_valyrian_steel_button_toggle_on
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_variable = mde_valyrian_steel_button_toggle_on
+			}
+			remove_variable = mde_valyrian_steel_button_toggle_on
+		}
+		else = {
+			set_variable = mde_valyrian_steel_button_toggle_on
+		}
+	}
+}
+
+mde_has_dragon = {
 	scope = character
 	is_shown = {
 		is_alive = yes
@@ -210,7 +393,7 @@ dp_has_dragon = {
 	}
 }
 
-dp_dragon_is_owned = {
+mde_dragon_is_owned = {
 	scope = character
 	is_shown = {
 		is_alive = yes
@@ -309,6 +492,59 @@ mde_egg_has_embryo = {
 				save_scope_as = tempdragonparent
 			}
 			
+		}
+	}
+}
+
+mde_is_weapon = {
+	scope = artifact
+
+	is_shown = {
+		scope:valyrian_steel = {
+			OR = {
+				artifact_type = sword
+				artifact_type = hammer
+				artifact_type = spear
+				artifact_type = axe
+				artifact_type = mace
+				artifact_type = dagger
+			}
+		}
+	}
+}
+
+mde_send_to_dragonpit_sgui = {
+	scope = character
+    is_shown = {
+        scope:owner = {
+            allow_moving_of_dragon_trigger = { DRAGON = prev }
+        }
+    }
+	is_valid = {
+		scope:owner = {
+			NOT = {
+				has_variable = mde_dragonpit_button_open
+			}
+		}
+	}
+	effect = {
+		root = {
+			save_scope_as = button_selected_dragon
+		}
+		scope:owner = {
+			set_variable = mde_dragonpit_button_open
+			trigger_event = more_dragon_eggs_events.0008
+		}
+	}
+}
+
+mde_button_spacer_for_hud_skins = {
+	scope = character
+	is_shown = {
+		OR = {
+			government_has_flag = government_is_nomadic
+			culture = { has_cultural_pillar = heritage_hyrkoonan }
+			culture = { has_cultural_pillar = heritage_valyrian }
 		}
 	}
 }

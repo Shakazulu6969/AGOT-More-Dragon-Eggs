@@ -1,0 +1,65 @@
+﻿mde_dragon_portrait_size_zero = {
+	scope = character
+	is_shown = {
+		is_alive = yes
+		OR = {
+			has_variable = show_dragon_portrait
+			has_global_variable = global_show_dragon_portrait
+		}
+		any_relation = {
+			type = agot_dragon
+			is_alive = yes
+			dragon_size <= 10
+		}
+	}
+}
+
+mde_dragon_portrait_size_one = {
+	scope = character
+	is_shown = {
+		is_alive = yes
+		OR = {
+			has_variable = show_dragon_portrait
+			has_global_variable = global_show_dragon_portrait
+		}
+		any_relation = {
+			type = agot_dragon
+			is_alive = yes
+			dragon_size > 10
+			dragon_size <= 18
+		}
+	}
+}
+
+mde_dragon_portrait_size_two = {
+	scope = character
+	is_shown = {
+		is_alive = yes
+		OR = {
+			has_variable = show_dragon_portrait
+			has_global_variable = global_show_dragon_portrait
+		}
+		any_relation = {
+			type = agot_dragon
+			is_alive = yes
+			dragon_size > 18
+			dragon_size <= 149
+		}
+	}
+}
+
+mde_dragon_portrait_size_three = {
+	scope = character
+	is_shown = {
+		is_alive = yes
+		OR = {
+			has_variable = show_dragon_portrait
+			has_global_variable = global_show_dragon_portrait
+		}
+		any_relation = {
+			type = agot_dragon
+			is_alive = yes
+			dragon_size > 150
+		}
+	}
+}

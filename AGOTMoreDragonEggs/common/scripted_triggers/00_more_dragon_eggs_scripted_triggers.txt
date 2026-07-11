@@ -55,6 +55,7 @@ allow_moving_of_dragon_trigger = {
                     is_alive = yes
                     is_ai = yes
                     house ?= scope:naming_parent.house
+                    target_is_liege_or_above = scope:naming_parent
                 }
             }
         }
@@ -245,7 +246,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:vermithor #The egg is the right egg
             }
             scope:child = {
-                is_character_targaryen_35 = yes
+                has_character_flag = is_Targaryen_35
             }
         }
         AND = {
@@ -253,7 +254,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:silverwing
             }
             scope:child = {
-                is_character_targaryen_36 = yes
+               has_character_flag = is_Targaryen_36
             }
         }
         AND = {
@@ -261,7 +262,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:caraxes
             }
             scope:child = {
-                is_character_targaryen_45 = yes
+                has_character_flag = is_Targaryen_45
             }
         }
         AND = {
@@ -269,7 +270,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:vermax
             }
             scope:child = {
-                is_character_targaryen_75 = yes
+                has_character_flag = is_Targaryen_75
             }
         }
         AND = {
@@ -277,7 +278,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:arrax
             }
             scope:child = {
-                is_character_targaryen_76 = yes
+                has_character_flag = is_Targaryen_76
             }
         }
         AND = {
@@ -285,7 +286,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:tyraxes
             }
             scope:child = {
-                is_character_targaryen_77 = yes
+                has_character_flag = is_Targaryen_77
             }
         }
         AND = {
@@ -293,7 +294,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:stormcloud
             }
             scope:child = {
-                is_character_targaryen_78 = yes
+                has_character_flag = is_Targaryen_78
             }
         }
         AND = {
@@ -301,7 +302,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:moondancer
             }
             scope:child = {
-                is_character_targaryen_69 = yes
+                has_character_flag = is_Targaryen_69
             }
         }
         AND = {
@@ -309,7 +310,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:laena_1
             }
             scope:child = {
-                is_character_targaryen_70 = yes
+                has_character_flag = is_Velaryon_51
             }
         }
         AND = {
@@ -317,7 +318,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:morning
             }
             scope:child = {
-                is_character_targaryen_70 = yes
+                has_character_flag = is_Targaryen_70
             }
         }
         AND = {
@@ -325,7 +326,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:morghul
             }
             scope:child = {
-                is_character_targaryen_71 = yes
+                has_character_flag = is_Targaryen_71
             }
         }
         AND = {
@@ -333,7 +334,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:shrykos
             }
             scope:child = {
-                is_character_targaryen_72 = yes
+                has_character_flag = is_Targaryen_72
             }
         }
         AND = {
@@ -341,7 +342,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:nightfyre
             }
             scope:child = {
-                is_character_targaryen_74 = yes
+                has_character_flag = is_Targaryen_74
             }
         }
         AND = {
@@ -349,7 +350,7 @@ is_canon_cradle_egg = {
                 var:dragon_embryo = flag:drogon
             }
             scope:child = {
-                is_character_targaryen_9 = yes
+                has_character_flag = is_Targaryen_9
             }
         }
     }
@@ -367,10 +368,10 @@ cradler_is_valid = {
             scope:actor = { 
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_35 = yes
+                        has_character_flag = is_Targaryen_35
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_35 = yes
+                        has_character_flag = is_Targaryen_35
                     }
                 }
             }
@@ -391,10 +392,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_36 = yes
+                        has_character_flag = is_Targaryen_36
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_36 = yes
+                        has_character_flag = is_Targaryen_36
                     }
                 }
             }
@@ -415,10 +416,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_45 = yes
+                        has_character_flag = is_Targaryen_45
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_45 = yes
+                        has_character_flag = is_Targaryen_45
                     }
                 }
             }
@@ -439,10 +440,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_75 = yes
+                        has_character_flag = is_Targaryen_75
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_75 = yes
+                        has_character_flag = is_Targaryen_75
                     }
                 }
             }
@@ -463,10 +464,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_76 = yes
+                       has_character_flag = is_Targaryen_76
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_76 = yes
+                        has_character_flag = is_Targaryen_76
                     }
                 }
             }
@@ -487,10 +488,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_77 = yes
+                        has_character_flag = is_Targaryen_77
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_77 = yes
+                        has_character_flag = is_Targaryen_77
                     }
                 }
             }
@@ -511,10 +512,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_78 = yes
+                        has_character_flag = is_Targaryen_78
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_78 = yes
+                        has_character_flag = is_Targaryen_78
                     }
                 }
             }
@@ -535,10 +536,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_69 = yes
+                        has_character_flag = is_Targaryen_69
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_69 = yes
+                        has_character_flag = is_Targaryen_69
                     }
                 }
             }
@@ -552,17 +553,17 @@ cradler_is_valid = {
             }
             current_year =< 8121
         }
-        AND = { # Rhaena / Wrymling
+        AND = { # Laena / Wrymling
             scope:egg = {
                 var:dragon_embryo = flag:laena_1
             }
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_70 = yes
+                        has_character_flag = is_Velaryon_51
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_70 = yes
+                        has_character_flag = is_Velaryon_51
                     }
                 }
             }
@@ -575,10 +576,10 @@ cradler_is_valid = {
             scope:actor = {
                 OR = {
                     any_dynasty_member = {
-                        is_character_targaryen_70 = yes
+                        has_character_flag = is_Targaryen_70
                     }
                     any_close_or_extended_family_member = {
-                        is_character_targaryen_70 = yes
+                        has_character_flag = is_Targaryen_70
                     }
                 }
             }
@@ -600,10 +601,10 @@ cradler_is_valid = {
         scope:actor = {
             OR = {
                 any_dynasty_member = {
-                    is_character_targaryen_72 = yes
+                    has_character_flag = is_Targaryen_72
                 }
                 any_close_or_extended_family_member = {
-                    is_character_targaryen_72 = yes
+                    has_character_flag = is_Targaryen_72
                 }
             }
         }
@@ -624,10 +625,10 @@ cradler_is_valid = {
         scope:actor = {
             OR = {
                 any_dynasty_member = {
-                    is_character_targaryen_71 = yes
+                    has_character_flag = is_Targaryen_71
                 }
                 any_close_or_extended_family_member = {
-                    is_character_targaryen_71 = yes
+                    has_character_flag = is_Targaryen_71
                 }
             }
         }
@@ -648,10 +649,10 @@ cradler_is_valid = {
         scope:actor = {
             OR = {
                 any_dynasty_member = {
-                    is_character_targaryen_74 = yes
+                    has_character_flag = is_Targaryen_74
                 }
                 any_close_or_extended_family_member = {
-                    is_character_targaryen_74 = yes
+                    has_character_flag = is_Targaryen_74
                 }
             }
         }
@@ -672,10 +673,10 @@ cradler_is_valid = {
         scope:actor = {
             OR = {
                 any_dynasty_member = {
-                    is_character_targaryen_9 = yes
+                    has_character_flag = is_Targaryen_9
                 }
                 any_close_or_extended_family_member = {
-                    is_character_targaryen_9 = yes
+                    has_character_flag = is_Targaryen_9
                 }
             }
         }
@@ -689,4 +690,119 @@ cradler_is_valid = {
         }
         current_year =< 8140
     }
+}
+
+is_blocked_for_canon_clutch = {
+	$DRAGON$ = { save_temporary_scope_as = canon_dragon }
+	OR = {
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_nessarion = yes
+			}
+			current_date < 7934
+		}
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_morning = yes
+			}
+			current_date < 8151
+		}
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_vhagar = yes
+			}
+			OR = {
+				AND = {
+					has_game_rule = canon_dragon_egg_clutch_spawns_all
+					current_date < 8140
+				}
+				AND = {
+					has_game_rule = canon_dragon_egg_clutch_spawns_canon_only
+					current_date < 8037
+				}
+			}
+		}
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_syrax = yes
+			}
+			current_date < 8127
+		}
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_silverwing = yes
+			}
+			OR = {
+				AND = {
+					has_game_rule = canon_dragon_egg_clutch_spawns_all
+					current_date < 8127
+				}
+				AND = {
+					has_game_rule = canon_dragon_egg_clutch_spawns_canon_only
+					current_date < 8094
+				}
+			}
+		}
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_dreamfyre = yes
+			}
+			current_date < 8094
+		}
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_meleys = yes
+			}
+			current_date < 8103
+		}
+		AND = {
+			has_game_rule = canon_dragon_egg_clutch_spawns_all
+			scope:canon_dragon = {
+				
+				is_character_dragon_maegor_6 = yes
+			}
+			current_date < 8046
+		}
+		AND = {
+			has_game_rule = canon_dragon_egg_clutch_spawns_all
+			scope:canon_dragon = {
+				is_character_dragon_maegor_3 = yes
+			}
+			current_date < 8042
+		}
+		AND = {
+			has_game_rule = canon_dragon_egg_clutch_spawns_all
+			scope:canon_dragon = {
+				is_character_dragon_serporoth = yes
+			}
+			current_date < 8030
+		}
+		AND = {
+			scope:canon_dragon = {
+				is_character_dragon_meraxes = yes
+			}
+			current_date < 8015
+		}
+	}
+}
+
+mde_can_be_kingsguard_trigger = {
+    #$POTENTIAL_KINGSGUARD$ = { save_scope_as = potential_kingsguard }
+    is_ruler = no
+    is_married = no
+	is_capable_adult = yes
+	is_human = yes
+	NOR = {
+        has_trait = kingsguard
+		has_trait = nightswatch
+		has_trait = order_member #Go away Areo Hotah
+		has_trait = devoted
+		has_trait = septon
+		has_trait = maester
+	}
+    OR = {
+        location = { geographical_region = world_westeros_seven_kingdoms_without_wall }
+        is_vassal_or_below_of = title:h_the_iron_throne.holder
+    }
+    valid_kingsguard_gender_trigger = yes
 }

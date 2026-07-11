@@ -1,0 +1,131 @@
+widget = {
+	allow_outside = yes
+	name = "mde_artifact_valyrian_steel_selection"
+	size = { 1220 650 }
+
+	vbox = {
+		allow_outside = yes
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		position = { 0 4 } # Pushes the box around
+		datacontext = "[GetPlayer.MakeScope]" # Needs player scope to reference stored values
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				dynamicgridbox = {
+					datamodel = "[Scope.GetList('possible_valyrian_steel')]"
+					datamodel_wrap = 5
+					flipdirection = yes
+					
+					item = {
+						container = {
+							button_standard = {
+								position = { 2 0 }
+								size = { 235 80 } # Size of the button frame borders; needs to fit within the widget size
+								datacontext = "[Scope.Artifact]"
+								hbox = {
+									widget = {
+										size = { 80 80 }
+										alwaystransparent = yes
+										button_artifact = {
+											size = { 100% 100% }
+										}
+									}
+
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+										margin_top = 9
+
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											text_single = {
+												layoutpolicy_horizontal = expanding
+												text = "[Artifact.GetRarityAndSlotType]"
+												max_width = 300
+												using = Font_Size_Small
+											}
+										}
+
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											text_multi = {
+												layoutpolicy_horizontal = expanding
+												text = "[Artifact.GetNameNoTooltip]"
+												max_width = 155
+												using = Font_Size_Medium
+												default_format = "#high"
+												autoresize = yes
+											}
+										}
+
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											text_single = {
+												layoutpolicy_horizontal = expanding
+												text = "[AGOTGetName(Artifact.GetOwner)|V]"
+												using = Font_Size_Small
+												align = left|nobaseline
+												autoresize = yes
+												max_width = 150
+											}
+										}
+										expand = {}
+									}
+								}
+							}
+							container = {
+								#size = { 240 340 }
+								visible = "[GetScriptedGui('mde_is_weapon').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'valyrian_steel', Scope.Artifact.MakeScope ).End)]"
+								widget = {
+									position = { 0 80 }
+									size = { 240 340 }
+									background = {
+										texture = "[GetIllustration( 'character_view_bg' ).GetTexture( Scope.Artifact.GetOwner.MakeScope )]"
+										alpha = 1
+										using = Mask_Rough_Edges
+										fittype = centercrop
+										
+									}
+								}
+								portrait_button = {
+									#framesize = { 86 30 }
+									datacontext = "[Scope.Artifact.GetOwner]"
+									#visible = "[Character.IsValid]"
+									position = { 0 80 }
+									size = { 240 340 }
+									tooltip_visible = no
+									allow_outside = yes
+									using = portrait_base
+									
+									portrait_texture = "[Character.GetPortrait('environment_head', 'camera_event_center', 'marshal', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+									
+									mask = "gfx/portraits/portrait_mask_council.dds"
+									effectname = "NoHighlight"
+									
+								}
+								
+							}
+							widget = {
+								size = { 100% 100% }
+								visible = "[GetScriptedGui('mde_is_weapon').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'valyrian_steel', Scope.Artifact.MakeScope ).End)]"
+								background = {
+									using = Background_Frame
+									margin_top = 2
+									margin_bottom = 2
+									margin_right = -3
+								}
+							}
+							
+						}
+
+					}
+				}
+				spacer = { size = { 0 20 } }
+			}
+		}
+	}
+}

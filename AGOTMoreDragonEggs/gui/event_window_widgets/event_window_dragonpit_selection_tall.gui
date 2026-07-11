@@ -2,7 +2,7 @@
 	allow_outside = yes
 	name = "event_window_dragonpit_selection_tall"
 	size = { 480 280 }
-vbox = {
+	vbox = {
 			allow_outside = yes
 			margin = { 0 -16 }
 
@@ -25,29 +25,9 @@ vbox = {
 								onclick = "[GetScriptedGui( 'mde_dragonpit_selecting' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'selected_dragonpit', Title.MakeScope ).End )]"
 
 								background = {
-									name = "header"
-									texture = "gfx/interface/component_tiles/tile_title_big_top_01.dds"
-									spriteType = Corneredstretched
-									align = vcenter|left
-									margin = { 15 0 }
-									texture_density = 2
-
-									modify_texture = {
-										name = "mask"
-										texture = "gfx/interface/component_masks/mask_title_big_top.dds"
-										spriteType = Corneredstretched
-										spriteborder = { 160 0 }
-										blend_mode = alphamultiply
-										alpha = 0.5
-									}
-
-									modify_texture = {
-										name = "overlay"
-										texture = "gfx/interface/component_overlay/overlay_title_big_top.dds"
-										spriteType = Corneredstretched
-										spriteborder = { 0 0 }
-										blend_mode = overlay
-									}
+									using = Background_Area_Light
+									spriteborder = { 10 0 }
+									
 								}
 
 			

@@ -1,0 +1,24 @@
+﻿find_dragon_egg_game_rule_val = {
+	value = 1
+	
+	if = {
+		if = {
+			limit = {
+				has_game_rule = extremely_unlikely_spawn
+			}
+			add = -0.75
+		}
+        else_if = {
+			limit = {
+				has_game_rule = very_unlikely_spawn
+			}
+			add = -0.5
+		}
+		else_if = {
+			limit = {
+				has_game_rule = very_likely_spawn
+			}
+			add = 4
+		}
+	}
+}

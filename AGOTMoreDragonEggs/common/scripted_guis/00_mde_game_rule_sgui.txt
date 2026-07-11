@@ -1,0 +1,7 @@
+﻿find_dragon_egg_game_rule_val_plus = {
+    #effect = {
+    #    find_dragon_egg_game_rule_val = {
+    #        add = 1
+    #    }
+    #}
+}

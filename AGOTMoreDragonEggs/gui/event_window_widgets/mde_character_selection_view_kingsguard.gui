@@ -1,0 +1,628 @@
+widget = {
+	allow_outside = yes
+	name = "mde_character_selection_view_kingsguard"
+	size = { 1220 650 } # Size of the insert inside the event window; needs to fit under the text box since a margin will only push the content and not the widget
+
+	vbox = {
+		allow_outside = yes
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		position = { 0 4 } # Pushes the box around
+		
+		vbox = {
+			ignoreinvisible = yes
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				#max_width = 320
+				
+
+				blockoverride "scrollbox_content"
+				{
+					
+					button_standard = {
+						name = "background_button"
+						size = { 402 68 } # Size of the button frame borders; needs to fit within the widget size
+						using = tooltip_ws
+						#layoutpolicy_vertical = expanding
+						datacontext = "[GetPlayer.MakeScope.Var('temp_lord_commander').GetCharacter]"
+
+						tooltipwidget = {
+							cooltip_type = {
+								blockoverride "interaction_info" {
+									text = "CHARACTER_TOOLTIP_INSTRUCTION"
+								}
+							}
+						}
+						tooltip_offset = { 0 0 }
+						tooltip_verticalbehavior = slide
+						tooltip_horizontalbehavior = mirror
+						portrait_head_small = {
+							scale = 0.75
+							parentanchor = right
+							datacontext = "[GetPlayer.MakeScope.Var('temp_commander_current_dragon').GetCharacter]"
+							tooltipwidget = {
+								cooltip_type = {
+									blockoverride "interaction_info"
+									{
+										text = "CHARACTER_TOOLTIP_INSTRUCTION"
+									}
+								}
+							}
+							visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope.Var('temp_lord_commander').GetCharacter.MakeScope).End)]"
+						}
+						mde_view_kingsguard_portrait_head_small = {
+							scale = 0.75
+							tooltip_visible = no
+						}
+						vbox = {
+							expand = {}
+							ignoreinvisible = yes
+							spacing = -3
+							margin_left = 70
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								text_single = {
+									visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+									name = "character_name_with_dragon"
+									text = "[Character.GetUINameNotMeNoTooltip]"
+									fontsize = 18
+									fontsize_min = 10
+									max_width = 215
+								}
+								text_single = {
+									visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+									name = "character_name"
+									text = "[Character.GetUINameNotMeNoTooltip]"
+									fontsize = 18
+									max_width = 275
+								}
+								expand = {}
+							}
+							hbox = {
+								visible = yes
+								layoutpolicy_horizontal = expanding
+								text_multi = {
+									layoutpolicy_horizontal = expanding
+									name = "lord_commander"
+									text = "mde_is_lord_commander"
+									fontsize = 13
+									autoresize = yes
+									max_width = 225
+								}
+								expand = {}
+							}
+							hbox = {
+								margin_left = -2
+								layoutpolicy_horizontal = expanding
+								
+								dynamicgridbox = {
+									visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+									flipdirection = yes
+									ignoreinvisible = yes
+									name = "traits_tiny"
+									datamodel = "[GetGlobalList('kingsguard_relevant_traits')]"
+									
+									
+									item = {
+										icon_trait = {
+											datacontext = "[Scope.Trait]"
+											visible = "[GetScriptedGui('mde_is_kingsguard_relevant_trait').IsValid(GuiScope.SetRoot(Character.MakeScope).AddScope( 'relevant_trait', Trait.MakeScope ).End)]"		
+											blockoverride "icon_size" {
+												size = { 20 20 }
+											}
+											blockoverride "glow_radius" {
+												glow_radius = 3
+											}
+										}
+									}
+								}
+								dynamicgridbox = {
+									visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+									flipdirection = yes
+									ignoreinvisible = yes
+									name = "traits_tiny_with_dragon"
+									datamodel = "[GetGlobalList('kingsguard_relevant_traits')]"
+									
+									
+									item = {
+										icon_trait = {
+											datacontext = "[Scope.Trait]"
+											visible = "[GetScriptedGui('mde_is_kingsguard_relevant_trait').IsValid(GuiScope.SetRoot(Character.MakeScope).AddScope( 'relevant_trait', Trait.MakeScope ).End)]"		
+											blockoverride "icon_size" {
+												size = { 20 20 }
+											}
+											blockoverride "glow_radius" {
+												glow_radius = 3
+											}
+										}
+									}
+								}
+								hbox = {
+									tooltip = "[Character.GetProwessBreakdown]"
+									using = tooltip_ne
+									spacing = -3
+									icon = {
+										name = "prowess_icon"
+										size = { 20 20 }
+										texture = "gfx/interface/icons/icon_prowess.dds"
+									}
+									text_single = {
+										name = "prowess_value"
+										text = "[Character.GetProwess|0]"
+										align = nobaseline
+										default_format = "#high"
+									}
+								}
+								expand = {}
+							}
+							expand = {}
+						}
+						
+						
+						button_artifact = {
+							visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope.Var('temp_lord_commander').GetCharacter.MakeScope).End)]"
+							scale = 0.75
+							datacontext = "[Character.GetInventory.GetSlot('weapon').GetArtifact]"
+							parentanchor = right
+							position = { -60 0 }	
+						}
+						button_artifact = {
+							visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope.Var('temp_lord_commander').GetCharacter.MakeScope).End))]"
+							scale = 0.75
+							datacontext = "[Character.GetInventory.GetSlot('weapon').GetArtifact]"
+							parentanchor = right	
+						}
+
+					}
+					
+					dynamicgridbox = {
+						name = "current_grid"
+						setitemsizefromcell = yes
+						datamodel_wrap = 2
+						flipdirection = yes
+						datamodel = "[GetPlayer.MakeScope.GetList('current_kingsguard')]"
+
+						item = {
+							button_standard = {
+								name = "background_button"
+								size = { 402 68 }
+								using = tooltip_ws
+								datacontext = "[Scope.GetCharacter]"
+								tooltipwidget = {
+									cooltip_type = {
+										blockoverride "interaction_info" {
+											text = "CHARACTER_TOOLTIP_INSTRUCTION"
+										}
+									}
+								}
+								tooltip_offset = { 0 0 }
+								tooltip_verticalbehavior = slide
+								tooltip_horizontalbehavior = mirror
+								mde_view_kingsguard_portrait_head_small = {
+									scale = 0.75
+									tooltip_visible = no
+								}
+								vbox = {
+									expand = {}
+									ignoreinvisible = yes
+									spacing = -3
+									margin_left = 70
+									#margin_top = 2
+									layoutpolicy_horizontal = expanding
+									layoutpolicy_vertical = expanding
+									hbox = {
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
+										text_single = {
+											visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+											name = "character_name_with_dragon"
+											text = "[Character.GetUINameNotMeNoTooltip]"
+											fontsize = 18
+											fontsize_min = 10
+											max_width = 215
+										}
+										text_single = {
+											visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+											name = "character_name"
+											text = "[Character.GetUINameNotMeNoTooltip]"
+											fontsize = 18
+											max_width = 275
+										}
+										expand = {}
+									}
+									hbox = {
+										visible = yes
+										layoutpolicy_horizontal = expanding
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											name = "is_kingsguard"
+											text = "mde_is_kingsguard"
+											fontsize = 14
+											autoresize = yes
+											max_width = 140
+										}
+										expand = {}
+									}
+									hbox = {
+										margin_left = -2
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
+										dynamicgridbox = {
+											visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+											flipdirection = yes
+											ignoreinvisible = yes
+											max_width = 275
+											name = "traits_tiny"
+											datamodel = "[GetGlobalList('kingsguard_relevant_traits')]"
+											item = {
+												icon_trait = {
+													datacontext = "[Scope.Trait]"
+													visible = "[GetScriptedGui('mde_is_kingsguard_relevant_trait').IsValid(GuiScope.SetRoot(Character.MakeScope).AddScope( 'relevant_trait', Trait.MakeScope ).End)]"		
+													blockoverride "icon_size" {
+														size = { 20 20 }
+													}
+													blockoverride "glow_radius" {
+														glow_radius = 3
+													}
+												}
+											}
+										}
+										dynamicgridbox = {
+											visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+											flipdirection = yes
+											ignoreinvisible = yes
+											max_width = 215
+											name = "traits_tiny_with_dragon"
+											datamodel = "[GetGlobalList('kingsguard_relevant_traits')]"
+											item = {
+												icon_trait = {
+													datacontext = "[Scope.Trait]"
+													visible = "[GetScriptedGui('mde_is_kingsguard_relevant_trait').IsValid(GuiScope.SetRoot(Character.MakeScope).AddScope( 'relevant_trait', Trait.MakeScope ).End)]"		
+													blockoverride "icon_size" {
+														size = { 20 20 }
+													}
+													blockoverride "glow_radius" {
+														glow_radius = 3
+													}
+												}
+											}
+										}
+										hbox = {
+											tooltip = "[Character.GetProwessBreakdown]"
+											using = tooltip_ne
+											spacing = -3
+											icon = {
+												name = "prowess_icon"
+												size = { 20 20 }
+												texture = "gfx/interface/icons/icon_prowess.dds"
+											}
+											text_single = {
+												name = "prowess_value"
+												text = "[Character.GetProwess|0]"
+												align = nobaseline
+												default_format = "#high"
+											}	
+										}
+										expand = {}
+									}
+									expand = {}
+								}
+								portrait_head_small = {
+									scale = 0.75
+									parentanchor = right
+									datacontext = "[Scope.Var('current_dragon').Char]"
+									tooltipwidget = {
+										cooltip_type = {
+											blockoverride "interaction_info"
+											{
+												text = "CHARACTER_TOOLTIP_INSTRUCTION"
+											}
+										}
+									}
+									visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Scope.Char.MakeScope).End)]"
+								}
+								button_artifact = {
+									visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+									scale = 0.75
+									datacontext = "[Character.GetInventory.GetSlot('weapon').GetArtifact]"
+									parentanchor = right
+									position = { -60 0 }	
+								}
+								button_artifact = {
+									visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+									scale = 0.75
+									datacontext = "[Character.GetInventory.GetSlot('weapon').GetArtifact]"
+									parentanchor = right	
+								}
+								
+							}
+						}
+					}
+				}
+			}
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				visible = "[GetScriptedGui('mde_is_lord_of_seven_kingdoms').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+
+				blockoverride "scrollbox_content"
+				{
+					fixedgridbox = {
+						name = "potential_grid"
+						#setitemsizefromcell = yes
+						visible = "[Not(CharacterSelectionList.IsBuildingList)]"
+						addcolumn = 402
+						addrow = 68
+						datamodel_reuse_widgets = yes
+						datamodel_wrap = 3
+						flipdirection = yes
+						datamodel = "[GetPlayer.MakeScope.GetList('potential_kingsguard')]"
+
+						item = {
+							button_standard = {
+								name = "background_button"
+								size = { 402 68 }
+								using = tooltip_ws
+								datacontext = "[Scope.GetCharacter]"
+								tooltipwidget = {
+									cooltip_type = {
+										blockoverride "interaction_info" {
+											text = "CHARACTER_TOOLTIP_INSTRUCTION"
+										}
+									}
+								}
+								tooltip_offset = { 0 0 }
+								tooltip_verticalbehavior = slide
+								tooltip_horizontalbehavior = mirror
+								mde_view_kingsguard_portrait_head_small = {
+									scale = 0.75
+									tooltip_visible = no
+								}
+								vbox = {
+									expand = {}
+									ignoreinvisible = yes
+									spacing = -3
+									margin_left = 70
+									#margin_top = 2
+									layoutpolicy_horizontal = expanding
+									layoutpolicy_vertical = expanding
+									hbox = {
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
+										text_single = {
+											visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+											name = "character_name_with_dragon"
+											text = "[Character.GetUINameNotMeNoTooltip]"
+											fontsize = 18
+											fontsize_min = 10
+											max_width = 215
+										}
+										text_single = {
+											visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+											name = "character_name"
+											text = "[Character.GetUINameNotMeNoTooltip]"
+											fontsize = 18
+											max_width = 275
+										}
+										expand = {}
+									}
+									hbox = {
+										visible = yes
+										layoutpolicy_horizontal = expanding
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											name = "training_text"
+											text = "training_for_kingsguard"
+											fontsize = 12
+											fontsize_min = 10
+											autoresize = yes
+											max_width = 200
+											visible = "[GetScriptedGui('mde_is_training_for_kingsguard').IsValid(GuiScope.SetRoot(Character.MakeScope).End)]"
+										}
+										spacer = {
+											visible = "[Not(GetScriptedGui('mde_is_training_for_kingsguard').IsValid(GuiScope.SetRoot(Character.MakeScope).End))]"
+											size = { 0 6 }
+										}
+										expand = {}
+									}
+									hbox = {
+										margin_left = -2
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
+										dynamicgridbox = {
+											visible = "[Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+											flipdirection = yes
+											ignoreinvisible = yes
+											maximumsize = { 200 30 }
+											name = "traits_tiny"
+											datamodel = "[GetGlobalList('kingsguard_relevant_traits')]"
+											item = {
+												icon_trait = {
+													datacontext = "[Scope.Trait]"
+													visible = "[GetScriptedGui('mde_is_kingsguard_relevant_trait').IsValid(GuiScope.SetRoot(Character.MakeScope).AddScope( 'relevant_trait', Trait.MakeScope ).End)]"		
+													blockoverride "icon_size" {
+														size = { 20 20 }
+													}
+													blockoverride "glow_radius" {
+														glow_radius = 3
+													}
+												}
+											}
+										}
+										dynamicgridbox = {
+											visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+											flipdirection = yes
+											ignoreinvisible = yes
+											maximumsize = { 200 30 }
+											name = "traits_tiny_with_dragon"
+											datamodel = "[GetGlobalList('kingsguard_relevant_traits')]"
+											item = {
+												icon_trait = {
+													datacontext = "[Scope.Trait]"
+													visible = "[GetScriptedGui('mde_is_kingsguard_relevant_trait').IsValid(GuiScope.SetRoot(Character.MakeScope).AddScope( 'relevant_trait', Trait.MakeScope ).End)]"		
+													blockoverride "icon_size" {
+														size = { 20 20 }
+													}
+													blockoverride "glow_radius" {
+														glow_radius = 3
+													}
+												}
+											}
+										}
+										hbox = {
+											tooltip = "[Character.GetProwessBreakdown]"
+											using = tooltip_ne
+											spacing = -3
+											icon = {
+												name = "prowess_icon"
+												size = { 20 20 }
+												texture = "gfx/interface/icons/icon_prowess.dds"
+											}
+											text_single = {
+												name = "prowess_value"
+												text = "[Character.GetProwess|0]"
+												align = nobaseline
+												default_format = "#high"
+											}	
+										}
+										expand = {}
+									}
+									expand = {}
+								}
+								button_normal = {
+									name = "INVITE_TO_KINGSGUARD_BUTTON"
+									datacontext = "[GetScriptedGui('mde_can_send_invite_for_kingsguard_sgui')]"
+									visible = "[And(ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End), And(Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Scope.Char.MakeScope).End)), Character.GetInventory.GetSlot('weapon').IsEmpty))]"
+									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End)]"
+									tooltip = "INVITE_TO_KINGSGUARD_TT"
+									using = tooltip_ne
+									
+									size = { 30 30 }
+									parentanchor = right|vcenter
+									position = { -10 0 }
+
+									icon_round_button_base = {}
+
+									button_icon = {
+										onclick = "[Character.OpenPlayerInteraction( 'invite_to_kingsguard_interaction' )]"
+										size = { 30 30 }
+										parentanchor = center
+
+										texture = "gfx/interface/icons/flat_icons/kingsguard_flat_black.dds"
+										
+										modify_texture = {
+											texture = "gfx/interface/icons/focuses/hud_icon_mask.dds"
+											blend_mode = alphamultiply
+										}
+
+										effectname = "NoHighlight"
+									}
+									
+									expand = {}
+								}
+								button_normal = {
+									name = "INVITE_TO_KINGSGUARD_BUTTON_2"
+									datacontext = "[GetScriptedGui('mde_can_send_invite_for_kingsguard_sgui')]"
+									visible = "[And(ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End), Or(And(Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Scope.Char.MakeScope).End)), Not(Character.GetInventory.GetSlot('weapon').IsEmpty)), And(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Scope.Char.MakeScope).End), Character.GetInventory.GetSlot('weapon').IsEmpty)))]"
+									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End)]"
+									tooltip = "INVITE_TO_KINGSGUARD_TT"
+									using = tooltip_ne
+									
+									size = { 30 30 }
+									parentanchor = right|vcenter
+									position = { -70 0 }
+
+									icon_round_button_base = {}
+
+									button_icon = {
+										onclick = "[Character.OpenPlayerInteraction( 'invite_to_kingsguard_interaction' )]"
+										size = { 30 30 }
+										parentanchor = center
+
+										texture = "gfx/interface/icons/flat_icons/kingsguard_flat_black.dds"
+										
+										modify_texture = {
+											texture = "gfx/interface/icons/focuses/hud_icon_mask.dds"
+											blend_mode = alphamultiply
+										}
+
+										effectname = "NoHighlight"
+									}
+									
+									expand = {}
+								}
+								button_normal = {
+									name = "INVITE_TO_KINGSGUARD_BUTTON_3"
+									datacontext = "[GetScriptedGui('mde_can_send_invite_for_kingsguard_sgui')]"
+									visible = "[And(ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End), And(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Scope.Char.MakeScope).End), Not(Character.GetInventory.GetSlot('weapon').IsEmpty)))]"
+									enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End)]"
+									tooltip = "INVITE_TO_KINGSGUARD_TT"
+									using = tooltip_ne
+									
+									size = { 30 30 }
+									parentanchor = right|vcenter
+									position = { -127 0 }
+
+									icon_round_button_base = {}
+
+									button_icon = {
+										onclick = "[Character.OpenPlayerInteraction( 'invite_to_kingsguard_interaction' )]"
+										size = { 30 30 }
+										parentanchor = center
+
+										texture = "gfx/interface/icons/flat_icons/kingsguard_flat_black.dds"
+										
+										modify_texture = {
+											texture = "gfx/interface/icons/focuses/hud_icon_mask.dds"
+											blend_mode = alphamultiply
+										}
+
+										effectname = "NoHighlight"
+									}
+									
+									expand = {}
+								}
+								
+								portrait_head_small = {
+									scale = 0.75
+									parentanchor = right
+									datacontext = "[Scope.Var('current_dragon').Char]"
+									tooltipwidget = {
+										cooltip_type = {
+											blockoverride "interaction_info"
+											{
+												text = "CHARACTER_TOOLTIP_INSTRUCTION"
+											}
+										}
+									}
+									visible = "[GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Scope.Char.MakeScope).End)]"
+								}
+								button_artifact = {
+									visible = "[And(Not(Character.GetInventory.GetSlot('weapon').IsEmpty), GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End))]"
+									scale = 0.75
+									datacontext = "[Character.GetInventory.GetSlot('weapon').GetArtifact]"
+									parentanchor = right
+									position = { -60 0 }	
+								}
+								button_artifact = {
+									visible = "[And(Not(Character.GetInventory.GetSlot('weapon').IsEmpty), Not(GetScriptedGui('mde_rider_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)))]"
+									scale = 0.75
+									datacontext = "[Character.GetInventory.GetSlot('weapon').GetArtifact]"
+									parentanchor = right	
+								}
+								
+							}
+						}
+					}
+				
+				}
+			}
+			expand = {}
+		}
+	}
+}

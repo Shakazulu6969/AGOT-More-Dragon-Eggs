@@ -4,7 +4,66 @@
 	is_imprisoned = no # Imprisoned characters can't ride dragons
 	is_hostage = no # Hostages that ride dragons would just leave
 	has_trait = dragonrider
-	any_relation = { type = agot_dragon is_alive = yes }
+	any_relation = {
+		type = agot_dragon
+		is_alive = yes
+		NOT = {
+			dragon_homed_separate_from_rider = { DRAGON = this }
+		}
+	}
+}
+
+dragon_homed_separate_from_rider = {
+	$DRAGON$ = { save_temporary_scope_as = temp_dragon }
+	trigger_if = {
+		limit = {
+			OR = {
+				scope:temp_dragon.var:current_rider ?= { is_landed = no }
+				scope:temp_dragon.var:current_rider ?= {
+					any_held_county = {
+						OR = {
+							any_county_province = {
+								has_holding_type = castle_holding
+								has_building_or_higher = generic_dragon_pit_01
+							}
+							any_county_province = {
+								OR = {
+									has_building_or_higher = dragonpit_01 # Historical Version
+									has_building = dragonpit_ruins_03 # Fully Restored Ruin Version
+									has_building = agot_dragonmont_01 # Dragonmont Version
+								}
+							}
+						}
+						count > 1
+					}
+				}
+			}
+		}
+		custom_description = {
+			text = dragon_homed_separate_from_rider
+			trigger_if = {
+				limit = {
+					exists = scope:temp_dragon.var:pitted_dragon_location
+					scope:temp_dragon.var:current_rider = { is_landed = yes }
+				}
+				NOT = { scope:temp_dragon.var:pitted_dragon_location = scope:temp_dragon.var:current_rider.capital_county }
+			}
+			trigger_else_if = {
+				limit = {
+					exists = scope:temp_dragon.var:pitted_dragon_location
+					exists = scope:temp_dragon.var:current_rider.liege_or_court_owner
+					exists = scope:temp_dragon.var:current_rider.liege_or_court_owner.capital_county
+				}
+				NOT = { scope:temp_dragon.var:pitted_dragon_location = scope:temp_dragon.var:current_rider.liege_or_court_owner.capital_county }
+			}
+			trigger_else = {
+				always = no
+			}
+		}
+	}
+	trigger_else = {
+		always = no
+	}
 }
 
 is_current_dragonrider_warfare = {
@@ -14,8 +73,10 @@ is_current_dragonrider_warfare = {
 }
 
 can_be_warrior_trigger_no_dragon = {
-	is_adult = yes
-	NOT = { has_trait = maester }
+	is_available_quick = {
+		adult = yes
+	}
+	tgp_is_ceremonial_liege_trigger = no
 	OR = {
 		can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = $ARMY_OWNER$ }
 		AND = {
@@ -24,8 +85,32 @@ can_be_warrior_trigger_no_dragon = {
 			}
 			prowess >= 12
 		}
+		# Japan Onna-musha
+		trigger_if = {
+			limit = {
+				#not for admin
+				$ARMY_OWNER$ = {
+					NOT = {
+						government_allows = administrative
+					}
+					culture = { has_cultural_parameter = non_admin_close_family_non_martial_gender_knights_in_defensive_wars }
+				}
+				culture = { has_cultural_parameter = non_admin_close_family_non_martial_gender_knights_in_defensive_wars }
+			}
+			AND = {
+				$ARMY_OWNER$ = { is_at_war_as_defender = yes }
+				OR = {
+					is_spouse_of = $ARMY_OWNER$
+					AND = {
+						is_close_family_of = $ARMY_OWNER$
+						is_married = no
+					}
+				}
+			}
+		}
 		has_trait = education_martial_prowess
 	}
+	NOT = { has_trait = maester }
 }
 
 can_start_dragon_combat_trigger = {
@@ -87,7 +172,7 @@ agot_can_use_dragonpit_amenities = {
 
 # Used for character checks
 agot_has_an_active_dragonpit = {
-	OR = {
+	OR = { # MDE Modified
 		domicile ?= { has_domicile_parameter = camp_unlocks_dragonkeeper }
 		any_held_county = {
 			OR = {
@@ -105,6 +190,26 @@ agot_has_an_active_dragonpit = {
 			}
 			has_variable = has_dragonkeeper_order
 		}
+	}
+}
+
+agot_has_multiple_active_dragonpits = {
+	any_held_county = {
+		OR = {
+			any_county_province = {
+				has_holding_type = castle_holding
+				has_building_or_higher = generic_dragon_pit_01
+			}
+			any_county_province = {
+				OR = {
+					has_building_or_higher = dragonpit_01 # Historical Version
+					has_building = dragonpit_ruins_03 # Fully Restored Ruin Version
+					has_building = agot_dragonmont_01 # Dragonmont Version
+				}
+			}
+		}
+		has_variable = has_dragonkeeper_order
+		count > 1
 	}
 }
 
@@ -152,8 +257,8 @@ allow_naming_of_dragon_trigger = {
 	is_ai = no
 	$DRAGON$.age < dragon_maturity_age
 	custom_tooltip = {
-		text = renaming_dragon_in_your_court_tt
-		OR = {
+		text = renaming_dragon_you_are_house_head_tt
+		OR = { # MDE Modified
 			OR = {
 				has_relation_agot_dragon = $DRAGON$
 				AND = {
@@ -331,7 +436,7 @@ agot_has_dragonblood_culture = {
 				any_parent_culture_or_above = {
 					OR = {
 						this = culture:braavosi
-						this = culture:gogossosi
+						this = culture:gogossite
 						this = culture:volantene
 						this = culture:painted_clansman
 						this = culture:essarian
@@ -347,7 +452,7 @@ agot_has_dragonblood_culture = {
 				}
 				#call false for the 13 cultures listed below
 				this = culture:braavosi
-				this = culture:gogossosi
+				this = culture:gogossite
 				this = culture:volantene
 				this = culture:painted_clansman
 				this = culture:essarian
@@ -577,6 +682,7 @@ agot_unlanded_ai_tame_dragon_trigger = {
 	}
 }
 agot_unlanded_ai_bond_dragon_trigger = {
+	NOT = { government_has_flag = government_is_nw }
 	any_courtier_or_guest = {
 		is_landed = no
 		is_ai = yes
@@ -757,7 +863,7 @@ agot_can_tame_or_bond_or_etc_with_pitted_dragons = {
 			$ACTOR$.dynasty = $DRAGON$.var:pitted_dragon_location.holder.dynasty
 		}
 	}
-	trigger_else_if = {
+	trigger_else_if = { # MDE Modified
 		limit = {
 			$DRAGON$ = {
 				has_character_flag = in_dragonpit
@@ -881,7 +987,7 @@ agot_cannot_use_dragon_egg = {
 			NOT = { has_game_rule = dragons_anyone }
 			agot_has_dragonblood_heritage = no
 		}
-		AND = {
+		AND = { # MDE Modified
 			has_game_rule = can_ai_cradle_dragon_eggs_no
 			NOT = {
 				any_close_family_member = {
@@ -952,7 +1058,7 @@ agot_has_any_dragonpit_access_law = {
 		has_realm_law = dragonpit_house_law
 		has_realm_law = dragonpit_dynasty_law
 		has_realm_law = dragonpit_everyone_law
-		has_realm_law = dragonpit_ruler_law
+		has_realm_law = dragonpit_ruler_law # MDE Modified
 	}
 }
 
@@ -986,4 +1092,283 @@ agot_is_any_dragon_alive = {
 		variable = living_dragons
 		count > 0
 	}
+}
+
+agot_dragonrider_is_valid_for_duel = {
+	$ATTACKER$ = { save_temporary_scope_as = attacker_t }
+	$DEFENDER$ = { save_temporary_scope_as = defender_t }
+	age >= 14
+	NOT = { any_owned_story = { story_type = agot_dragonrider_forced_duel_story } }
+	OR = {
+		is_at_war_with = scope:defender_t
+		is_at_war_with = scope:attacker_t
+		any_liege_or_above = {
+			OR = {
+				is_at_war_with = scope:defender_t
+				is_at_war_with = scope:attacker_t
+			}
+		}
+	}
+}
+
+agot_dragonrider_opponent_selection_trigger = {
+	$DRAGONRIDER$ = { save_temporary_scope_as = agot_dragonrider }
+	save_temporary_scope_as = target_dragonrider
+
+	is_alive = yes
+	exists = location
+	exists = location.county.empire
+	exists = scope:agot_dragonrider.location.county.empire
+	location.county.empire = scope:agot_dragonrider.location.county.empire
+	NOT = { has_character_flag = agot_more_dragon_duel }
+	is_current_dragonrider = yes
+	is_in_army = yes
+	NOT = { this = scope:agot_dragonrider }
+	any_liege_or_above = { NOT = { this = scope:agot_dragonrider } }
+	exists = var:current_dragon
+	NOT = { has_character_flag = agot_in_dragon_duel_opening }
+	NOT = { has_variable = engaged_in_single_combat }
+	NOT = { has_variable = engaged_in_dragon_combat }
+	scope:story = {
+		is_target_in_variable_list = { name = agot_dragonrider_forced_duel_list target = prev }
+	}
+	OR = {
+		is_at_war_with = scope:agot_dragonrider
+		any_liege_or_above = { is_at_war_with = scope:agot_dragonrider }
+		scope:agot_dragonrider = { any_liege_or_above = { is_at_war_with = scope:target_dragonrider } }
+	}
+	OR = {
+		scope:target_dragonrider = {
+			OR = {
+				is_at_war_with = scope:agot_dragonrider
+				scope:agot_dragonrider = {
+					any_liege_or_above = {
+						is_at_war_with = scope:target_dragonrider
+					}
+				}
+			}
+		}
+		scope:target_dragonrider = {
+			any_liege_or_above = {
+				save_temporary_scope_as = target_rider_liege
+				OR = {
+					is_at_war_with = scope:agot_dragonrider
+					scope:agot_dragonrider = {
+						any_liege_or_above = {
+							is_at_war_with = scope:target_rider_liege
+						}
+					}
+				}
+			}
+		}
+	}
+	NOT = { any_liege_or_above = { this = scope:agot_dragonrider } }
+	scope:agot_dragonrider = { NOT = { any_liege_or_above = { this = scope:target_dragonrider } } }
+	NOT = { any_liege_or_above = { is_allied_in_war = scope:agot_dragonrider } }
+	scope:agot_dragonrider = { NOT = { any_liege_or_above = { is_allied_in_war = scope:target_dragonrider } } }
+}
+
+agot_dragon_possible_riders_trigger = {
+	save_temporary_scope_as = rider_scope
+	trigger_if = {
+		limit = { NOT = { scope:rider_scope = $PLAYER$ } }
+		root = {
+			any_character_war = {
+				NOT = { claimant ?= scope:rider_scope }
+			}
+		}
+	}
+	trigger_else = {
+		OR = {
+			is_courtier_of = $PLAYER$
+			is_vassal_of = $PLAYER$
+			this = $PLAYER$
+		}
+	}
+}
+
+agot_dragon_is_viable_siege_rider_trigger = {
+	custom_tooltip = {
+		text = dragon_rider_is_in_sieging_army_tooltip
+		save_temporary_scope_as = t_rider_scope
+		is_current_dragonrider_warfare = yes
+		is_alive = yes
+		trigger_if = {
+			limit = {
+				is_ai = no
+				NOT = { this ?= root }
+			}
+			NOT = { has_character_flag = agot_suggest_dragon_siege_blocker }
+		}
+		trigger_else = { always = yes }
+		OR = {
+			AND = {
+				is_commanding_army = yes
+				commanding_army ?= {
+					is_army_in_siege = yes
+					is_army_in_combat = no
+				}
+			}
+			AND = {
+				scope:sieging_location ?= {
+					any_army_in_location = {
+						this = scope:t_rider_scope.knight_army
+						scope:t_rider_scope = { is_knight_of = prev.army_owner }
+						is_army_in_combat = no
+					}
+				}
+			}
+		}
+		OR = {
+			is_courtier_of = root		# rider is player's courtier
+			is_vassal_of = root			# rider is player's vassal
+			this = root					# rider is player
+			any_war_ally = {			# rider is a war ally of player
+				this = root
+			}
+		}
+		NOT = { is_at_war_with = root }
+	}
+}
+
+agot_dragon_rider_can_attack_trigger = {
+	NOR = {
+		has_trait_rank = {
+			trait = wounded
+			rank > 1
+		}
+		has_trait = incapable
+		has_trait = infirm
+	}
+	var:current_dragon ?= {
+		NOT = {
+			has_trait_rank = {
+				trait = dragon_wounded
+				rank > 1
+			}
+		}
+	}
+}
+
+agot_dragon_siege_can_deal_more_damage_trigger = {
+	scope:sieging_location ?= {
+		NOR = {
+			has_holding_type = pirate_den_holding
+			has_variable = dragon_siege_modifier_massive
+		}
+	} # Is not already ruin
+	OR = { # Your dragon is big enough to damage the location further
+		AND = {
+			scope:sieging_location ?= { has_variable = dragon_siege_modifier_major }
+			exists = var:current_dragon
+			var:current_dragon.dragon_combat_effectiveness > level_eight_dragon_combat
+		}
+		AND = {
+			scope:sieging_location ?= { has_variable = dragon_siege_modifier_medium }
+			exists = var:current_dragon
+			var:current_dragon.dragon_combat_effectiveness > level_five_dragon_combat
+		}
+		AND = { # can ruinize county
+			scope:sieging_location ?= { scope:sieging_location.fort_level = 1 }
+			exists = var:current_dragon
+			var:current_dragon.dragon_combat_effectiveness > level_eight_dragon_combat
+		}
+		scope:sieging_location ?= {
+			NOR = {
+				has_variable = dragon_siege_modifier_major
+				has_variable = dragon_siege_modifier_medium
+			}
+		}
+	}
+}
+
+agot_dragon_rider_is_bound_trigger = {
+	OR = {
+		is_courtier_of = scope:commander
+		is_vassal_of = scope:commander
+		AND = { # if rider technically is your vassal (e.g. claimant mega war), you give a command and don't ask/suggest the dragon's use
+			any_character_war = {
+				exists = claimant
+				claimant = scope:commander
+			}
+			is_allied_in_war = scope:commander
+		}
+	}
+}
+
+agot_dragon_siege_attack_minor_trigger = {
+	NOT = { has_character_flag = agot_dragon_siege_defenders_present }
+	scope:sieging_location = {
+		NOR = {
+			has_variable = dragon_siege_modifier_minor
+			has_variable = dragon_siege_modifier_medium
+			has_variable = dragon_siege_modifier_major
+			has_variable = dragon_siege_modifier_massive
+		}
+	}
+}
+
+agot_dragon_siege_attack_medium_trigger = {
+	NOT = { has_character_flag = agot_dragon_siege_defenders_present }
+	scope:sieging_location = {
+		NOR = {
+			has_variable = dragon_siege_modifier_medium
+			has_variable = dragon_siege_modifier_major
+			has_variable = dragon_siege_modifier_massive
+		}
+	}
+}
+
+agot_dragon_siege_attack_major_trigger = {
+	NOT = { has_character_flag = agot_dragon_siege_defenders_present }
+	scope:sieging_location = {
+		NOR = {
+			has_variable = dragon_siege_modifier_major
+			has_variable = dragon_siege_modifier_massive
+		}
+	}
+	scope:sieging_rider.var:current_dragon.dragon_combat_effectiveness >= level_five_dragon_combat
+}
+
+agot_dragon_siege_attack_nuclear_trigger = {
+	NOT = { has_character_flag = agot_dragon_siege_defenders_present }
+	scope:sieging_location = {
+		NOT = { has_variable = dragon_siege_modifier_massive }
+	}
+	scope:sieging_rider.var:current_dragon.dragon_combat_effectiveness >= level_eight_dragon_combat
+	# Don't do this if you're AI but your top liege is human
+	NAND = {
+		is_ai = yes
+		top_liege ?= {
+			is_ai = no
+		}
+	}
+}
+
+agot_dragon_siege_defender_dragon_trigger = {
+	has_character_flag = agot_dragon_siege_defenders_present
+}
+
+agot_dragon_has_scorpions_minor_trigger = {
+	scope:sieging_location.barony.title_province = {
+		OR = {
+			fort_level >= 10
+			has_building_or_higher = workshops_05
+		}
+	}
+	exists = location
+	exists = location.county
+	location.county.culture = { has_innovation = innovation_agot_anti_dragon_fighting }
+}
+
+agot_dragon_has_scorpions_major_trigger = {
+	scope:sieging_location.barony.title_province = {
+		OR = {
+			fort_level >= 20
+			has_building_or_higher = workshops_07
+		}
+	}
+	exists = location
+	exists = location.county
+	location.county.culture ?= { has_innovation = innovation_agot_anti_dragon_fighting }
 }

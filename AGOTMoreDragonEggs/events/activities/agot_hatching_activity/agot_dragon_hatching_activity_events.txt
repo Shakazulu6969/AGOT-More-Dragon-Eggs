@@ -24,19 +24,23 @@ scripted_effect end_sacrifice_choice_effect = {
 	trigger_event = agot_dragon_hatching.0014
 }
 
+scripted_trigger valid_hatching_sacrifice = {
+	is_ai = yes # Maybe players later but for now just AI
+}
+
 agot_dragon_hatching.0001 = { #knowledge activity hatch start
 	type = activity_event
 	title = agot_dragon_hatching.0001.t
 	desc = agot_dragon_hatching.0001.desc
 	theme = dragon
 
+
 	widget = {
 		is_shown = {
 			is_ai = no
 		}
-		gui = "mde_hatching_egg_selection"
+		gui = "mde_hatching_egg_selection" # MDE Modified
 		container = "custom_widgets_container"
-
 	}
 
 	left_portrait = {
@@ -44,7 +48,7 @@ agot_dragon_hatching.0001 = { #knowledge activity hatch start
 		animation = throne_room_writer
 	}
 
-	immediate = {
+	immediate = { # MDE Modified
 		every_character_artifact = {
 			limit = {
 				has_variable = dragon_egg
@@ -70,19 +74,19 @@ agot_dragon_hatching.0001 = { #knowledge activity hatch start
 		var:selected_artifact = {
 			set_variable = agot_artifact_cannot_gift
 		}
-		every_in_list = {
+		every_in_list = { # MDE Modified
 			variable = mde_egg_hatching_remove_list
 			set_variable = extra_egg_to_hatch
 		}
 	}
 
 	after = {
-		every_in_list = {
+		every_in_list = { # MDE Modified
 			list = mde_egg_hatching_remove_list
 			set_variable = extra_egg_to_hatch
 		}
 		clear_variable_list = possible_artifacts
-		clear_variable_list = mde_egg_hatching_remove_list
+		clear_variable_list = mde_egg_hatching_remove_list # MDE Modified
 		remove_variable = selected_artifact
 	}
 }
@@ -98,9 +102,8 @@ agot_dragon_hatching.0002 = { #esoteric activity hatch start
 		is_shown = {
 			is_ai = no
 		}
-		gui = "mde_hatching_egg_selection"
+		gui = "mde_hatching_egg_selection" # MDE Modified
 		container = "custom_widgets_container"
-
 	}
 
 	left_portrait = {
@@ -108,7 +111,7 @@ agot_dragon_hatching.0002 = { #esoteric activity hatch start
 		animation = throne_room_writer
 	}
 
-	immediate = {
+	immediate = { # MDE Modified
 		every_character_artifact = {
 			limit = {
 				has_variable = dragon_egg
@@ -135,19 +138,19 @@ agot_dragon_hatching.0002 = { #esoteric activity hatch start
 		var:selected_artifact = {
 			set_variable = agot_artifact_cannot_gift
 		}
-		every_in_list = {
+		every_in_list = { # MDE Modified
 			variable = mde_egg_hatching_remove_list
 			set_variable = extra_egg_to_hatch
 		}
 	}
 
 	after = {
-		every_in_list = {
+		every_in_list = { # MDE Modified
 			list = mde_egg_hatching_remove_list
 			set_variable = extra_egg_to_hatch
 		}
 		clear_variable_list = possible_artifacts
-		clear_variable_list = mde_egg_hatching_remove_list
+		clear_variable_list = mde_egg_hatching_remove_list # MDE Modified
 		remove_variable = selected_artifact
 	}
 }
@@ -841,8 +844,6 @@ agot_dragon_hatching.0009 = { # host sacrifice choice event, blood
 		random_prisoner = {
 			limit = {
 				is_ai = yes # Maybe players later but for now just AI
-				age > 4 # No babies - bit dark
-				is_lowborn = no # No peasants, not important enough
 			}
 			save_scope_as = prisoner_blood_sacrifice
 		}
@@ -1163,9 +1164,7 @@ agot_dragon_hatching.0011 = { # host sacrifice choice event, life
 		}
 		random_prisoner = {
 			limit = {
-				is_ai = yes # Maybe players later but for now just AI
-				age > 4 # No babies - bit dark
-				is_lowborn = no # No peasants, not important enough
+				valid_hatching_sacrifice = yes
 			}
 			save_scope_as = prisoner_life_sacrifice # This is just to check there are valid candidates
 		}
@@ -1448,6 +1447,9 @@ agot_dragon_hatching.0012 = { # host sacrifice choice event, life, prisoner sele
 				is_ai = no
 			}
 			every_prisoner = {
+				limit = {
+					valid_hatching_sacrifice = yes
+				}
 				root = {
 					add_to_variable_list = {
 						name = possible_characters
@@ -1463,6 +1465,9 @@ agot_dragon_hatching.0012 = { # host sacrifice choice event, life, prisoner sele
 		}
 		else = {
 			random_prisoner = {
+				limit = {
+					valid_hatching_sacrifice = yes
+				}
 				root = { set_variable = { name = si_selected_character value = prev } }
 			}
 		}
@@ -4138,7 +4143,7 @@ agot_dragon_hatching.0101 = { # Host
 		display_hatching_bad_outcome_results = yes
 		action_hatching_bad_outcome_results = yes
 		destroy_artifact = scope:egg
-		if = {
+		if = { # MDE Modified
 			limit = {
 				NOT = {
 					has_game_rule = can_hatch_multiple_dragons_no
@@ -4219,7 +4224,7 @@ agot_dragon_hatching.0201 = { # Host
 		display_hatching_bad_outcome_results = yes
 		action_hatching_bad_outcome_results = yes
 		destroy_artifact = scope:egg
-		if = {
+		if = { # MDE Modified
 			limit = {
 				NOT = {
 					has_game_rule = can_hatch_multiple_dragons_no
@@ -4327,7 +4332,7 @@ agot_dragon_hatching.0303 = { # Host - egg is destroyed
 			diligent = minor_stress_impact_gain
 		}
 		destroy_artifact = scope:egg
-		if = {
+		if = { # MDE Modified
 			limit = {
 				NOT = {
 					has_game_rule = can_hatch_multiple_dragons_no
@@ -4335,8 +4340,10 @@ agot_dragon_hatching.0303 = { # Host - egg is destroyed
 			}
 			every_character_artifact = {
 				limit = {
-					has_variable = dragon_egg
-					has_variable = extra_egg_to_hatch
+					has_all_variables = {
+						name = dragon_egg
+						name = extra_egg_to_hatch
+					}
 				}
 				destroy_artifact = this
 			}
@@ -4445,7 +4452,7 @@ agot_dragon_hatching.0401 = { # Host
 		animation = admiration
 	}
 	right_portrait = {
-		character = scope:dragon_first
+		character = scope:dragon_first # MDE Modified
 		animation = dragon_main
 		camera = camera_dragon_event_standing_baby
 
@@ -4456,9 +4463,22 @@ agot_dragon_hatching.0401 = { # Host
 	immediate = {
 		scope:activity.var:selected_egg = { save_scope_as = alternative_egg_scope } # "egg" as a scope causes problems. Too many eggs in the basket
 		hidden_effect = {
-			agot_spawn_bonded_hatchling_from_egg_effect = {
-				OWNER = scope:host
-				EGG = scope:alternative_egg_scope
+			if = { # MDE Modified
+				limit = {
+					scope:host = {
+						NOR = {
+							has_trait = dragonrider
+							has_trait = dragonwidowed
+						}
+					}
+				}
+				agot_spawn_bonded_hatchling_from_egg_effect = {
+					OWNER = scope:host
+					EGG = scope:alternative_egg_scope
+				}
+			}
+			else = {
+				agot_spawn_owned_hatchling_from_egg_effect = { OWNER = scope:host EGG = scope:alternative_egg_scope }
 			}
 			scope:dragon = {
 				add_trait = dragon_destined
@@ -4476,80 +4496,96 @@ agot_dragon_hatching.0401 = { # Host
 				}
 				scope:dragon = { add_trait = dragon_destined }
 			}
-			if = {
+			if = { # MDE Modified
 				limit = { has_game_rule = can_hatch_multiple_dragons_yes_all }
 				every_character_artifact = { # Destroy other eggs too
 					limit = {
 						has_variable = dragon_egg
+						has_variable = extra_egg_to_hatch
 					}
 					save_scope_as = this_egg
 					agot_spawn_owned_hatchling_from_egg_effect = { OWNER = scope:host EGG = scope:this_egg }
 				}
 			}
 			else = {
-				every_character_artifact = {
+				if = {
 					limit = {
-						has_variable = dragon_egg
-						has_variable = extra_egg_to_hatch
-					}
-					save_scope_as = this_egg
-					random_list = {
-						5 = {
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_25_percent
-								add = 20
-							}
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_50_percent
-								add = 45
-							}
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_75_percent
-								add = 70
-							}
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_95_percent
-								add = 90
-							}
-							modifier = {
-								has_variable = dragon_embryo
-								OR = {
-									has_game_rule = agot_canon_dragons_enabled_traits
-									has_game_rule = agot_canon_dragons_enabled
-								}
-								factor = 1000
-							}
-							agot_spawn_owned_hatchling_from_egg_effect = { OWNER = scope:host EGG = scope:this_egg }
-
+						NOT = {
+							has_game_rule = can_hatch_multiple_dragons_no
 						}
-						95 = {
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_25_percent
-								add = -20
-							}
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_50_percent
-								add = -45
-							}
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_75_percent
-								add = -70
-							}
-							modifier = {
-								has_game_rule = can_hatch_multiple_dragons_yes_95_percent
-								add = -90
-							}
-							modifier = {
-								has_variable = dragon_embryo
-								OR = {
-									has_game_rule = agot_canon_dragons_enabled_traits
-									has_game_rule = agot_canon_dragons_enabled
+					}
+					every_character_artifact = {
+						limit = {
+							has_variable = dragon_egg
+							has_variable = extra_egg_to_hatch
+						}
+						save_scope_as = this_egg
+						random_list = {
+							5 = {
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_25_percent
+									add = 20
 								}
-								factor = 0
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_50_percent
+									add = 45
+								}
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_75_percent
+									add = 70
+								}
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_95_percent
+									add = 90
+								}
+								modifier = {
+									has_variable = dragon_embryo
+									agot_canon_dragons_enabled = yes
+									has_game_rule = canon_dragon_egg_hatch_likelihood_less_likely
+									factor = 0.5
+								}
+								modifier = {
+									has_variable = dragon_embryo
+									agot_canon_dragons_enabled = yes
+									has_game_rule = canon_dragon_egg_hatch_likelihood_more_likely
+									factor = 2
+								}
+								modifier = {
+									has_variable = dragon_embryo
+									agot_canon_dragons_enabled = yes
+									has_game_rule = canon_dragon_egg_hatch_likelihood_common
+									factor = 5
+								}
+								agot_spawn_owned_hatchling_from_egg_effect = { OWNER = scope:host EGG = scope:this_egg }
+
 							}
-							save_scope_as = this_egg
-							hidden_effect = {
-								root = { destroy_owned_artifact = scope:this_egg }
+							95 = {
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_25_percent
+									add = -20
+								}
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_50_percent
+									add = -45
+								}
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_75_percent
+									add = -70
+								}
+								modifier = {
+									has_game_rule = can_hatch_multiple_dragons_yes_95_percent
+									add = -90
+								}
+								modifier = {
+									has_variable = dragon_embryo
+									agot_canon_dragons_enabled = yes
+									has_game_rule = canon_dragon_egg_hatch_likelihood_guaranteed
+									factor = 0
+								}
+								save_scope_as = this_egg
+								hidden_effect = {
+									root = { destroy_owned_artifact = scope:this_egg }
+								}
 							}
 						}
 					}
@@ -4560,7 +4596,10 @@ agot_dragon_hatching.0401 = { # Host
 				value = 9000
 			}
 			every_courtier = {
-				limit = { has_trait = dragon }
+				limit = { 
+					has_trait = dragon
+					age < 2
+				}
 				add_to_list = hatched_dragons
 				root = {
 					change_variable = {
@@ -4571,6 +4610,7 @@ agot_dragon_hatching.0401 = { # Host
 			}
 			every_courtier = {
 				limit = { 
+					age < 1
 					has_trait = dragon
 					NOT = { has_trait = dragon_destined }
 				}
@@ -4580,7 +4620,7 @@ agot_dragon_hatching.0401 = { # Host
 		scope:activity = {
 			set_variable = {
 				name = hatched_dragon
-				value = scope:dragon_first
+				value = scope:dragon_first # MDE Modified
 			}
 		}
 		play_music_cue = mood_rhaenyra
@@ -4595,7 +4635,7 @@ agot_dragon_hatching.0401 = { # Host
 			}
 			complete_activity_intent = yes
 		}
-		every_in_list = {
+		every_in_list = { # MDE Modified
 			list = hatched_dragons
 			save_scope_as = dragon
 			custom_tooltip = dragon_has_hatched_tt
@@ -4628,10 +4668,10 @@ agot_dragon_hatching.0401 = { # Host
 					is_female = no
 				}
 			}
-			give_nickname = nick_the_father_of_dragons
+			give_nickname = nick_agot_the_father_of_dragons
 		}
 		else = {
-			give_nickname = nick_the_mother_of_dragons
+			give_nickname = nick_agot_the_mother_of_dragons
 		}
 		every_in_list = {
 			list = hatched_dragons
@@ -4720,20 +4760,22 @@ agot_dragon_hatching.9999 = { # Kill host via sacrifice if they should be dead
 			}
 			# Destroy the egg if failed
 			destroy_artifact = scope:activity.var:selected_egg
-			if = {
-			limit = {
-				NOT = {
-					has_game_rule = can_hatch_multiple_dragons_no
-				}
-			}
-			every_character_artifact = {
+			if = { # MDE Modified
 				limit = {
-					has_variable = dragon_egg
-					has_variable = extra_egg_to_hatch
+					NOT = {
+						has_game_rule = can_hatch_multiple_dragons_no
+					}
 				}
-				destroy_artifact = this
+				every_character_artifact = {
+					limit = {
+						has_all_variables = {
+							name = dragon_egg
+							name = extra_egg_to_hatch
+						}
+					}
+					destroy_artifact = this
+				}
 			}
-		}
 		}
 		if = {
 			limit = {

@@ -88,7 +88,7 @@
 							widget = {
 								
 								widget = {
-									visible = "[GetScriptedGui('dp_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+									visible = "[GetScriptedGui('mde_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
 									position = { 0 3 }
 									parentanchor = left
 									agot_coa_house_microscopic = {
@@ -98,7 +98,7 @@
 									}
 								}
 								widget = {
-									visible = "[GetScriptedGui('dp_dragon_is_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+									visible = "[GetScriptedGui('mde_dragon_is_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
 									position = { 0 3 }
 									parentanchor = left
 									agot_coa_house_microscopic = {

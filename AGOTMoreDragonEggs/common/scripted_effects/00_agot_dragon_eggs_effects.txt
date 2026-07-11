@@ -136,6 +136,39 @@ agot_create_random_dragon_egg_artifact = {
 		1 = {
 			create_artifact_dragon_egg_whitegold_effect = { OWNER = $OWNER$ }
 		}
+		1 = {
+			create_artifact_dragon_egg_america_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_greyBlue_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_redGreen_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_lightBrown_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_redYellow_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_blackWhite_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_spotPurple_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_teal_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_tealSpot_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_weirwood_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_lime_effect = { OWNER = $OWNER$ }
+		}
 	}
 }
 agot_create_weighted_dragon_egg_artifact = {
@@ -144,53 +177,65 @@ agot_create_weighted_dragon_egg_artifact = {
 		75 = {
 			random_list = {
 				#Red
-				2 = {
+				6 = {
 					create_artifact_dragon_egg_red_effect = { OWNER = $OWNER$ }
 				}
 				#Orange
-				1 = {
+				2 = {
 					create_artifact_dragon_egg_orange_effect = { OWNER = $OWNER$ }
 				}
-				1 = {
+				2 = {
+					create_artifact_dragon_egg_lightBrown_effect = { OWNER = $OWNER$ }
+				}
+				2 = {
 					create_artifact_dragon_egg_brown_effect = { OWNER = $OWNER$ }
 				}
 				#Yellow
-				2 = {
+				6 = {
 					create_artifact_dragon_egg_yellow_effect = { OWNER = $OWNER$ }
 				}
 				#Green
-				2 = {
+				3 = {
 					create_artifact_dragon_egg_green_1_effect = { OWNER = $OWNER$ }
+				}
+				3 = {
+					create_artifact_dragon_egg_lime_effect = { OWNER = $OWNER$ }
 				}
 				#Blue
 				2 = {
 					create_artifact_dragon_egg_blue_effect = { OWNER = $OWNER$ }
 				}
-				#Purple
 				2 = {
+					create_artifact_dragon_egg_teal_effect = { OWNER = $OWNER$ }
+				}
+				2 = {
+					create_artifact_dragon_egg_greyBlue_effect = { OWNER = $OWNER$ }
+				}
+				#Purple
+				6 = {
 					create_artifact_dragon_egg_purple_effect = { OWNER = $OWNER$ }
 				}
 				#Pink
-				2 = {
+				6 = {
 					create_artifact_dragon_egg_pink_effect = { OWNER = $OWNER$ }
 				}
 				#Fuschia
-				2 = {
+				6 = {
 					create_artifact_dragon_egg_palered_effect = { OWNER = $OWNER$ }
 				}
 				#White
-				2 = {
+				6 = {
 					create_artifact_dragon_egg_white_effect = { OWNER = $OWNER$ }
 				}
 				#Grey
-				1 = {
+				3 = {
 					create_artifact_dragon_egg_grey_1_effect = { OWNER = $OWNER$ }
 				}
-				1 = {
+				3 = {
 					create_artifact_dragon_egg_grey_2_effect = { OWNER = $OWNER$ }
 				}
 				#Black
-				1 = {
+				6 = {
 					create_artifact_dragon_egg_black_effect = { OWNER = $OWNER$ }
 				}
 			}
@@ -268,6 +313,15 @@ agot_create_weighted_dragon_egg_artifact = {
 				1 = {
 					create_artifact_dragon_egg_tan_effect = { OWNER = $OWNER$ }
 				}
+				1 = {
+					create_artifact_dragon_egg_redYellow_effect = { OWNER = $OWNER$ }
+				}
+				1 = {
+					create_artifact_dragon_egg_blackWhite_effect = { OWNER = $OWNER$ }
+				}
+				1 = {
+					create_artifact_dragon_egg_weirwood_effect = { OWNER = $OWNER$ }
+				}
 				#Metallic
 				1 = {
 					create_artifact_dragon_egg_bronze_effect = { OWNER = $OWNER$ }
@@ -297,6 +351,18 @@ agot_create_weighted_dragon_egg_artifact = {
 				1 = {
 					create_artifact_dragon_egg_redblackgold_effect = { OWNER = $OWNER$ }
 				}
+				1 = {
+					create_artifact_dragon_egg_spotPurple_effect = { OWNER = $OWNER$ }
+				}
+				1 = {
+					create_artifact_dragon_egg_tealSpot_effect = { OWNER = $OWNER$ }
+				}
+				1 = {
+					create_artifact_dragon_egg_redGreen_effect = { OWNER = $OWNER$ }
+				}
+				1 = {
+					create_artifact_dragon_egg_america_effect = { OWNER = $OWNER$ }
+				}
 			}
 		}
 	}
@@ -306,13 +372,14 @@ agot_create_every_dragon_egg_artifact = { # loosely ordered by colour
 	create_artifact_dragon_egg_blackred_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_redblackgold_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_darkred_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_america_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_red_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_palered_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_magma_effect = { OWNER = $OWNER$ }
-	create_artifact_dragon_egg_sunburst_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_rainbowgold_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_sunburst_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_redYellow_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_bronze_effect = { OWNER = $OWNER$ }
-	create_artifact_dragon_egg_flame_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_orange_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_yellow_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_blackyellow_effect = { OWNER = $OWNER$ }
@@ -320,10 +387,15 @@ agot_create_every_dragon_egg_artifact = { # loosely ordered by colour
 	create_artifact_dragon_egg_yellowgreen_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_greygreenyellow_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_blackgreen_effect = { OWNER = $OWNER$ }
-	create_artifact_dragon_egg_greenorange_effect = { OWNER = $OWNER$ }
-	create_artifact_dragon_egg_greengrey_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_green_1_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_green_2_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_redGreen_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_greenorange_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_lime_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_greengrey_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_teal_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_tealSpot_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_greyBlue_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_blue_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_darkblue_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_frost_effect = { OWNER = $OWNER$ }
@@ -335,209 +407,257 @@ agot_create_every_dragon_egg_artifact = { # loosely ordered by colour
 	create_artifact_dragon_egg_darkpurple_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_purple_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_pinkspot_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_spotPurple_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_pink_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_palepink_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_rainbow_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_white_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_silver_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_blackWhite_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_grey_1_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_grey_2_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_black_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_brown_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_brownspots_effect = { OWNER = $OWNER$ }
-	create_artifact_dragon_egg_tan_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_lightBrown_effect = { OWNER = $OWNER$ }
 	create_artifact_dragon_egg_whitegold_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_tan_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_flame_effect = { OWNER = $OWNER$ }
+	create_artifact_dragon_egg_weirwood_effect = { OWNER = $OWNER$ }
 }
 agot_create_dragon_egg_from_selection = {
 	if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:blackdarkred }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:blackdarkred }
 		create_artifact_dragon_egg_blackdarkred_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:blackred }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:blackred }
 		create_artifact_dragon_egg_blackred_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:redblackgold }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:redblackgold }
 		create_artifact_dragon_egg_redblackgold_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:darkred }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:darkred }
 		create_artifact_dragon_egg_darkred_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:red }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:red }
 		create_artifact_dragon_egg_red_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:palered }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:palered }
 		create_artifact_dragon_egg_palered_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:magma }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:magma }
 		create_artifact_dragon_egg_magma_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:sunburst }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:sunburst }
 		create_artifact_dragon_egg_sunburst_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:rainbowgold }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:rainbowgold }
 		create_artifact_dragon_egg_rainbowgold_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:bronze }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:bronze }
 		create_artifact_dragon_egg_bronze_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:flame }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:flame }
 		create_artifact_dragon_egg_flame_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:orange }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:orange }
 		create_artifact_dragon_egg_orange_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:yellow }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:yellow }
 		create_artifact_dragon_egg_yellow_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:blackyellow }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:blackyellow }
 		create_artifact_dragon_egg_blackyellow_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:gold }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:gold }
 		create_artifact_dragon_egg_gold_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:yellowgreen }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:yellowgreen }
 		create_artifact_dragon_egg_yellowgreen_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:greygreenyellow }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:greygreenyellow }
 		create_artifact_dragon_egg_greygreenyellow_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:blackgreen }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:blackgreen }
 		create_artifact_dragon_egg_blackgreen_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:greenorange }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:greenorange }
 		create_artifact_dragon_egg_greenorange_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:greengrey }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:greengrey }
 		create_artifact_dragon_egg_greengrey_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:green_1 }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:green_1 }
 		create_artifact_dragon_egg_green_1_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:green_2 }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:green_2 }
 		create_artifact_dragon_egg_green_2_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:blue }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:blue }
 		create_artifact_dragon_egg_blue_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:darkblue }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:darkblue }
 		create_artifact_dragon_egg_darkblue_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:frost }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:frost }
 		create_artifact_dragon_egg_frost_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:icefire }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:icefire }
 		create_artifact_dragon_egg_icefire_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:palebluepink }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:palebluepink }
 		create_artifact_dragon_egg_palebluepink_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:goldpink }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:goldpink }
 		create_artifact_dragon_egg_goldpink_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:purplegold }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:purplegold }
 		create_artifact_dragon_egg_purplegold_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:bluebronze }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:bluebronze }
 		create_artifact_dragon_egg_bluebronze_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:darkpurple }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:darkpurple }
 		create_artifact_dragon_egg_darkpurple_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:purple }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:purple }
 		create_artifact_dragon_egg_purple_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:pinkspot }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:pinkspot }
 		create_artifact_dragon_egg_pinkspot_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:pink }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:pink }
 		create_artifact_dragon_egg_pink_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:palepink }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:palepink }
 		create_artifact_dragon_egg_palepink_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:rainbow }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:rainbow }
 		create_artifact_dragon_egg_rainbow_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:white }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:white }
 		create_artifact_dragon_egg_white_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:silver }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:silver }
 		create_artifact_dragon_egg_silver_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:grey_1 }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:grey_1 }
 		create_artifact_dragon_egg_grey_1_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:grey_2 }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:grey_2 }
 		create_artifact_dragon_egg_grey_2_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:black }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:black }
 		create_artifact_dragon_egg_black_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:brown }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:brown }
 		create_artifact_dragon_egg_brown_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:brownspots }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:brownspots }
 		create_artifact_dragon_egg_brownspots_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:tan }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:tan }
 		create_artifact_dragon_egg_tan_effect = { OWNER = $OWNER$ }
 	}
 	else_if = {
-		limit = { $OWNER$.var:selected_artifact.var:dragon_egg_color = flag:whitegold }
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:whitegold }
 		create_artifact_dragon_egg_whitegold_effect = { OWNER = $OWNER$ }
 	}
-}
-agot_create_random_brown_dragon_egg_artifact = {
-	random_list = { # Random Brown Egg
-		1 = {
-			create_artifact_dragon_egg_brown_effect = { OWNER = $OWNER$ }
-		}
-		1 = {
-			create_artifact_dragon_egg_brownspots_effect = { OWNER = $OWNER$ }
-		}
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:america }
+		create_artifact_dragon_egg_america_effect = { OWNER = $OWNER$ }
+	}
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:greyBlue }
+		create_artifact_dragon_egg_greyBlue_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:redGreen }
+		create_artifact_dragon_egg_redGreen_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:lightBrown }
+		create_artifact_dragon_egg_lightBrown_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:redYellow }
+		create_artifact_dragon_egg_redYellow_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:blackWhite }
+		create_artifact_dragon_egg_blackWhite_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:spotPurple }
+		create_artifact_dragon_egg_spotPurple_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:teal }
+		create_artifact_dragon_egg_teal_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:tealSpot }
+		create_artifact_dragon_egg_tealSpot_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:weirwood }
+		create_artifact_dragon_egg_weirwood_effect = { OWNER = $OWNER$ }
+	}
+
+	else_if = {
+		limit = { $OWNER$.var:selected_artifact_tall.var:dragon_egg_color = flag:lime }
+		create_artifact_dragon_egg_lime_effect = { OWNER = $OWNER$ }
 	}
 }
 agot_create_random_white_dragon_egg_artifact = {
@@ -553,6 +673,18 @@ agot_create_random_white_dragon_egg_artifact = {
 		}
 		1 = {
 			create_artifact_dragon_egg_white_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_blackWhite_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_spotPurple_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_tealSpot_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_weirwood_effect = { OWNER = $OWNER$ }
 		}
 	}
 }
@@ -581,6 +713,9 @@ agot_create_random_black_dragon_egg_artifact = {
 		}
 		1 = {
 			create_artifact_dragon_egg_blackdarkred_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_blackWhite_effect = { OWNER = $OWNER$ }
 		}
 	}
 }
@@ -616,6 +751,18 @@ agot_create_random_red_dragon_egg_artifact = {
 		1 = {
 			create_artifact_dragon_egg_blackdarkred_effect = { OWNER = $OWNER$ }
 		}
+		1 = {
+			create_artifact_dragon_egg_america_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_redGreen_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_redYellow_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_weirwood_effect = { OWNER = $OWNER$ }
+		}
 	}
 }
 agot_create_random_orange_dragon_egg_artifact = {
@@ -640,6 +787,9 @@ agot_create_random_orange_dragon_egg_artifact = {
 		}
 		1 = {
 			create_artifact_dragon_egg_icefire_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_lightBrown_effect = { OWNER = $OWNER$ }
 		}
 	}
 }
@@ -669,6 +819,9 @@ agot_create_random_yellow_dragon_egg_artifact = {
 		1 = {
 			create_artifact_dragon_egg_greygreenyellow_effect = { OWNER = $OWNER$ }
 		}
+		1 = {
+			create_artifact_dragon_egg_redYellow_effect = { OWNER = $OWNER$ }
+		}
 	}
 }
 agot_create_random_green_dragon_egg_artifact = {
@@ -690,6 +843,12 @@ agot_create_random_green_dragon_egg_artifact = {
 		}
 		1 = {
 			create_artifact_dragon_egg_greygreenyellow_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_redGreen_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_lime_effect = { OWNER = $OWNER$ }
 		}
 	}
 }
@@ -713,6 +872,18 @@ agot_create_random_blue_dragon_egg_artifact = {
 		1 = {
 			create_artifact_dragon_egg_icefire_effect = { OWNER = $OWNER$ }
 		}
+		1 = {
+			create_artifact_dragon_egg_america_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_greyBlue_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_teal_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_tealSpot_effect = { OWNER = $OWNER$ }
+		}
 	}
 }
 agot_create_random_purple_dragon_egg_artifact = {
@@ -725,6 +896,9 @@ agot_create_random_purple_dragon_egg_artifact = {
 		}
 		1 = {
 			create_artifact_dragon_egg_purple_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_spotPurple_effect = { OWNER = $OWNER$ }
 		}
 	}
 }
@@ -1103,6 +1277,83 @@ create_artifact_dragon_egg_icefire_effect = {
 	}
 }
 
+create_artifact_dragon_egg_america_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = america
+	}
+}
+
+create_artifact_dragon_egg_greyBlue_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = greyBlue
+	}
+}
+
+create_artifact_dragon_egg_redGreen_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = redGreen
+	}
+}
+
+create_artifact_dragon_egg_lightBrown_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = lightBrown
+	}
+}
+
+create_artifact_dragon_egg_redYellow_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = redYellow
+	}
+}
+
+create_artifact_dragon_egg_blackWhite_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = blackWhite
+	}
+}
+
+create_artifact_dragon_egg_spotPurple_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = spotPurple
+	}
+}
+
+create_artifact_dragon_egg_teal_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = teal
+	}
+}
+
+create_artifact_dragon_egg_tealSpot_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = tealSpot
+	}
+}
+
+create_artifact_dragon_egg_weirwood_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = weirwood
+	}
+}
+
+create_artifact_dragon_egg_lime_effect = {
+	create_artifact_dragon_egg_wrapper_effect = {
+		OWNER = $OWNER$
+		COLOR = lime
+	}
+}
+
 create_artifact_dragon_egg_wrapper_effect = {
 	create_artifact_dragon_egg_effect = {
 		OWNER = $OWNER$
@@ -1464,7 +1715,7 @@ agot_set_living_egg_description = {
 			set_artifact_description = dragon_egg_gen_parent
 		}
 	}
-	if = {
+	if = { # MDE Modified
 		limit = {
 			has_variable = dragon_embryo
 		}
@@ -2239,4 +2490,18 @@ agot_dragon_assign_parent_congenital_traits = {
 
 	# Random Traits
 	scope:dragon = { agot_give_random_physical_traits = yes }
+}
+
+agot_create_random_brown_dragon_egg_artifact = { # MDE Modified
+	random_list = { # Random Brown Egg
+		1 = {
+			create_artifact_dragon_egg_brown_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_brownspots_effect = { OWNER = $OWNER$ }
+		}
+		1 = {
+			create_artifact_dragon_egg_lightBrown_effect = { OWNER = $OWNER$ }
+		}
+	}
 }

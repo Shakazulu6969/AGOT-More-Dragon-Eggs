@@ -1,0 +1,70 @@
+﻿widget = {
+	allow_outside = yes
+	name = "event_window_ingame_gamerule_manager"
+	size = { 800 430 }
+	vbox = {
+		allow_outside = yes
+		margin = { 0 -0 }
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			minimumsize = { 460 37 } # Size of the container of artifacts
+			blockoverride "scrollbox_content" {
+				vbox = {
+					spacing = 6
+					hbox = {
+						button_standard = {
+							size = { 245 68 }
+							using = tooltip_ws
+							layoutpolicy_vertical = expanding
+
+							#enabled = "[GetScriptedGui( 'mde_show_dragonpit_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+							#down = "[GetScriptedGui( 'mde_show_dragonpit_button_menu_toggle' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[GetScriptedGui( 'find_dragon_egg_game_rule_val_plus' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+							background = {
+								using = Background_Area_Light
+								spriteborder = { 10 0 }
+								
+							}
+
+							flowcontainer = {
+								parentanchor = center|vcenter
+								icon = {
+									texture = "gfx/interface/icons/building_types/icon_building_dragonpit.dds"
+									size = { 30 30 }
+									modify_texture = {
+										name = "white_icon"
+										alpha = 1
+									}
+								}
+								text_single = {
+									fontsize = 16
+									name = "dragonpit_button"
+									raw_text = "[EmptyScope.ScriptValue('find_dragon_egg_game_rule_val')]"
+									#using = Font_Size_Big
+									align = center
+								}
+								
+							}
+					
+
+
+		
+							#tooltip_offset = { 0 0 }
+							#tooltip_verticalbehavior = slide
+							#tooltip_horizontalbehavior = mirror
+							#tooltip = "NO_DRAGONPITS_TOOLTIP"
+							#tooltip_visible = "[Not(GetScriptedGui( 'mde_show_dragonpit_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+							
+							expand = {}
+						}
+					}
+				}
+				spacer = { size = { 0 20 } }
+			}
+		}
+	}
+}

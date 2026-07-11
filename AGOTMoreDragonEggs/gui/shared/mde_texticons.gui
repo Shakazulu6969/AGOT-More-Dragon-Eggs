@@ -220,3 +220,23 @@ texticon = {
 		fontsize = 16
 	}
 }
+
+texticon = {
+	icon = historical_character_icon_small
+	iconsize = {
+		texture = "gfx/interface/icons/historical_character.dds"
+		size = { 20 20 }
+		offset = { 0 4 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = icon_kingsguard
+	iconsize = {
+		texture = "gfx/interface/icons/character_interactions/icon_kingsguard.dds"
+		size = { 30 30 }
+		offset = { 0 9 }
+		fontsize = 16
+	}
+}

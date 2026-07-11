@@ -1,0 +1,97 @@
+﻿@main_light_radius = 160
+@main_light_height = 260
+@main_light_angle = 160
+@main_cubemap_intensity = 0.4
+
+environment_dragon_portrait = {
+
+	cubemap = "gfx/portraits/environments/events_bp1_plains.dds"
+	cubemap_intensity = 0.4
+
+	lights = {
+		#########################################################################
+		#								KEY LIGHT								#
+		#########################################################################
+		0 = {
+			type = "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.1 0.45 1.5 }
+			position = cylindrical{ @main_light_radius @main_light_height @main_light_angle }
+			position_node = {
+				default = dragon_origin
+			}
+
+			look_at = { 0 0 0 }
+			look_at_node = {
+				default = dragon_origin
+			}
+		}
+
+		#########################################################################
+		#							RIGHT RIM LIGHT								#
+		#########################################################################
+		1 = {
+
+			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.05 0.8 0.3 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ @main_light_radius 360 -160 } # Radius, height, angle
+			position_node = {
+			default = camera_torso_look_at
+		}
+
+			# For spot lights and directional lights
+			look_at = { 0 -35 0 }
+			look_at_node = {
+				default = dragon_origin
+			}
+
+			# For spot lights and point lights
+			# radius = 5000
+			# falloff = 50
+
+			# For point lights
+			# outer_cone_angle = 55
+			# inner_cone_angle = 0
+		}
+
+	# 	#########################################################################
+	# 	#							LEFT RIM LIGHT								#
+	# 	#########################################################################
+		2 = {
+			type = "directional_light"	# Valid types are "spot_light", "point_light", and "directional_light"
+			affected_by_shadow = yes
+
+			color = hsv{ 0.1 0.7 0.8 } # Hue, saturation, value. Increase value for more intense lights
+			position = cylindrical{ 200 100 180 } # Radius, height, angle
+			position_node = {
+			default = camera_torso_look_at
+		}
+
+			# For spot lights and directional lights
+			look_at = { 0 18 0 }
+			look_at_node = {
+				default = dragon_origin
+			}
+
+			# For spot lights and point lights
+			# radius = 5000
+			# falloff = 50
+
+			# # For point lights
+			# outer_cone_angle = 55
+			# inner_cone_angle = 0
+		}
+	}
+
+	shadow_camera = {
+		position = cylindrical { 175 300 @main_light_angle }
+		look_at = { 0 0 0 }
+		look_at_node = { default = dragon_origin }   # ⬅ was camera_torso_look_at
+		fov = 50
+		camera_near_far = { 100 500 }
+	}
+
+}

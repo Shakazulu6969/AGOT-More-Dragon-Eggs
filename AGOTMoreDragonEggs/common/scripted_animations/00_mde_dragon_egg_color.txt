@@ -812,4 +812,104 @@ mde_holding_dragon_egg_with_target_animation = {
 		}
 		animation = agot_egg_icefire
 	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:america
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_america
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:greyBlue
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_greyBlue
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:redGreen
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_redGreen
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:lightBrown
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_lightBrown
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:redYellow
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_redYellow
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:blackWhite
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_blackWhite
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:spotPurple
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_spotPurple
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:teal
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_teal
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:tealSpot
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_tealSpot
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:weirwood
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_weirwood
+	}
+	triggered_animation = {
+		trigger = {
+			scope:egg_target = {
+				var:dragon_egg_color ?= flag:lime
+				has_variable = dragon_egg
+			}
+		}
+		animation = agot_egg_lime
+	}
 }
+

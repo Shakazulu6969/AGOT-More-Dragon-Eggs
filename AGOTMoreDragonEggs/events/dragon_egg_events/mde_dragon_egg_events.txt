@@ -38,28 +38,25 @@ mde_dragon_eggs_events.0001 = { #Cannibal
 		}
 		set_variable = had_event_dragonlore_0008
 		character:dragon_cannibal = { save_scope_as = cannibal } #for loc
-		hidden_effect = {
-			random_list = {
-				8192 = {
-					save_scope_value_as = {
-						name = cannibal_spawn_flag
-						value = flag:laid_egg
-					}
-				}
-				2 = {
-					save_scope_value_as = {
-						name = cannibal_spawn_flag
-						value = flag:embryo_egg
-					}
-				}
-				#1 = {
-				#	save_scope_value_as = {
-				#		name = cannibal_spawn_flag
-				#		value = flag:adult
-				#	}
-				#}
-			}
-		}
+		#hidden_effect = {
+		#	random_list = {
+		#		8192 = {
+		#			
+		#		}
+		#		2 = {
+		#			save_scope_value_as = {
+		#				name = cannibal_spawn_flag
+		#				value = flag:embryo_egg
+		#			}
+		#		}
+		#		#1 = {
+		#		#	save_scope_value_as = {
+		#		#		name = cannibal_spawn_flag
+		#		#		value = flag:adult
+		#		#	}
+		#		#}
+		#	}
+		#}
 	}
 
 	option = {
@@ -277,22 +274,22 @@ mde_dragon_eggs_events.0004 = { #Cannibal Skagos Egg
 
 	immediate = {
 		set_global_variable = { name = cannibal_egg_found }
-		if = {
-			limit = {
-				scope:cannibal_spawn ?= flag:embryo_egg
-			}
-			create_artifact_dragon_egg_cannibal_effect = { OWNER = root }
-			scope:newly_created_artifact = {
-				save_scope_as = found_dragon_egg
-			}
-		}
-		else = {
+		#if = {
+		#	limit = {
+		#		scope:cannibal_spawn ?= flag:embryo_egg
+		#	}
+		#	create_artifact_dragon_egg_cannibal_effect = { OWNER = root }
+		#	scope:newly_created_artifact = {
+		#		save_scope_as = found_dragon_egg
+		#	}
+		#}
+		#else = {
 			character:dragon_cannibal = { save_scope_as = dragon_parent }
 			create_artifact_dragon_egg_blackgreen_effect = { OWNER = root }
 			scope:newly_created_artifact = {
 				save_scope_as = found_dragon_egg
 			}
-		}
+		#}
 	}
 
 	option = {
@@ -365,7 +362,15 @@ mde_dragon_eggs_events.0006 = { #Vhagar Harrenhal Egg
 
 mde_dragon_eggs_events.0007 = { #Dragonstone Eggs
 	title = mde_dragon_eggs_events.0007.t
-	desc = mde_dragon_eggs_events.0007.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:spawn_missing_dragonstone_eggs ?= flag:yes }
+				desc = mde_dragon_eggs_events.0007.desc_missing
+			}
+			desc = mde_dragon_eggs_events.0007.desc
+		}
+	}
 	type = character_event
 	theme = dragon
 	right_portrait = {
@@ -373,7 +378,17 @@ mde_dragon_eggs_events.0007 = { #Dragonstone Eggs
 		scripted_animation = mde_holding_dragon_egg_animation
 	}
 	artifact = {
-		target = scope:epic
+		trigger = { exists = scope:found_dragon_egg_3 }
+		target = scope:found_dragon_egg_3
+		position = lower_right_portrait
+	}
+	artifact = {
+		trigger = { exists = scope:found_dragon_egg_2 }
+		target = scope:found_dragon_egg_2
+		position = lower_center_portrait
+	}
+	artifact = {
+		target = scope:found_dragon_egg
 		position = lower_left_portrait
 	}
 	override_background = {
@@ -381,44 +396,71 @@ mde_dragon_eggs_events.0007 = { #Dragonstone Eggs
 	}
 
 	immediate = {
+		character:Targaryen_65 = { save_scope_as = aegon_ii }
+		character:Targaryen_111 = { save_scope_as = valarr }
 		custom_tooltip = mde_dragon_eggs_events.0007.tt
 		hidden_effect = {
-			random_list = {
-				1 = {
-					character:dragon_nessarion = { save_scope_as = dragon_parent }
+			if = {
+				limit = {
+					scope:spawn_missing_dragonstone_eggs ?= flag:no
 				}
-				1 = {
-					trigger = { game_start_date >= 7935.1.1 }
-					character:dragon_meraxes = { save_scope_as = dragon_parent }
+				random_list = {
+					1 = {
+						character:dragon_nessarion = { save_scope_as = dragon_parent }
+					}
+					1 = {
+						trigger = { game_start_date >= 7935.1.1 }
+						character:dragon_meraxes = { save_scope_as = dragon_parent }
+					}
+					1 = {
+						trigger = { game_start_date >= 7959.1.1 }
+						character:dragon_vhagar = { save_scope_as = dragon_parent }
+					}
+					1 = {
+						trigger = { game_start_date >= 8017.1.1 }
+						character:dragon_quicksilver = { save_scope_as = dragon_parent }
+					}
+					1 = {
+						trigger = { game_start_date >= 8044.1.1 }
+						character:dragon_dreamfyre = { save_scope_as = dragon_parent }
+					}
+					1 = {
+						trigger = { game_start_date >= 8046.1.1 }
+						character:dragon_meleys = { save_scope_as = dragon_parent }
+					}
+					1 = {
+						trigger = { game_start_date >= 8049.1.1 }
+						character:dragon_silverwing = { save_scope_as = dragon_parent }
+						character:dragon_vermithor = { save_scope_as = dragon_parent_other }
+					}
+					1 = {
+						trigger = { game_start_date >= 8097.1.1 }
+						character:dragon_syrax = { save_scope_as = dragon_parent }
+						character:dragon_caraxes = { save_scope_as = dragon_parent_other }
+					}
 				}
-				1 = {
-					trigger = { game_start_date >= 7959.1.1 }
-					character:dragon_vhagar = { save_scope_as = dragon_parent }
-				}
-				1 = {
-					trigger = { game_start_date >= 8017.1.1 }
-					character:dragon_quicksilver = { save_scope_as = dragon_parent }
-				}
-				1 = {
-					trigger = { game_start_date >= 8044.1.1 }
-					character:dragon_dreamfyre = { save_scope_as = dragon_parent }
-				}
-				1 = {
-					trigger = { game_start_date >= 8046.1.1 }
-					character:dragon_meleys = { save_scope_as = dragon_parent }
-				}
-				1 = {
-					trigger = { game_start_date >= 8049.1.1 }
-					character:dragon_silverwing = { save_scope_as = dragon_parent }
-					character:dragon_vermithor = { save_scope_as = dragon_parent_other }
-				}
-				1 = {
-					trigger = { game_start_date >= 8097.1.1 }
-					character:dragon_syrax = { save_scope_as = dragon_parent }
-					character:dragon_caraxes = { save_scope_as = dragon_parent_other }
+				agot_create_weighted_dragon_egg_artifact = { OWNER = root }
+				scope:newly_created_artifact = {
+					save_scope_as = found_dragon_egg
 				}
 			}
-			agot_create_random_dragon_egg_artifact = { OWNER = root }
+			else = {
+				character:dragon_silverwing = { save_scope_as = dragon_parent }
+				character:dragon_vermithor = { save_scope_as = dragon_parent_other }
+				create_artifact_dragon_egg_darkpurple_effect = { OWNER = root }
+				scope:newly_created_artifact = {
+					save_scope_as = found_dragon_egg
+				}
+				create_artifact_dragon_egg_blackyellow_effect = { OWNER = root }
+				scope:newly_created_artifact = {
+					save_scope_as = found_dragon_egg_2
+				}
+				create_artifact_dragon_egg_rainbow_effect = { OWNER = root }
+				scope:newly_created_artifact = {
+					save_scope_as = found_dragon_egg_3
+				}
+				remove_global_variable = dragonstone_eggs_missing
+			}
 		}
 	}
 
@@ -563,10 +605,10 @@ mde_dragon_eggs_events.0009 = { #Moondancer Spicetown Egg
 	}
 
 	immediate = {
-		set_global_variable = { name = moondancer_egg_found }
+		set_global_variable = moondancer_egg_found
 		character:dragon_moondancer = { save_scope_as = dragon_parent }
 		character:dragon_vermax = { save_scope_as = dragon_parent_other }
-		create_artifact_dragon_egg_palebluepink_effect = { OWNER = root }
+		agot_create_random_pink_dragon_egg_artifact = { OWNER = root }
 		scope:newly_created_artifact = {
 			save_scope_as = found_dragon_egg
 		}
@@ -602,7 +644,6 @@ mde_dragon_eggs_events.0010 = { #Nagga
 		is_ruler = yes
 		is_location_valid_for_travel_event_on_land = yes #Should not be needed...
 		NOT = { exists = var:had_event_dragonlore_nagga}
-		game_start_date > 8130.5.1
 	}
 
 	immediate = {
@@ -670,8 +711,8 @@ mde_dragon_eggs_events.0010 = { #Nagga
 							faith = faith:drowned_god
 						}
 						modifier = {
-							is_character_greyjoy_6 = yes
-							factor = 20
+							has_character_flag = is_Greyjoy_6
+							add = 20
 						}
 						modifier = {
 							add = 12
@@ -681,7 +722,7 @@ mde_dragon_eggs_events.0010 = { #Nagga
 							add = 225
 							has_game_rule = very_likely_spawn
 						}
-						trigger_event = mde_dragon_eggs_events.0009
+						trigger_event = mde_dragon_eggs_events.0011
 					}
 					299 = {
 						modifier = {
@@ -696,7 +737,6 @@ mde_dragon_eggs_events.0010 = { #Nagga
 				}
 			}
 		}
-		else = { }
 	}
 }
 
@@ -867,7 +907,6 @@ mde_dragon_eggs_events.0012 = { #Meraxes
 				}
 			}
 		}
-		else = { }
 	}
 }
 
@@ -894,7 +933,7 @@ mde_dragon_eggs_events.0013 = { #Meraxes Hellholt Egg
 		
 		character:dragon_meraxes = { save_scope_as = dragon_parent }
 		character:dragon_balerion = { save_scope_as = dragon_parent_other }
-		create_artifact_dragon_egg_whitegold_effect = { OWNER = root }
+		agot_create_random_white_dragon_egg_artifact = { OWNER = root }
 		scope:newly_created_artifact = {
 			save_scope_as = found_dragon_egg
 		}

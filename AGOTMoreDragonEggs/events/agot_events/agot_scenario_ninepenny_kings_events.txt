@@ -119,18 +119,41 @@ agot_ninepenny.0001 = {
 	option = { #Attack Stepstones as a Staging ground to attack Westeros
 		name = agot_ninepenny.0001.b
 		trigger = {
+			title:c_bloodstone.holder ?= {
+				NOT = { has_variable = ninepenny_king }
+				NOT = { has_government = wilderness_government }
+			}
 			NOT = {
-				title:d_first_stepstones.holder ?= {
-					has_variable = ninepenny_king
-				}
+				root = { has_title = title:h_the_iron_throne }
 			}
 		}
 		start_war = { #Make an event that causes the pirates to band together ?
 			casus_belli = ninepenny_conquest_cb
-			target = title:d_first_stepstones.holder
+			target = title:c_bloodstone.holder
 			claimant = character:Blackfyre_14
 			target_title = title:k_the_stepstones
 		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = agot_historic_outcome_3
+			}
+		}
+	}
+
+	option = { #Colonize Stepstones as a Staging ground to attack Westeros
+		name = agot_ninepenny.0001.b.colonize
+		trigger = {
+			title:c_bloodstone.holder ?= {
+				has_government = wilderness_government
+			}
+		}
+		show_as_tooltip = { remove_short_term_gold = colonize_cost_val }
+		hidden_effect = {
+			ai_colonization_effect = { WILDERNESS = title:c_bloodstone ROOT_SCOPE = root }
+		}
+		title:c_bloodstone.title_province = { set_holding_type = pirate_den_holding }
+		trigger_event = agot_ninepenny.0002
 		ai_chance = {
 			base = 0
 			modifier = {
@@ -371,18 +394,17 @@ agot_ninepenny.0002 = {
 	option = { #Attack Stepstones as a Staging ground to attack Westeros
 		name = agot_ninepenny.0001.b
 		trigger = {
-			NOT = {
-				title:k_the_stepstones.holder ?= {
-					has_variable = ninepenny_king
-				}
+			title:c_bloodstone.holder ?= {
+				NOT = { has_variable = ninepenny_king }
+				NOT = { has_government = wilderness_government }
 			}
 			NOT = {
-				root = { has_title = title:e_the_iron_throne }
+				root = { has_title = title:h_the_iron_throne }
 			}
 		}
 		start_war = { #Make an event that causes the pirates to band together ?
 			casus_belli = ninepenny_conquest_cb
-			target = title:d_first_stepstones.holder
+			target = title:c_bloodstone.holder
 			claimant = character:Blackfyre_14
 			target_title = title:k_the_stepstones
 		}
@@ -390,6 +412,30 @@ agot_ninepenny.0002 = {
 			base = 0
 			modifier = {
 				add = agot_historic_outcome_3
+			}
+		}
+	}
+
+	option = { #Colonize Stepstones as a Staging ground to attack Westeros
+		name = agot_ninepenny.0001.b.colonize
+		trigger = {
+			title:c_bloodstone.holder ?= {
+				has_government = wilderness_government
+			}
+			NOT = {
+				root = { has_title = title:h_the_iron_throne }
+			}
+		}
+		show_as_tooltip = { remove_short_term_gold = colonize_cost_val }
+		hidden_effect = {
+			ai_colonization_effect = { WILDERNESS = title:c_bloodstone ROOT_SCOPE = root }
+		}
+		title:c_bloodstone.title_province = { set_holding_type = pirate_den_holding }
+		trigger_event = agot_ninepenny.0002
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = agot_nonhistoric_outcome_3
 			}
 		}
 	}
@@ -403,15 +449,40 @@ agot_ninepenny.0002 = {
 					has_variable = ninepenny_king
 				}
 			}
-			root = { has_title = title:e_the_iron_throne }
+			root = { has_title = title:h_the_iron_throne }
 			character:Old_Mother_1 = { is_alive = yes }
 		}
 		start_war = { #Make an event that causes the pirates to band together ?
 			casus_belli = ninepenny_conquest_cb
-			target = title:d_first_stepstones.holder
+			target = title:c_bloodstone.holder
 			claimant = character:Old_Mother_1
 			target_title = title:k_the_stepstones
 		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = agot_nonhistoric_outcome_3
+			}
+		}
+	}
+
+	#Already Taken IT, Colonize
+	option = {
+		name = agot_ninepenny.0001.b.alt.colonize
+		trigger = {
+			title:c_bloodstone.holder ?= { has_government = wilderness_government }
+			root = { has_title = title:h_the_iron_throne }
+			character:Old_Mother_1 = { is_alive = yes }
+		}
+		pay_short_term_gold = {
+			target = character:Old_Mother_1
+			gold = colonize_cost_val
+		}
+		hidden_effect = {
+			ai_colonization_effect = { WILDERNESS = title:c_bloodstone ROOT_SCOPE = root }
+		}
+		title:c_bloodstone.title_province = { set_holding_type = pirate_den_holding }
+		trigger_event = agot_ninepenny.0021
 		ai_chance = {
 			base = 0
 			modifier = {
@@ -506,9 +577,9 @@ agot_ninepenny.0002 = {
 		trigger = {
 			# Maelys cannot have the throne already
 			NOT = {
-				root = { has_title = title:e_the_iron_throne }
+				root = { has_title = title:h_the_iron_throne }
 			}
-			title:d_first_stepstones.holder ?= {
+			title:c_bloodstone.holder ?= {
 				OR = {
 					has_variable = ninepenny_king
 					top_liege = { has_variable = ninepenny_king }
@@ -517,9 +588,9 @@ agot_ninepenny.0002 = {
 		}
 		start_war = {
 			casus_belli = agot_blackfyre_claim
-			target = title:e_the_iron_throne.holder
+			target = title:h_the_iron_throne.holder
 			claimant = root
-			target_title = title:e_the_iron_throne
+			target_title = title:h_the_iron_throne
 		}
 		ai_chance = {
 			base = 0
@@ -611,7 +682,7 @@ agot_ninepenny.0003 = {
 	}
 
 	immediate = {
-		title:e_the_iron_throne = {
+		title:h_the_iron_throne = {
 			previous_holder = {
 				save_scope_as = deposed
 			}
@@ -925,7 +996,7 @@ agot_ninepenny.0005 = { #Inform Maelys the Throne is mustering, DECLARE WAR
 
 
 	immediate = {
-		title:e_the_iron_throne.holder = {
+		title:h_the_iron_throne.holder = {
 			save_scope_as = king
 		}
 		random_owned_story = {
@@ -965,9 +1036,9 @@ agot_ninepenny.0005 = { #Inform Maelys the Throne is mustering, DECLARE WAR
 
 		start_war = {
 			casus_belli = agot_blackfyre_claim
-			target = title:e_the_iron_throne.holder
+			target = title:h_the_iron_throne.holder
 			claimant = root
-			target_title = title:e_the_iron_throne
+			target_title = title:h_the_iron_throne
 		}
 	}
 
@@ -1813,8 +1884,8 @@ agot_ninepenny.0029 = {
 		else_if = {
 			limit = {
 				OR = {
-					has_title = title:k_the_reach
-					any_vassal_or_below = { has_title = title:k_the_reach }
+					has_title = title:e_the_reach
+					any_vassal_or_below = { has_title = title:e_the_reach }
 				}
 				character:Fossoway_58 = { is_alive = yes }
 				NAND = {
@@ -1829,7 +1900,7 @@ agot_ninepenny.0029 = {
 				OR = {
 					has_title = title:k_dragonstone
 					any_vassal_or_below = { has_title = title:k_dragonstone }
-					has_title = title:d_tarth
+					has_title = title:d_tarth # MDE Modified
 					any_vassal_or_below = { has_title = title:d_tarth }
 				}
 				character:Qhoqua_1 = { is_alive = yes }
@@ -2141,7 +2212,13 @@ agot_ninepenny.0032 = {
 				change = scope:reach_change
 			}
 		}
-		title:k_the_reach = {
+		title:k_the_mander = {
+			change_title_holder_include_vassals = {
+				holder = character:Fossoway_58
+				change = scope:reach_change
+			}
+		}
+		title:e_the_reach = {
 			change_title_holder_include_vassals = {
 				holder = character:Fossoway_58
 				change = scope:reach_change
@@ -2276,6 +2353,19 @@ agot_ninepenny.0034 = {
 		}
 		resolve_title_and_vassal_change = scope:dragonstone_change
 
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = swear_fealty_change
+			add_claim_on_loss = no
+		}
+		character:Qhoqua_1 = {
+			change_liege = {
+				liege = root
+				change = scope:swear_fealty_change
+			}
+			resolve_title_and_vassal_change = scope:swear_fealty_change
+		}
+
 		hidden_effect = {
 			#Return Disputed Lands to Maelys
 			create_title_and_vassal_change = {
@@ -2306,173 +2396,83 @@ agot_ninepenny.0034 = {
 
 		trigger_event = agot_ninepenny.0029
 
-		ai_chance = 100
+		ai_chance = 10
 	}
-	option = {
+
+	option = { # MDE Modified
 		name = agot_ninepenny.0034.c
-		
-		
-
-		hidden_effect = {
-			#Return Disputed Lands to Maelys
-			create_title_and_vassal_change = {
-				type = granted
-				save_scope_as = disputed_lands
-				add_claim_on_loss = no
-			}
-
-			title:k_disputed_lands = {
-				every_in_de_jure_hierarchy = {
-					limit = {
-						holder = character:Qhoqua_1
-						NOT = { tier = tier_barony }
-					}
-
-					change_title_holder_include_vassals = {
-						holder = character:Blackfyre_14
-						change = scope:disputed_lands
-					}
-				}
-			}
-			resolve_title_and_vassal_change = scope:disputed_lands
-
-			character:Qhoqua_1 = { change_government = lp_feudal_government }
-		}
-		create_title_and_vassal_change = {
-			type = granted
-			save_scope_as = dragonstone_change
-			add_claim_on_loss = no
-		}
-		hidden_effect = {
-			title:c_dragonstone = {
-				change_title_holder_include_vassals = {
-					holder = root
-					change = scope:dragonstone_change
-				}
-			}
-			title:d_dragonstone = {
-				change_title_holder_include_vassals = {
-					holder = root
-					change = scope:dragonstone_change
-				}
-			}
-		}
-		
-		title:k_dragonstone = {
-			change_title_holder_include_vassals = {
-				holder = root
-				change = scope:dragonstone_change
-			}
-		}
-		resolve_title_and_vassal_change = scope:dragonstone_change
 
 		create_title_and_vassal_change = {
 			type = granted
 			save_scope_as = tarth_change
 			add_claim_on_loss = no
 		}
-		hidden_effect = {
-			title:d_estermont_isles = {
-				set_de_jure_liege_title = title:k_tarth
-			}
-			title:d_estermont_isles.holder = {
-				change_liege = {
-					liege = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:d_dornish_islands = {
-				set_de_jure_liege_title = title:k_tarth
-				change_title_holder_include_vassals = {
-					holder = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:c_wrathrock = {
-				set_de_jure_liege_title = title:d_dornish_islands
-				change_title_holder_include_vassals = {
-					holder = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:c_severisles = {
-				set_de_jure_liege_title = title:d_dornish_islands
-			}
-			title:c_severisles.holder = {
-				change_liege = {
-					liege = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:c_ghaston_grey = {
-				set_de_jure_liege_title = title:d_dornish_islands
-				change_title_holder_include_vassals = {
-					holder = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:c_tallor_islands = {
-				set_de_jure_liege_title = title:d_dornish_islands
-				change_title_holder_include_vassals = {
-					holder = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:c_tallor_islands.holder = {
-				change_liege = {
-					liege = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:c_evenfall = {
-				change_title_holder_include_vassals = {
-					holder = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-			title:d_tarth = {
-				set_de_jure_liege_title = title:k_tarth
-				change_title_holder_include_vassals = {
-					holder = character:Qhoqua_1
-					change = scope:tarth_change
-				}
-			}
-		}
-		
-		title:k_tarth = {
+		title:c_evenfall = {
 			change_title_holder_include_vassals = {
 				holder = character:Qhoqua_1
 				change = scope:tarth_change
 			}
-			set_de_jure_liege_title = title:e_the_iron_throne
 		}
-			
+		title:d_tarth = {
+			change_title_holder_include_vassals = {
+				holder = character:Qhoqua_1
+				change = scope:tarth_change
+			}
+		}
+		title:k_morne = {
+			change_title_holder_include_vassals = {
+				holder = character:Qhoqua_1
+				change = scope:tarth_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:tarth_change
+
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = swear_fealty_change
+			add_claim_on_loss = no
+		}
 		character:Qhoqua_1 = {
 			change_liege = {
 				liege = root
-				change = scope:tarth_change
+				change = scope:swear_fealty_change
 			}
-			hidden_effect = {
-				set_realm_capital = title:c_evenfall
-			}
-			return_to_court = yes
+			resolve_title_and_vassal_change = scope:swear_fealty_change
 		}
-		resolve_title_and_vassal_change = scope:tarth_change
+
 		hidden_effect = {
-			agot_set_legitimate_house = {
-				HOUSE = character:Qhoqua_1.house
-				TITLE = title:k_tarth
+			#Return Disputed Lands to Maelys
+			create_title_and_vassal_change = {
+				type = granted
+				save_scope_as = disputed_lands
+				add_claim_on_loss = no
 			}
+
+			title:k_disputed_lands = {
+				every_in_de_jure_hierarchy = {
+					limit = {
+						holder = character:Qhoqua_1
+						NOT = { tier = tier_barony }
+					}
+
+					change_title_holder_include_vassals = {
+						holder = character:Blackfyre_14
+						change = scope:disputed_lands
+					}
+				}
+			}
+			resolve_title_and_vassal_change = scope:disputed_lands
+
+			character:Qhoqua_1 = { change_government = lp_feudal_government }
 		}
-		
-		character:Qhoqua_1 = { change_government = lp_feudal_government }
 
 		character:Qhoqua_1 = { trigger_event = agot_ninepenny.0035 }
 
 		trigger_event = agot_ninepenny.0029
 
-		ai_chance = 100
+		ai_chance = 1000
 	}
+
 
 	option = {
 		name = agot_ninepenny.0034.b
@@ -2510,44 +2510,11 @@ agot_ninepenny.0035 = {
 		character:Blackfyre_14 = {
 			save_scope_as = maelys
 		}
-		character:Qhoqua_1 = {
-			save_scope_as = the_sapphire_islands_char
-		}
 	}
 
 	option = {
 		name = agot_ninepenny.0035.a
 		custom_tooltip = agot_ninepenny.0035.a.tt
-		ai_chance = {
-			base = 0
-			modifier = {
-				OR = {
-					has_game_rule = ebon_wont
-					character:Qhoqua_1 = {
-						this = title:k_dragonstone.holder
-					}
-				}
-				add = 100
-			}
-		}
-	}
-	option = {
-		name = agot_ninepenny.0035.b
-		tarth_becomes_the_sapphire_islands_effect = yes
-		custom_tooltip = agot_ninepenny.0035.a.tt
-		custom_tooltip = agot_ninepenny.0035.b.tt
-		ai_chance = {
-			base = 0
-			modifier = {
-				AND = {
-					has_game_rule = ebon_will
-					character:Qhoqua_1 = {
-						this = title:k_tarth.holder
-					}
-				}
-				add = 100
-			}
-		}
 	}
 }
 
@@ -2992,7 +2959,7 @@ agot_ninepenny.0050 = {
 	trigger = {
 		title:e_blackfyre_rebellion.holder ?= {
 			any_character_war = {
-				primary_defender = title:e_the_iron_throne.holder
+				primary_defender = title:h_the_iron_throne.holder
 			}
 			NOT = {
 				any_war_ally = { this = root }
@@ -3007,7 +2974,7 @@ agot_ninepenny.0050 = {
 			}
 			save_scope_as = ninepenny_story
 		}
-		title:e_the_iron_throne.holder = {
+		title:h_the_iron_throne.holder = {
 			save_scope_as = throne
 		}
 		title:e_blackfyre_rebellion.holder = {
@@ -3031,7 +2998,17 @@ agot_ninepenny.0050 = {
 agot_ninepenny.0060 = { #Saan Approaches Maelys with Valyrian Scrolls
 	type = character_event
 	title = agot_ninepenny.0060.t
-	desc = agot_ninepenny.0060.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					character:Saan_1 = { is_alive = yes }
+				}
+				desc = agot_ninepenny.0060.desc
+			}
+			desc = agot_ninepenny.0060.desc_alt
+		}
+	}
 
 	theme = dragon
 
@@ -3046,6 +3023,9 @@ agot_ninepenny.0060 = { #Saan Approaches Maelys with Valyrian Scrolls
 
 	right_portrait = {
 		character = scope:saan
+		trigger = {
+			character:Saan_1 = { is_alive = yes }
+		}
 		animation = throne_room_messenger_3
 	}
 
@@ -3056,7 +3036,6 @@ agot_ninepenny.0060 = { #Saan Approaches Maelys with Valyrian Scrolls
 	}
 
 	trigger = {
-		character:Saan_1 = { is_alive = yes }
 		any_character_artifact = {
 			has_variable = dragon_egg
 		}
@@ -3070,39 +3049,64 @@ agot_ninepenny.0060 = { #Saan Approaches Maelys with Valyrian Scrolls
 			save_scope_as = maenar
 		}
 
-		hidden_effect = {
-			character:Saan_1 = {
-				agot_create_artifact_saans_scrolls_effect = { OWNER = character:Saan_1 }
+		if = {
+			limit = {
+				character:Saan_1 = { is_alive = yes }
+			}
+
+			hidden_effect = {
+				character:Saan_1 = {
+					agot_create_artifact_saans_scrolls_effect = { OWNER = character:Saan_1 }
+				}
+			}
+
+			show_as_tooltip = {
+				character:Blackfyre_14 = {
+					agot_create_artifact_saans_scrolls_effect = { OWNER = character:Blackfyre_14 }
+				}
+			}
+
+			scope:newly_created_artifact = {
+				set_variable = {
+					name = suppress_artifact_notifications
+					value = yes
+					days = 1
+				}
+				set_variable = {
+					name = gifted_artifact
+					value = yes
+					days = 1825
+				}
+				set_owner = {
+					target = character:Blackfyre_14
+					history = {
+						location = character:Blackfyre_14.location
+						actor = character:Saan_1
+						recipient = character:Blackfyre_14
+						type = given
+					}
+				}
+				save_scope_as = gifted_artifact
 			}
 		}
-
-		show_as_tooltip = {
+		else = {
 			character:Blackfyre_14 = {
 				agot_create_artifact_saans_scrolls_effect = { OWNER = character:Blackfyre_14 }
 			}
-		}
 
-		scope:newly_created_artifact = {
-			set_variable = {
-				name = suppress_artifact_notifications
-				value = yes
-				days = 1
-			}
-			set_variable = {
-				name = gifted_artifact
-				value = yes
-				days = 1825
-			}
-			set_owner = {
-				target = character:Blackfyre_14
-				history = {
-					location = character:Blackfyre_14.location
-					actor = character:Saan_1
-					recipient = character:Blackfyre_14
-					type = given
+			scope:newly_created_artifact = {
+				set_variable = {
+					name = suppress_artifact_notifications
+					value = yes
+					days = 1
 				}
+				set_variable = {
+					name = gifted_artifact
+					value = yes
+					days = 1825
+				}
+				save_scope_as = gifted_artifact
 			}
-			save_scope_as = gifted_artifact
 		}
 	}
 
@@ -3123,7 +3127,7 @@ agot_ninepenny.0060 = { #Saan Approaches Maelys with Valyrian Scrolls
 			modifier = {
 				add = agot_historic_outcome_2
 			}
-			modifier = {
+			modifier = { # MDE Modified
 				has_game_rule = maelys_will
 				add = 100
 			}
@@ -3204,7 +3208,7 @@ agot_ninepenny.0061 = { #Maelys sets his son up in flames
 		character:Blackfyre_15 = { save_scope_as = sacrifice }
 
 		hidden_effect = {
-			if = {
+			if = { # MDE Modified
 				limit = { has_game_rule = maelys_guaranteed }
 				save_scope_as = dragon_hatched
 			}
@@ -3332,7 +3336,7 @@ agot_ninepenny.0063 = {
 	lower_center_portrait = scope:maenar
 
 	right_portrait = {
-		character = scope:maelys_dragon
+		character = scope:maelys_dragon # MDE Modified
 		animation = dragon_main
 		camera = camera_dragon_event_standing
 
@@ -3353,7 +3357,7 @@ agot_ninepenny.0063 = {
 			}
 			root = { destroy_owned_artifact = prev }
 		}
-		every_in_list = {
+		every_in_list = { # MDE Modified
 			list = hatched_dragons
 			save_scope_as = dragon
 			custom_tooltip = dragon_has_hatched_tt
@@ -3650,8 +3654,6 @@ agot_ninepenny.1001 = {
 			random_traits = no
 			father = character:Targaryen_1
 			mother = character:Targaryen_2
-			trait = beauty_good_3
-			trait = intellect_good_2
 			location = root.location
 			gender_female_chance = {
 				value = agot_canon_children_male_female_chance
@@ -3662,20 +3664,10 @@ agot_ninepenny.1001 = {
 		}
 		hidden_effect = {
 			scope:child = {
-				if = {
-					limit = { is_male = yes }
-					change_first_name = "Rhaegar"
-				}
-				if = {
-					limit = { is_female = yes }
-					change_first_name = "Rhaenyra"
-				}
-				copy_inheritable_appearance_from = character:Dummy_Targaryen_3
+				character:Targaryen_1 = { save_scope_as = father }
+				character:Targaryen_2 = { save_scope_as = mother }
+				agot_canon_children_Targaryen_3_birth_effect = yes
 				set_house = character:Targaryen_2.house
-				make_trait_inactive = is_targaryen_3
-				add_character_flag = has_scripted_appearance
-				make_trait_inactive = cool_silver_hair
-				make_trait_inactive = purple_eyes_1
 			}
 		}
 
@@ -4246,8 +4238,10 @@ agot_ninepenny.1006 = {
 
 		every_character_artifact = {
 			limit = {
-				has_variable = dragon_egg
-				has_variable = agot_artifact_cannot_gift
+				has_all_variables = {
+					name = dragon_egg
+					name = agot_artifact_cannot_gift
+				}
 			}
 			root = { destroy_owned_artifact = prev }
 		}
@@ -4518,8 +4512,6 @@ agot_ninepenny.1007 = {
 		create_character = {
 			age = 0
 			random_traits = no
-			trait = beauty_good_3
-			trait = intellect_good_2
 			father = character:Targaryen_1
 			mother = character:Targaryen_2
 			location = root.location
@@ -4541,20 +4533,10 @@ agot_ninepenny.1007 = {
 		}
 		hidden_effect = {
 			scope:rhaegar = {
-				if = {
-					limit = { is_male = yes }
-					change_first_name = "Rhaegar"
-				}
-				if = {
-					limit = { is_female = yes }
-					change_first_name = "Rhaenyra"
-				}
-				copy_inheritable_appearance_from = character:Dummy_Targaryen_3
+				character:Targaryen_1 = { save_scope_as = father }
+				character:Targaryen_2 = { save_scope_as = mother }
+				agot_canon_children_Targaryen_3_birth_effect = yes
 				set_house = character:Targaryen_2.house
-				make_trait_inactive = is_targaryen_3
-				add_character_flag = has_scripted_appearance
-				make_trait_inactive = cool_silver_hair
-				make_trait_inactive = purple_eyes_1
 			}
 		}
 		character:Targaryen_2 = {
@@ -4709,7 +4691,7 @@ agot_ninepenny.1010 = { #Summerhall Wrapup
 		#Summerhall is now a Ruin
 		custom_description = {
 			text = agot_ruinized_summerhall_effect_desc
-			agot_ruinise_title_effect = { TITLE = title:b_summerhall }
+			agot_ruinize_title_effect = { TITLE = title:b_summerhall }
 			title:b_summerhall.title_province = {
 				remove_building = agot_summerhall_01
 				remove_building = medium_ruin_01
@@ -4789,8 +4771,6 @@ agot_ninepenny.1011 = {
 				random_traits = no
 				father = character:Targaryen_1
 				mother = character:Targaryen_2
-				trait = beauty_good_3
-				trait = intellect_good_2
 				location = root.location
 				gender_female_chance = {
 					value = agot_canon_children_male_female_chance
@@ -4801,20 +4781,10 @@ agot_ninepenny.1011 = {
 			}
 			hidden_effect = {
 				scope:rhaegar = {
-					if = {
-						limit = { is_male = yes }
-						change_first_name = "Rhaegar"
-					}
-					if = {
-						limit = { is_female = yes }
-						change_first_name = "Rhaenyra"
-					}
-					copy_inheritable_appearance_from = character:Dummy_Targaryen_3
+					character:Targaryen_1 = { save_scope_as = father }
+					character:Targaryen_2 = { save_scope_as = mother }
+					agot_canon_children_Targaryen_3_birth_effect = yes
 					set_house = character:Targaryen_2.house
-					make_trait_inactive = is_targaryen_3
-					add_character_flag = has_scripted_appearance
-					make_trait_inactive = cool_silver_hair
-					make_trait_inactive = purple_eyes_1
 				}
 			}
 			character:Targaryen_2 = {
@@ -5039,8 +5009,6 @@ agot_ninepenny.1014 = {
 				random_traits = no
 				father = character:Targaryen_1
 				mother = character:Targaryen_2
-				trait = beauty_good_3
-				trait = intellect_good_2
 				location = root.location
 				gender_female_chance = {
 					value = agot_canon_children_male_female_chance
@@ -5051,20 +5019,10 @@ agot_ninepenny.1014 = {
 			}
 			hidden_effect = {
 				scope:rhaegar = {
-					if = {
-						limit = { is_male = yes }
-						change_first_name = "Rhaegar"
-					}
-					if = {
-						limit = { is_female = yes }
-						change_first_name = "Rhaenyra"
-					}
-					copy_inheritable_appearance_from = character:Dummy_Targaryen_3
+					character:Targaryen_1 = { save_scope_as = father }
+					character:Targaryen_2 = { save_scope_as = mother }
+					agot_canon_children_Targaryen_3_birth_effect = yes
 					set_house = character:Targaryen_2.house
-					make_trait_inactive = is_targaryen_3
-					add_character_flag = has_scripted_appearance
-					make_trait_inactive = cool_silver_hair
-					make_trait_inactive = purple_eyes_1
 				}
 			}
 			character:Targaryen_2 = {
@@ -5150,9 +5108,38 @@ agot_ninepenny.1014 = {
 		}
 	}
 
+	option = { #Happy days :) MDE Modified
+		name = agot_ninepenny.1014.c
+		trigger = {
+			NOT = { exists = scope:sacrifice }
+		}
+		scope:rhaegar = {
+			give_nickname = nick_mde_dragonborn
+		}
+		every_in_list = {
+			list = summerhall_attendees
+			limit = {
+				NOT = { this = root }
+				is_alive = yes
+			}
+			add_opinion = {
+				target = root
+				modifier = feast_attended_my_feast_opinion
+			}
+		}
+	}
+
 	option = {
 		name = agot_ninepenny.1014.b
 		trigger = { exists = scope:sacrifice }
+	}
+
+	option = { # MDE Modified
+		name = agot_ninepenny.1014.d
+		trigger = { exists = scope:sacrifice }
+		scope:rhaegar = {
+			give_nickname = nick_mde_dragonborn
+		}
 	}
 
 	after = {
@@ -5230,8 +5217,6 @@ agot_ninepenny.1015 = {
 				random_traits = no
 				father = character:Targaryen_1
 				mother = character:Targaryen_2
-				trait = beauty_good_3
-				trait = intellect_good_2
 				location = root.location
 				gender_female_chance = {
 					value = agot_canon_children_male_female_chance
@@ -5242,20 +5227,10 @@ agot_ninepenny.1015 = {
 			}
 			hidden_effect = {
 				scope:rhaegar = {
-					if = {
-						limit = { is_male = yes }
-						change_first_name = "Rhaegar"
-					}
-					if = {
-						limit = { is_female = yes }
-						change_first_name = "Rhaenyra"
-					}
-					copy_inheritable_appearance_from = character:Dummy_Targaryen_3
+					character:Targaryen_1 = { save_scope_as = father }
+					character:Targaryen_2 = { save_scope_as = mother }
+					agot_canon_children_Targaryen_3_birth_effect = yes
 					set_house = character:Targaryen_2.house
-					make_trait_inactive = is_targaryen_3
-					add_character_flag = has_scripted_appearance
-					make_trait_inactive = cool_silver_hair
-					make_trait_inactive = purple_eyes_1
 				}
 			}
 			character:Targaryen_2 = {
@@ -5871,7 +5846,7 @@ agot_ninepenny.2002 = { #Tarbeck Decides on Loan Repayments - Tytos Version
 	}
 
 	immediate = {
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = lion_lord
 		}
 		random_spouse = {
@@ -5927,7 +5902,7 @@ agot_ninepenny.2002 = { #Tarbeck Decides on Loan Repayments - Tytos Version
 		#Ravens sent accusing Tarbeck and Walderan of Treason, rebellion begins
 		if = { #Tytos gets one event
 			limit = {
-				title:k_the_westerlands.holder = character:Lannister_129
+				title:e_the_westerlands.holder = character:Lannister_129
 			}
 			scope:lion_lord = {
 				trigger_event = agot_ninepenny.2009
@@ -5975,7 +5950,7 @@ agot_ninepenny.2003 = { #Tarbeck Arrives at Casterly - Gets Imprisoned
 	immediate = {
 		if = { #Tytos gets one event
 			limit = {
-				title:k_the_westerlands.holder = character:Lannister_129
+				title:e_the_westerlands.holder = character:Lannister_129
 			}
 			scope:lion_lord = {
 				trigger_event = agot_ninepenny.2004
@@ -6036,9 +6011,9 @@ agot_ninepenny.2004 = { #Lord Tarbeck Imprisoned
 		hidden_effect = { #Ellyn Seizes Power
 			title:d_tarrich.holder = {
 				save_scope_as = tarbeck
-					random_spouse = {
-						save_scope_as = ellyn
-					}
+				random_spouse = {
+					save_scope_as = ellyn
+				}
 				set_diarch = scope:ellyn
 			}
 			title:d_castamere.holder = {
@@ -6158,9 +6133,9 @@ agot_ninepenny.2005 = { #Tywin or Kevan grab Walderan, rebellion begins
 		hidden_effect = { #Ellyn Seizes Power
 			title:d_tarrich.holder = {
 				save_scope_as = tarbeck
-					random_spouse = {
-						save_scope_as = ellyn
-					}
+				random_spouse = {
+					save_scope_as = ellyn
+				}
 				set_diarch = scope:ellyn
 			}
 			title:d_castamere.holder = {
@@ -6241,7 +6216,7 @@ agot_ninepenny.2006 = { #Lord Tarbeck freed - Only with Tytos
 	immediate = {
 		release_from_prison = yes
 
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = tytos
 		}
 
@@ -6311,11 +6286,11 @@ agot_ninepenny.2007 = { #Lord Tarbeck killed, Roger Event - Rebellion Begins
 	}
 
 	immediate = {
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = lion_lord
 		}
 
-		title:k_the_westerlands.holder.primary_heir = {
+		title:e_the_westerlands.holder.primary_heir = {
 			save_scope_as = lion_son
 		}
 
@@ -6342,8 +6317,8 @@ agot_ninepenny.2007 = { #Lord Tarbeck killed, Roger Event - Rebellion Begins
 		every_character_war = {
 			limit = {
 				OR = {
-					primary_defender = title:k_the_westerlands.holder
-					primary_attacker = title:k_the_westerlands.holder
+					primary_defender = title:e_the_westerlands.holder
+					primary_attacker = title:e_the_westerlands.holder
 				}
 			}
 			end_war = invalidated
@@ -6352,7 +6327,7 @@ agot_ninepenny.2007 = { #Lord Tarbeck killed, Roger Event - Rebellion Begins
 		start_war = {
 			casus_belli = reyne_rebellion
 			target = scope:lion_lord
-			target_title = title:k_the_westerlands
+			target_title = title:e_the_westerlands
 		}
 		random_character_war = {
 			limit = {
@@ -6386,7 +6361,7 @@ agot_ninepenny.2008 = { #Lord Tarbeck killed, new Lord Tarbeck event
 	}
 
 	immediate = {
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = lion_lord
 		}
 		scope:tarbeck = { #Lill Lord Tarbeck
@@ -6443,7 +6418,7 @@ agot_ninepenny.2009 = { #Tarbeck and Reyne have both ignored demands - Tytos Per
 	}
 
 	immediate = {
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = lion_lord
 		}
 		primary_heir = {
@@ -6562,7 +6537,7 @@ agot_ninepenny.2011 = { #Payment Refused, Reyne Perspective Rebellion Begins
 	}
 
 	immediate = {
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = lion_lord
 		}
 	}
@@ -6581,14 +6556,14 @@ agot_ninepenny.2011 = { #Payment Refused, Reyne Perspective Rebellion Begins
 			start_war = {
 				casus_belli = reyne_rebellion
 				target = scope:lion_lord
-				target_title = title:k_the_westerlands
+				target_title = title:e_the_westerlands
 			}
 		}
 		hidden_effect = {
 			start_war = {
 				casus_belli = reyne_rebellion
 				target = scope:lion_lord
-				target_title = title:k_the_westerlands
+				target_title = title:e_the_westerlands
 			}
 			random_character_war = {
 				limit = {
@@ -6623,7 +6598,7 @@ agot_ninepenny.2012 = { #Payment Refused, Tarbeck Perspective Rebellion Begins
 	}
 
 	immediate = {
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = lion_lord
 		}
 		title:d_castamere.holder = {
@@ -6751,15 +6726,15 @@ agot_ninepenny.2013 = { #Siege of Tarbeck Hall - Tarbeck
 		}
 
 		pay_short_term_gold = {
-			target = title:k_the_westerlands.holder
+			target = title:e_the_westerlands.holder
 			gold = 1000
 		}
 
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			take_hostage = character:Tarbeck_41
 		}
 
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			trigger_event = agot_ninepenny.2018
 		}
 
@@ -6941,7 +6916,7 @@ agot_ninepenny.2015 = { #Siege of Tarbeck Hall - Tywin reacts to the destruction
 				character:Lannister_129 ?= {
 					is_alive = yes
 					any_held_title = {
-						this = title:k_the_westerlands
+						this = title:e_the_westerlands
 					}
 				}
 			}
@@ -7001,7 +6976,7 @@ agot_ninepenny.2016 = { #Siege of Tarbeck Hall - Tarback Informed if he was not 
 				#DLC check
 				has_bp1_dlc_trigger = yes
 				house.house_head = {
-					house_head_can_start_feud_against_trigger = { TARGET = scope:lannister }
+					valid_for_feud_events_with_target_trigger = { TARGET = scope:lannister }
 				}
 			}
 			house_feud_start_effect = {
@@ -7332,7 +7307,7 @@ agot_ninepenny.2021 = { #Siege of Castamere - Tywin
 			}
 		}
 
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			random_owned_story = { #Variable for Rebellion
 				limit = {
 					story_type = story_agot_reyne_rebellion
@@ -7350,7 +7325,7 @@ agot_ninepenny.2021 = { #Siege of Castamere - Tywin
 
 		custom_description = {
 			text = agot_ruinized_castamere_effect_desc
-			agot_ruinise_title_effect = { TITLE = title:b_castamere }
+			agot_ruinize_title_effect = { TITLE = title:b_castamere }
 			title:b_castamere.title_province = {
 				remove_building = agot_castamere_01
 				add_building = ruin_flooded_01
@@ -7387,7 +7362,7 @@ agot_ninepenny.2021 = { #Siege of Castamere - Tywin
 				character:Lannister_129 ?= {
 					is_alive = yes
 					any_held_title = {
-						this = title:k_the_westerlands
+						this = title:e_the_westerlands
 					}
 				}
 			}
@@ -7448,7 +7423,7 @@ agot_ninepenny.2022 = { #Siege of Castamere - Reyne Informed if he was not prese
 				#DLC check
 				has_bp1_dlc_trigger = yes
 				house.house_head = {
-					house_head_can_start_feud_against_trigger = { TARGET = scope:lannister }
+					valid_for_feud_events_with_target_trigger = { TARGET = scope:lannister }
 				}
 			}
 			house_feud_start_effect = {
@@ -7581,7 +7556,7 @@ agot_ninepenny.2031 = { #Tytos' doesn't join NPK war, forced
 		primary_heir = {
 			save_scope_as = tytos_heir
 		}
-		title:e_the_iron_throne.holder = {
+		title:h_the_iron_throne.holder = {
 			save_scope_as = throne
 		}
 		title:e_blackfyre_rebellion.holder = {
@@ -7592,7 +7567,7 @@ agot_ninepenny.2031 = { #Tytos' doesn't join NPK war, forced
 	option = { #It's fucking poppin off now
 		name = agot_ninepenny.2031.a
 
-		agot_mw_join_loyalists_effect = { RULER = root CROWN = title:e_the_iron_throne.holder }
+		agot_mw_join_loyalists_effect = { RULER = root CROWN = title:h_the_iron_throne.holder }
 
 		ai_chance = {
 			base = 0
@@ -7730,7 +7705,7 @@ agot_ninepenny.2033 = { #Tarbeck has left Reyne high and dry
 	}
 
 	immediate = {
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			save_scope_as = lion_lord
 		}
 		title:d_tarrich.holder = {
@@ -7778,8 +7753,8 @@ agot_ninepenny.2033 = { #Tarbeck has left Reyne high and dry
 		every_character_war = {
 			limit = {
 				OR = {
-					primary_defender = title:k_the_westerlands.holder
-					primary_attacker = title:k_the_westerlands.holder
+					primary_defender = title:e_the_westerlands.holder
+					primary_attacker = title:e_the_westerlands.holder
 				}
 			}
 			end_war = invalidated
@@ -7788,7 +7763,7 @@ agot_ninepenny.2033 = { #Tarbeck has left Reyne high and dry
 		start_war = {
 			casus_belli = reyne_rebellion
 			target = scope:lion_lord
-			target_title = title:k_the_westerlands
+			target_title = title:e_the_westerlands
 		}
 	}
 
@@ -7846,12 +7821,12 @@ agot_ninepenny.2050 = {
 
 		if = {
 			limit = {
-				character:Singer_1 = { #Hamish the Harper
+				character:Musician_1 = { #Hamish the Harper
 					is_alive = yes
 					is_available_ai_adult = yes
 				}
 			}
-			character:Singer_1 = {
+			character:Musician_1 = {
 				save_scope_as = singer
 			}
 		}
@@ -7871,7 +7846,7 @@ agot_ninepenny.2050 = {
 				location = root.capital_province
 				template = pool_repopulate_diplomacy
 				gender_female_chance = 50
-				trait = poet
+				trait = lifestyle_poet
 				save_scope_as = singer
 			}
 		}
@@ -7913,7 +7888,7 @@ agot_ninepenny.2051 = {
 
 	trigger = {
 		dynasty = dynasty:dynn_Lannister
-		title:k_the_westerlands.holder = {
+		title:e_the_westerlands.holder = {
 			any_owned_story = { #Variable for Rebellion
 				story_type = story_agot_reyne_rebellion
 				exists = var:castamere_destroyed
@@ -7926,12 +7901,12 @@ agot_ninepenny.2051 = {
 
 		if = {
 			limit = {
-				character:Singer_1 = { #Hamish the Harper
+				character:Musician_1 = { #Hamish the Harper
 					is_alive = yes
 					is_available_ai_adult = yes
 				}
 			}
-			character:Singer_1 = {
+			character:Musician_1 = {
 				save_scope_as = singer
 			}
 		}
@@ -7985,9 +7960,9 @@ agot_ninepenny.9000 = {
 			agot_clear_dragon_genetic_traits_effect = yes
 			add_trait = dragon_physique_good_3
 			add_trait = dragon_ugly
-			save_scope_as = maelys_dragon
+			save_scope_as = maelys_dragon # MDE Modified
 		}
-		every_character_artifact = {
+		every_character_artifact = { # MDE Modified
 			limit = {
 				has_variable = dragon_egg
 				NOT = { has_variable = selected_egg_for_hatching }
@@ -8009,7 +7984,6 @@ agot_ninepenny.9000 = {
 			}
 			add_trait = dragon_destined
 		}
-		
 		trigger_event = agot_ninepenny.0063
 	}
 }
@@ -8096,7 +8070,7 @@ agot_ninepenny.9100 = {
 				}
 			}
 			#chance of no tragedy
-			if = {
+			if = { # MDE Modified
 				limit = {
 					OR = {
 						has_game_rule = summerhall_guaranteed
@@ -8174,14 +8148,16 @@ agot_ninepenny.9100 = {
 					save_scope_as = dragon_first
 				}
 				add_character_flag = summerhall_hatched_dragon_multiple
-				if = {
+				if = { # MDE Modified
 					limit = {
 						has_game_rule = summerhall_guaranteed_all_seven
 					}
 					every_character_artifact = {
 						limit = {
-							has_variable = dragon_egg
-							has_variable = agot_artifact_cannot_gift
+							has_all_variables = {
+								name = dragon_egg
+								name = agot_artifact_cannot_gift
+							}
 						}
 						summerhall_extra_dragons_creation_effect = yes
 					}
@@ -8198,8 +8174,10 @@ agot_ninepenny.9100 = {
 				}
 				every_character_artifact = {
 					limit = {
-						has_variable = dragon_egg
-						has_variable = agot_artifact_cannot_gift
+						has_all_variables = {
+							name = dragon_egg
+							name = agot_artifact_cannot_gift
+						}
 					}
 					root = { destroy_owned_artifact = prev }
 				}
@@ -8248,12 +8226,14 @@ agot_ninepenny.9100 = {
 				# Create others
 				every_character_artifact = { # Destroy other eggs too
 					limit = {
-						has_variable = dragon_egg
-						has_variable = agot_artifact_cannot_gift
+						has_all_variables = {
+							name = dragon_egg
+							name = agot_artifact_cannot_gift
+						}
 						NOT = { has_variable = selected_egg_for_hatching }
 					}
 					save_scope_as = this_egg
-					if = {
+					if = { # MDE Modified
 						limit = {
 							has_game_rule = summerhall_guaranteed_all_seven
 						}
@@ -8291,7 +8271,7 @@ agot_ninepenny.9100 = {
 					limit = { has_trait = dragon }
 					add_to_list = hatched_dragons
 				}
-				every_courtier = {
+				every_courtier = { # MDE Modified
 					limit = { 
 						has_trait = dragon
 						NOT = { has_trait = dragon_destined }
@@ -8334,7 +8314,7 @@ agot_ninepenny.9100 = {
 						has_game_rule = agot_story_historical_events_historical_outcomes
 						factor = 0
 					}
-					modifier = {
+					modifier = { # MDE Modified
 						has_game_rule = summerhall_seven_wild
 						factor = 0
 					}
@@ -8359,42 +8339,56 @@ agot_ninepenny.9101 = {
 			agot_spawn_wild_child_dragon_effect = yes
 			scope:dragon = {
 				add_trait = dragon_destined
+				set_mother = character:dragon_morning
+				agot_dragon_tree_creation_effect = { DRAGON = scope:dragon }
 			}
 		}
 		title:c_riverrun.holder = {
 			agot_spawn_wild_child_dragon_effect = yes
 			scope:dragon = {
 				add_trait = dragon_destined
+				set_mother = character:dragon_morning
+				agot_dragon_tree_creation_effect = { DRAGON = scope:dragon }
 			}
 		}
 		title:c_the_eyrie.holder = {
 			agot_spawn_wild_child_dragon_effect = yes
 			scope:dragon = {
 				add_trait = dragon_destined
+				set_mother = character:dragon_morning
+				agot_dragon_tree_creation_effect = { DRAGON = scope:dragon }
 			}
 		}
 		title:c_casterly_rock.holder = {
 			agot_spawn_wild_child_dragon_effect = yes
 			scope:dragon = {
 				add_trait = dragon_destined
+				set_mother = character:dragon_morning
+				agot_dragon_tree_creation_effect = { DRAGON = scope:dragon }
 			}
 		}
 		title:c_highgarden.holder = {
 			agot_spawn_wild_child_dragon_effect = yes
 			scope:dragon = {
 				add_trait = dragon_destined
+				set_mother = character:dragon_syrax
+				agot_dragon_tree_creation_effect = { DRAGON = scope:dragon }
 			}
 		}
 		title:c_storms_end.holder = {
 			agot_spawn_wild_child_dragon_effect = yes
 			scope:dragon = {
 				add_trait = dragon_destined
+				set_mother = character:dragon_syrax
+				agot_dragon_tree_creation_effect = { DRAGON = scope:dragon }
 			}
 		}
 		title:c_sunspear.holder = {
 			agot_spawn_wild_child_dragon_effect = yes
 			scope:dragon = {
 				add_trait = dragon_destined
+				set_mother = character:dragon_syrax
+				agot_dragon_tree_creation_effect = { DRAGON = scope:dragon }
 			}
 		}
 

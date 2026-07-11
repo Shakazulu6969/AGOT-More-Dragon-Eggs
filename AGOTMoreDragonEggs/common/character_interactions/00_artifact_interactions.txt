@@ -19,23 +19,31 @@ gift_artifact_interaction = {
 		ai_recipients = scripted_relations
 		ai_recipients = liege
 		ai_recipients = spouses
-		ai_recipients = vassals
+		max = 10
 	}
 	ai_targets = {
 		ai_recipients = neighboring_rulers
 		ai_recipients = peer_vassals
+		ai_recipients = vassals
 		max = 10
 	}
 	ai_targets = {
 		ai_recipients = family
 		ai_recipients = children
 		ai_recipients = dynasty
-		max = 20
+		max = 10
 	}
 	ai_target_quick_trigger = {
 		adult = yes
 	}
-	ai_frequency = 84
+	ai_frequency_by_tier = {
+		barony = 180
+		county = 90
+		duchy = 90
+		kingdom = 90
+		empire = 90
+		hegemony = 90
+	}
 
 	can_be_picked_artifact = {
 		trigger_if = {
@@ -48,13 +56,6 @@ gift_artifact_interaction = {
 				is_equipped = no
 			}
 		}
-		#AGOT Added
-		trigger_else = {
-			scope:target = {
-				is_equipped = no
-				agot_valid_ai_gift = yes
-			}
-		}
 		scope:actor = {
 			any_character_artifact = {
 				this = scope:target
@@ -62,26 +63,27 @@ gift_artifact_interaction = {
 		}
 		#Artifacts locked from being giftable by a variable
 		scope:target = {
-			NOR = {
-				has_variable = 1025_treasure_map
-				has_variable = ungiftable
-			}
-		}
-		#AGOT Added
-		scope:target = {
-			NOT = { has_variable = agot_artifact_cannot_gift }
-			agot_artifact_can_take = yes
+			artifact_can_be_gift_to_trigger = { RECIPIENT = scope:recipient }
 		}
 	}
 
 
 	#You can't give yourself a gift, even if it should count as self-care
 	is_shown = {
-		NOT = {
-			scope:recipient = scope:actor
-		}
+		scope:recipient != scope:actor
 		scope:actor = {
 			has_any_artifact = yes
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				NOT = {
+					involved_activity ?= { #do not give out anything during coronation
+						has_activity_type = activity_coronation
+						activity_host = scope:actor
+					}
+				}
+			}	
 		}
 
 		#AGOT Added, no non-human interactions
@@ -91,7 +93,6 @@ gift_artifact_interaction = {
 
 	is_valid_showing_failures_only = {
 		# needs to have an artifact to give away
-		scope:recipient = { is_busy_in_events_localised = yes }
 		scope:actor = {
 			NOT = {
 				is_at_war_with = scope:recipient
@@ -109,10 +110,11 @@ gift_artifact_interaction = {
 				}
 			}
 			#AGOT Added
-			trigger_else = {
-				any_character_artifact = { agot_valid_ai_gift = yes }
+			any_character_artifact = {
+				artifact_can_be_gift_to_trigger = { RECIPIENT = scope:recipient }
 			}
 		}
+		# keep this since a bit stricter than common rule
 		trigger_if = {
 			limit = {
 				exists = scope:target.var:banner_dynasty
@@ -127,6 +129,14 @@ gift_artifact_interaction = {
 		#AGOT Added, cannot interact with unavailable people
 		scope:recipient = {
 			agot_is_available_for_anything = yes
+		}
+
+		#AGOT Added
+		scope:actor = {
+			custom_tooltip = {
+				text = TRAVELING_TO_VALYRIA
+				NOT = { has_character_flag = traveling_to_valyria }
+			}
 		}
 	}
 
@@ -349,13 +359,41 @@ gift_artifact_interaction = {
 			# Warning for low opinion gain
 			if = {
 				limit = {
-					scope:target = { artifact_durability <= define:NInventory|ARTIFACT_LOW_DURABILITY }
+					scope:target = {
+						OR = {
+							AND = {
+								artifact_max_durability >= define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY 
+								artifact_durability <= define:NInventory|ARTIFACT_LOW_DURABILITY
+							}
+							AND = {  #Check %durability left instead of fixed durability
+								artifact_max_durability < define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY 
+								artifact_durability_percent <= {
+									value = define:NInventory|ARTIFACT_LOW_DURABILITY
+									divide = 100
+								}
+							}
+						}
+					}
 				}
 				custom_tooltip = artifact_gift_low_durability_tt
 			}
 			if = {
 				limit = {
-					scope:target = { artifact_durability <= define:NInventory|ARTIFACT_VERY_LOW_DURABILITY }
+					scope:target = {
+						OR = {
+							AND = {
+								artifact_max_durability >= define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY
+								artifact_durability <= define:NInventory|ARTIFACT_VERY_LOW_DURABILITY
+							}
+							AND = { #Check %durability left instead of fixed durability
+								artifact_max_durability < define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY
+								artifact_durability_percent <= {
+									value = define:NInventory|ARTIFACT_VERY_LOW_DURABILITY
+									divide = 100
+								}
+							}
+						}
+					}
 				}
 				custom_tooltip = artifact_gift_very_low_durability_tt
 			}
@@ -434,8 +472,8 @@ gift_artifact_interaction = {
 						# Unity stuff, scales with tier # If we're a clan this interaction affects unity
 						if = { # In a better world, this would be a switch
 							#AGOT Modified : fixed typo 
-							#limit = { scope:target = { rarity = Masterwork } } # todo_cd_polish, make the UI show this before you gift
-							limit = { scope:target = { rarity = masterwork } } # todo_cd_polish, make the UI show this before you gift
+							#limit = { scope:target = { rarity = Masterwork } }
+							limit = { scope:target = { rarity = masterwork } }
 							add_clan_unity_interaction_effect = {
 								CHARACTER = scope:actor
 								TARGET = scope:recipient
@@ -736,6 +774,18 @@ gift_artifact_interaction = {
 				}
 			}
 		}
+
+		#AGOT Added
+		scope:recipient.house = {
+			change_house_relation_effect = {
+				HOUSE = scope:actor.house
+				VALUE = house_relation_improve_minor_value
+				REASON = gifted_artifact_reason
+				CHAR = scope:actor
+				TARGET_CHAR = scope:recipient
+				TITLE = scope:dummy_gender
+			}
+		}
 	}
 
 	auto_accept = no
@@ -767,21 +817,6 @@ gift_artifact_interaction = {
 			desc = ARTIFACT_NOT_BENEFIT_REASON
 		}
 		modifier = {
-			add = -500
-			scope:target = {
-				has_variable = unwanted_artifact
-			}
-			#No harm in reusing the wording
-			desc = ARTIFACT_CURSED_REASON
-		}
-		modifier = {
-			add = -1000
-			scope:target = {
-				has_variable = cursed_artifact
-			}
-			desc = ARTIFACT_CURSED_REASON
-		}
-		modifier = {
 			add = 100
 			exists = scope:target.var:banner_dynasty
 			exists = scope:recipient.dynasty
@@ -797,10 +832,10 @@ gift_artifact_interaction = {
 			exists = scope:recipient.house
 			trigger_if = {
 				limit = { exists = scope:target.var:banner_dynasty }
-				NOT = { scope:target.var:banner_dynasty = scope:recipient.dynasty }
+				scope:target.var:banner_dynasty != scope:recipient.dynasty
 			}
 			trigger_else = {
-				NOT = { scope:target.var:banner_house = scope:recipient.house }
+				scope:target.var:banner_house != scope:recipient.house
 			}
 			desc = ARTIFACT_USELESS_BANNER_REASON
 		}
@@ -809,7 +844,7 @@ gift_artifact_interaction = {
 			desc = AI_STRUGGLE_INTENT
 			scope:recipient = {
 				#AGOT Modified, true indepedence required
-				#is_independent_ruler = yes
+				#top_liege = this
 				agot_is_independent_ruler = yes
 				any_character_struggle = {
 					involvement = involved
@@ -887,22 +922,27 @@ gift_artifact_interaction = {
 		
 		modifier = {
 			add = 100
-			scope:recipient = {
+			scope:actor = {
 				OR = {
-					has_relation_friend = scope:actor
-					has_relation_lover = scope:actor
-					is_close_or_extended_family_of = scope:actor
+					has_relation_friend = scope:recipient
+					has_relation_lover = scope:recipient
+					is_close_or_extended_family_of = scope:recipient
 					AND = {
 						exists = dynasty
-						exists = scope:actor.dynasty
-						dynasty = scope:actor.dynasty
+						exists = scope:recipient.dynasty
+						dynasty = scope:recipient.dynasty
 					}
 					
 					AND = {
 						ai_greed <= low_negative_ai_value
 						OR = { # Lieges/vassals, within realm
-							is_vassal_of = scope:actor
-							target_is_vassal_or_below = scope:actor
+							is_vassal_of = scope:recipient
+							target_is_vassal_or_below = scope:recipient
+							house.house_confederation ?= { # House Bloc
+								scope:recipient.house.house_confederation ?= this
+								leading_house ?= scope:recipient.house
+								has_cohesion_level_parameter = bloc_members_send_leader_gifts
+							}
 						}
 						opinion = {
 							target = scope:recipient
@@ -1144,7 +1184,7 @@ gift_artifact_interaction = {
 		modifier = {
 			scope:recipient = {
 				#AGOT Modified, true indepedence required
-				#is_independent_ruler = yes
+				#top_liege = this
 				agot_is_independent_ruler = yes
 			}
 			scope:actor = {
@@ -1214,13 +1254,6 @@ gift_artifact_interaction = {
 		modifier = {
 			factor = 0
 			scope:target = {
-				has_variable = cursed_artifact
-			}
-		}
-		
-		modifier = {
-			factor = 0
-			scope:target = {
 				is_equipped = yes
 			}
 		}
@@ -1244,7 +1277,7 @@ gift_artifact_interaction = {
 
 		modifier = {
 			factor = 0
-			scope:target = { exists = var:relic_religion}
+			scope:target = { exists = var:relic_religion }
 			scope:actor = {
 				has_religion = scope:target.var:relic_religion
 			}
@@ -1272,6 +1305,14 @@ gift_artifact_interaction = {
 				scope:actor = {
 					has_any_bad_relationship_with_character_trigger = { CHARACTER = scope:recipient }
 				}
+			}
+		}
+
+		modifier = {
+			factor = 2
+			scope:actor.house.house_confederation ?= {
+				has_cohesion_level_parameter = bloc_members_send_leader_gifts
+				leading_house.house_head ?= scope:recipient
 			}
 		}
 	}
@@ -1318,12 +1359,17 @@ demand_artifact_interaction = {
 	ai_target_quick_trigger = {
 		adult = yes
 	}
-	ai_frequency = 60
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 72
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
 
 	is_shown = {
-		NOT = {
-			scope:recipient = scope:actor
-		}
+		scope:recipient != scope:actor
 
 		custom_description = {
 			text = "demand_artifact_interaction_valid_tt_1"
@@ -1331,9 +1377,36 @@ demand_artifact_interaction = {
 				# needs to have an artifact we can claim
 				any_character_artifact = {
 					can_be_claimed_by = scope:actor
+					NOT = { has_variable = is_tribute_mission_artifact }
+
 					#AGOT Added
 					agot_artifact_can_take = yes
 				}
+			}
+		}
+
+		scope:recipient = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity ?= { #do not give out anything during coronation
+					has_activity_type = activity_coronation
+					activity_host = scope:recipient
+				}
+			}	
+		}
+
+		scope:actor = {
+			OR = {
+				is_ai = no
+				max_military_strength >= {
+					value = {
+						value = scope:recipient.max_military_strength
+						multiply = 1.3
+					}
+				}
+				highest_held_title_tier > scope:recipient.highest_held_title_tier
 			}
 		}
 
@@ -1359,8 +1432,6 @@ demand_artifact_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-
-		scope:recipient = { is_busy_in_events_localised = yes }
 		
 		scope:actor = {
 			NOT = {
@@ -1483,7 +1554,7 @@ demand_artifact_interaction = {
 	
 	send_option = {
 		is_shown = {
-			NOT = { scope:actor = scope:recipient }
+			scope:actor != scope:recipient
 		}
 		is_valid = {
 			scope:actor = {
@@ -2092,18 +2163,32 @@ challenge_for_artifact_interaction = {
 
 	is_shown = {
 		# Can't duel yourself.
-		NOT = { scope:actor = scope:recipient }
+		scope:actor != scope:recipient
 		custom_description = {
 			text = "challenge_for_artifact_interaction_valid_tt_1"
 			scope:recipient = {
 				# needs to have an artifact we can claim
 				any_character_artifact = {
 					can_be_claimed_by = scope:actor
+					NOT = { has_variable = is_tribute_mission_artifact }
+
 					#AGOT Added
 					agot_artifact_can_take = yes
 				}
 			}
 		}
+		scope:recipient = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity ?= { #do not give out anything during coronation
+					has_activity_type = activity_coronation
+					activity_host = scope:recipient
+				}
+			}
+		}
+
 		#AGOT Added, no non-human interactions
 		scope:actor = { is_human = yes }
 		scope:recipient = { is_human = yes }
@@ -2445,7 +2530,14 @@ challenge_for_artifact_interaction = {
 		max = 10
 	}
 
-	ai_frequency = 60
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 60
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
 
 	ai_will_do = {
 		base = -50
@@ -2898,23 +2990,13 @@ start_stealing_back_artifact = {
 					agot_artifact_can_take = yes
 				}
 			}
-			#AGOT Modified, only show if the recipient actually has artifacts
-			#scope:actor = {
-			#	OR = {
-			#		employs_court_position = master_thief_camp_officer
-			#		any_character_active_contract = {
-			#			has_task_contract_type = laamp_steal_artifact_contract
-			#			var:task_contract_target ?= scope:recipient
-			#		}
-			#	}
-			#}
 			AND = {
 				scope:recipient = { has_any_artifact = yes }
 				scope:actor = {
 					OR = {
 						employs_court_position = master_thief_camp_officer
 						any_character_active_contract = {
-							has_task_contract_type = laamp_steal_artifact_contract
+							task_contract_type = laamp_steal_artifact_contract
 							var:task_contract_target ?= scope:recipient
 						}
 					}
@@ -2950,6 +3032,7 @@ start_stealing_back_artifact = {
 						target_character = scope:recipient
 					}
 				}
+				scope:recipient = { has_any_artifact = yes }
 			}
 		}
 		trigger_if = {
@@ -2958,7 +3041,7 @@ start_stealing_back_artifact = {
 					NOR = {
 						employs_court_position = master_thief_camp_officer 
 						any_character_task_contract = {
-							has_task_contract_type = laamp_steal_artifact_contract
+							task_contract_type = laamp_steal_artifact_contract
 							var:task_contract_target ?= scope:recipient
 						}
 					}
@@ -3004,8 +3087,7 @@ start_stealing_back_artifact = {
 			}
 		}
 
-		#AGOT Added Limit range for landless adventurers
-		trigger_if = {
+		trigger_if = { #In range for LAAMP
 			limit = {
 				scope:actor = { is_landless_adventurer = yes }
 				scope:recipient = {
@@ -3043,7 +3125,7 @@ start_stealing_back_artifact = {
 					NOR = {
 						employs_court_position = master_thief_camp_officer
 						any_character_active_contract = {
-							has_task_contract_type = laamp_steal_artifact_contract
+							task_contract_type = laamp_steal_artifact_contract
 							var:task_contract_object ?= scope:target
 						}
 					}
@@ -3053,11 +3135,17 @@ start_stealing_back_artifact = {
 				has_artifact_claim = scope:target
 			}
 		}
+		scope:target = {
+			NOT = { has_variable = is_tribute_mission_artifact }
+
+			#AGOT Added
+			agot_artifact_can_take = yes
+		}
 
 		#AGOT Added Landless adventurers can only steal masterwork artifacts without a claim or a contract
 		trigger_if = {
 			limit = {
-				NOT = { has_game_rule = can_landless_steal_everything }
+				NOT = { has_game_rule = can_landless_steal_everything } # MDE Modified
 				scope:actor = {
 					NOR = {
 						has_artifact_claim = scope:target
@@ -3072,6 +3160,7 @@ start_stealing_back_artifact = {
 				OR = {
 					rarity = common
 					rarity = masterwork
+					# MDE Modified
 					AND = {
 						has_variable = dragon_egg
 						OR = {
@@ -3089,12 +3178,8 @@ start_stealing_back_artifact = {
 				}
 			}
 		}
-
-		#AGOT Added
-		scope:target = {
-			agot_artifact_can_take = yes
-		}
 	}
+
 	# Scheme Starter Packages
 	options_heading = schemes.t.agent_packages
 	send_options_exclusive = yes
@@ -3139,13 +3224,13 @@ start_stealing_back_artifact = {
 					if =  {
 						limit = {
 							any_character_active_contract = {
-								has_task_contract_type = laamp_steal_artifact_contract
+								task_contract_type = laamp_steal_artifact_contract
 								var:task_contract_target ?= scope:recipient
 							}
 						}
 						random_character_active_contract = {
+							task_contract_type = laamp_steal_artifact_contract
 							limit = {
-								has_task_contract_type = laamp_steal_artifact_contract
 								var:task_contract_target ?= scope:recipient
 							}
 							save_scope_as = scheme_contract
@@ -3353,7 +3438,14 @@ start_stealing_back_artifact = {
 		max = 10
 	}
 
-	ai_frequency = 60
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 144
+		duchy = 72
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
 
 	ai_will_do = {
 		base = -30
@@ -3774,6 +3866,18 @@ buy_artifact_claim = {
 				agot_artifact_can_take = yes
 			}
 		}
+		scope:recipient = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity ?= { #do not give out anything during coronation
+					has_activity_type = activity_coronation
+					activity_host = scope:recipient
+				}
+			}
+		}
+
 		#AGOT Added, no non-human interactions
 		scope:actor = { is_human = yes }
 		scope:recipient = { is_human = yes }
@@ -3787,6 +3891,8 @@ buy_artifact_claim = {
 				# no pope hats or dynastic banners
 				has_variable = pope_hat
 				artifact_type = wall_big
+				has_variable = is_tribute_mission_artifact
+				has_variable = artifact_prevent_transfer
 			}
 			#AGOT Added
 			agot_artifact_can_take = yes
@@ -3808,7 +3914,6 @@ buy_artifact_claim = {
 					NOT = { has_personal_artifact_claim = prev }
 				}
 			}
-			is_busy_in_events_localised = yes
 		}
 
 		# Claim costs are calculated with scripted values located 00_lifestyle_values. The piety interaction costs copy those used for the regular Buy Claim interaciton and the prestige costs are calculated according to the same method.
@@ -4062,7 +4167,14 @@ buy_artifact_claim = {
 		ai_recipients = neighboring_rulers
 	}
 
-	ai_frequency = 30
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 30
+		kingdom = 30
+		empire = 30
+		hegemony = 30
+	}
 
 	ai_potential = {
 		# The basic requirements
@@ -4119,7 +4231,7 @@ buy_artifact_claim = {
 				OR = {
 					has_relation_friend = scope:actor
 					has_relation_lover = scope:actor
-#					is_close_or_extended_family_of = scope:actor
+					#is_close_or_extended_family_of = scope:actor
 				}
 			}
 			factor = 0
@@ -4168,12 +4280,17 @@ demand_dynasty_banner_interaction = {
 	ai_target_quick_trigger = {
 		adult = yes
 	}
-	ai_frequency = 60
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
 
 	is_shown = {
-		NOT = {
-			scope:recipient = scope:actor
-		}
+		scope:recipient != scope:actor
 		NOT = { #Landless have no court in which to display such a banner, and no real authority over a landed relative
 			scope:actor = { government_has_flag = government_is_landless_adventurer }
 		}
@@ -4187,6 +4304,7 @@ demand_dynasty_banner_interaction = {
 					exists = var:banner_dynasty
 					var:banner_dynasty = scope:recipient.dynasty
 					var:banner_dynasty.dynast = scope:actor
+					NOT = { has_variable = is_tribute_mission_artifact }
 				}
 			}
 		}
@@ -4197,9 +4315,6 @@ demand_dynasty_banner_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-
-		scope:recipient = { is_busy_in_events_localised = yes }
-		
 		scope:actor = {
 			NOT = {
 				is_at_war_with = scope:recipient
@@ -4339,7 +4454,7 @@ demand_dynasty_banner_interaction = {
 	
 	send_option = {
 		is_shown = {
-			NOT = { scope:actor = scope:recipient }
+			scope:actor != scope:recipient
 		}
 		is_valid = {
 			scope:actor = {
@@ -4482,8 +4597,6 @@ destroy_artifact_interaction = {
 	icon = artifact
 	category = interaction_category_friendly
 	desc = destroy_artifact_interaction_desc
-	#AGOT Disabled
-	#icon = artifact
 
 	target_type = artifact
 	target_filter = actor_artifacts
@@ -4509,6 +4622,18 @@ destroy_artifact_interaction = {
 				}
 			}
 		}
+		scope:actor = {
+			trigger_if = {
+				limit = {
+					exists = involved_activity
+				}
+				involved_activity ?= { #do not give out anything during coronation
+					has_activity_type = activity_coronation
+					activity_host = scope:actor
+				}
+			}
+		}
+
 		#AGOT Added, no non-human interactions
 		scope:actor = { is_human = yes }
 	}
@@ -4516,8 +4641,17 @@ destroy_artifact_interaction = {
 	can_be_picked_artifact = {
 		custom_tooltip = {
 			text = artifact_is_related_to_contract_tt
-			NOT = {
-				scope:target = { has_variable = 1025_treasure_map }
+			scope:target = {
+				NOR = {
+					has_variable = 1025_treasure_map
+					has_variable = is_tribute_mission_artifact
+				}
+			}
+		}
+		custom_tooltip = {
+			text = artifact_is_related_to_great_project_construction_tt
+			scope:target = {
+				NOT = { has_variable = mandala_capital_05_unconfirmed_talisman }
 			}
 		}
 		#AGOT Added
@@ -4562,7 +4696,7 @@ destroy_artifact_interaction = {
 		}
 		scope:actor = {
 			trigger_if = {
-				limit = { is_landless_adventurer = yes }
+				limit = { has_government = landless_adventurer_government }
 				employs_court_position = armorer_camp_officer
 			}
 		}
@@ -4577,7 +4711,14 @@ destroy_artifact_interaction = {
 		}
 	}
 
-	ai_frequency = 24
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 48
+		duchy = 24
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
 
 	ai_potential = {
 		OR = {
@@ -4587,7 +4728,7 @@ destroy_artifact_interaction = {
 			gold <= minor_gold_value # Poor rulers will consider getting rid of their trash for gold
 			AND = { # Economic boom personalities will bolster their treasury by getting rid of trash more often
 				gold <= medium_gold_value
-				ai_has_economical_boom_personality = yes
+				ai_has_builder_or_pious_builder_personality = yes
 			}
 			any_character_artifact = { # All rulers want to get rid of actively detrimental trash
 				has_variable = unwanted_artifact
@@ -4615,7 +4756,7 @@ destroy_artifact_interaction = {
 				gold <= minor_gold_value # Poor rulers will consider getting rid of their trash for gold
 				AND = { # Economic boom personalities will bolster their treasury by getting rid of trash more often
 					gold <= medium_gold_value
-					ai_has_economical_boom_personality = yes
+					ai_has_builder_or_pious_builder_personality = yes
 				}
 			}
 			scope:target = {
@@ -4636,13 +4777,25 @@ destroy_artifact_interaction = {
 				gold <= minor_gold_value # Poor rulers will consider getting rid of their trash for gold
 				AND = { # Economic boom personalities will bolster their treasury by getting rid of trash more often
 					gold <= medium_gold_value
-					ai_has_economical_boom_personality = yes
+					ai_has_builder_or_pious_builder_personality = yes
 				}
 			}
 			scope:target = {
 				rarity = common
 				artifact_slot_type = miscellaneous
-				artifact_durability <= define:NInventory|ARTIFACT_LOW_DURABILITY
+				OR = {
+					AND = {
+						artifact_max_durability >= define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY
+						artifact_durability <= define:NInventory|ARTIFACT_LOW_DURABILITY
+					}
+					AND = {
+						artifact_max_durability < define:NInventory|ARTIFACT_DEFAULT_MAX_DURABILITY
+						artifact_durability_percent <= {
+							value = define:NInventory|ARTIFACT_LOW_DURABILITY
+							divide = 100
+						}
+					}
+				}
 			}
 		}
 		modifier = { # Aniconists destroy most things
@@ -4671,6 +4824,13 @@ destroy_artifact_interaction = {
 				any_character_artifact = {
 					exists = var:relic
 				}
+			}
+		}
+		modifier = { #Piety _and_ gold? Sign me up!
+			add = 50
+			ai_has_pious_builder_personality = yes
+			faith = {
+				has_doctrine_parameter = destroying_artifacts_is_pious
 			}
 		}
 	}

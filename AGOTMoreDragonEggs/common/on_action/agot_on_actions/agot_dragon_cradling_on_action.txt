@@ -57,18 +57,39 @@ on_dragon_cooldown_pass = {
 										geographical_region = world_westeros_the_wall
 									}
 								}
+								artifact_owner.liege_or_court_owner.domicile.domicile_location ?= {
+									OR = {
+										geographical_region = world_westeros_beyond_the_wall
+										geographical_region = world_westeros_the_wall
+									}
+								}
 								AND = {
 									exists = artifact_owner.liege_or_court_owner
-									artifact_owner.liege_or_court_owner.capital_county.title_province ?= {
-										OR = {
-											geographical_region = world_westeros_beyond_the_wall
-											geographical_region = world_westeros_the_wall
+									OR = {
+										AND = {
+											exists = artifact_owner.liege_or_court_owner.capital_county.title_province
+											artifact_owner.liege_or_court_owner.capital_county.title_province ?= {
+												OR = {
+													geographical_region = world_westeros_beyond_the_wall
+													geographical_region = world_westeros_the_wall
+												}
+											}
+										}
+										AND = {
+											exists = artifact_owner.liege_or_court_owner.domicile
+											artifact_owner.liege_or_court_owner.domicile.domicile_location ?= {
+												OR = {
+													geographical_region = world_westeros_beyond_the_wall
+													geographical_region = world_westeros_the_wall
+												}
+											}
 										}
 									}
 								}
 							}
 							factor = 0
 						}
+						# MDE Modified
 						modifier = {
 							has_game_rule = cradle_egg_hatch_likelihood_rare
 							factor = 0.2
@@ -85,7 +106,30 @@ on_dragon_cooldown_pass = {
 							has_game_rule = cradle_egg_hatch_likelihood_common
 							factor = 5
 						}
-
+						modifier = {
+							scope:egg = {
+								has_variable = dragon_embryo
+							}
+							agot_canon_dragons_enabled = yes
+							has_game_rule = canon_dragon_egg_hatch_likelihood_less_likely
+							factor = 0.5
+						}
+						modifier = {
+							scope:egg = {
+								has_variable = dragon_embryo
+							}
+							agot_canon_dragons_enabled = yes
+							has_game_rule = canon_dragon_egg_hatch_likelihood_more_likely
+							factor = 2
+						}
+						modifier = {
+							scope:egg = {
+								has_variable = dragon_embryo
+							}
+							agot_canon_dragons_enabled = yes
+							has_game_rule = canon_dragon_egg_hatch_likelihood_common
+							factor = 5
+						}
 						artifact_owner = {
 							save_scope_as = cradlemate
 							trigger_event = {
@@ -109,17 +153,16 @@ on_dragon_cooldown_pass = {
 							artifact_owner = { agot_has_canon_cradle_egg = yes }
 							factor = 0
 						}
+						# MDE Modified
 						modifier = {
 							has_game_rule = can_cradle_eggs_fail_no
 							factor = 0
 						}
 						modifier = {
 							agot_canon_dragons_enabled = yes
+							has_game_rule = canon_dragon_egg_hatch_likelihood_guaranteed
 							scope:egg = {
 								has_variable = dragon_embryo
-							}
-							artifact_owner = {
-								agot_has_dragonblood_heritage = yes
 							}
 							factor = 0
 						}
@@ -147,10 +190,7 @@ on_dragon_cooldown_pass = {
 				if = {
 					limit = {
 						agot_canon_dragons_enabled = yes
-						OR = {
-							agot_is_valid_unpaired_canon_dragon_birth = { EGG = scope:egg }
-							has_variable = dragon_embryo
-						}
+						agot_is_valid_unpaired_canon_dragon_birth = { EGG = scope:egg }
 					}
 					var:pitted_egg.holder = {
 						trigger_event = {
@@ -165,6 +205,7 @@ on_dragon_cooldown_pass = {
 						97 = { }
 
 						2 = {
+							# MDE Modified
 							modifier = {
 								has_game_rule = cradle_egg_hatch_likelihood_rare
 								factor = 0.2
@@ -182,6 +223,30 @@ on_dragon_cooldown_pass = {
 								factor = 5
 							}
 							modifier = {
+								scope:egg = {
+									has_variable = dragon_embryo
+								}
+								agot_canon_dragons_enabled = yes
+								has_game_rule = canon_dragon_egg_hatch_likelihood_less_likely
+								factor = 0.5
+							}
+							modifier = {
+								scope:egg = {
+									has_variable = dragon_embryo
+								}
+								agot_canon_dragons_enabled = yes
+								has_game_rule = canon_dragon_egg_hatch_likelihood_more_likely
+								factor = 2
+							}
+							modifier = {
+								scope:egg = {
+									has_variable = dragon_embryo
+								}
+								agot_canon_dragons_enabled = yes
+								has_game_rule = canon_dragon_egg_hatch_likelihood_common
+								factor = 5
+							}
+							modifier = {
 								add = 1
 								var:pitted_egg = title:c_dragonstone
 							}
@@ -195,6 +260,15 @@ on_dragon_cooldown_pass = {
 						}
 
 						1 = {
+							# MDE Modified
+							modifier = {
+								agot_canon_dragons_enabled = yes
+								has_game_rule = canon_dragon_egg_hatch_likelihood_guaranteed
+								scope:egg = {
+									has_variable = dragon_embryo
+								}
+								factor = 0
+							}
 							var:pitted_egg.holder = {
 								trigger_event = {
 									id = agot_dragon_pits.2004
@@ -217,6 +291,18 @@ on_dragon_lay_master_on_action = {
 				has_character_flag = owned_dragon
 				is_female = yes
 				age >= 10
+				# MDE Modified
+				trigger_if = {
+					limit = {
+						AND = {
+							agot_canon_dragons_enabled = yes
+							NOT = { has_game_rule = canon_dragon_egg_clutch_spawns_no }
+							has_game_rule = canon_dragon_egg_clutch_blocker_yes
+						}
+					}
+					NOT = { is_blocked_for_canon_clutch = { DRAGON = this } }
+				}
+				
 			}
 			random = {
 				chance = 2
@@ -225,7 +311,8 @@ on_dragon_lay_master_on_action = {
 					agot_dragon_population_low = yes
 					add = 12
 				}
-				modifier = { ##Player
+				# MDE Modified
+				modifier = {
 					has_game_rule = dragon_egg_clutch_frequency_less_likely
 					employer = {
 						is_ai = no
@@ -317,7 +404,7 @@ on_dragon_lay_master_on_action = {
 				}
 				modifier = {
 					exists = var:clutches
-					var:clutches > max_clutch_val
+					var:clutches > max_clutch_val # MDE Modified
 					NOR = {
 						has_trait = dragon_fertile
 						AND = {
@@ -329,7 +416,7 @@ on_dragon_lay_master_on_action = {
 				}
 				modifier = {
 					exists = var:clutches
-					var:clutches > max_clutch_val_fertile
+					var:clutches > max_clutch_val_fertile # MDE Modified
 					OR = {
 						has_trait = dragon_fertile
 						AND = {
@@ -415,7 +502,8 @@ on_dragon_lay_master_on_action = {
 							}
 						}
 						9 = {
-							modifier = {#Player
+							# MDE Modified
+							modifier = {
 								has_game_rule = dragon_egg_clutch_frequency_more_likely
 								is_ai = no
 								add = 5

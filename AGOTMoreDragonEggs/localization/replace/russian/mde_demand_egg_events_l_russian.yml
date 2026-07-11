@@ -45,7 +45,7 @@
  mde_demand_egg_events.0006.t: "Требования отклонены!"
  mde_demand_egg_events.0006.desc: "[egg_target.GetName] отказался отдать нам принадлежащее нам драконье яйцо! Они также не предложили ничего равноценного взамен. Теперь мы должны взвесить наши варианты.\n\nМы можем собрать войска и начать войну (если это позволяет закон), арестовать их (если позволяет закон), претендовать на яйцо и использовать другие методы возврата или полностью и навсегда отказаться от этого дела."
  mde_demand_egg_events.0006.a: "[egg_target.GetNameNoTooltip] по праву наше! К оружию!"
- mde_demand_egg_events.0006.a.tt: "@warning_icon!#X Мы не можем воевать с [egg_victim.GetFullName]!#!" "@warning_icon!#X Мы не можем воевать с [egg_victim.GetFullName]!#!" 
+ mde_demand_egg_events.0006.a.tt: "@warning_icon!#X Мы не можем воевать с [egg_victim.GetFullName]!#!" "@warning_icon!#X Мы не можем воевать с [egg_victim.GetFullName]!#!"
  mde_demand_egg_events.0006.b: "Их владение [egg_target.GetNameNoTooltip] незаконно!"
  mde_demand_egg_events.0006.b.tt: "Мы получим претензию на [egg_target.GetName] и все связанные с этим возможности!"
  mde_demand_egg_events.0006.c: "Пусть яйца останутся у них..."
@@ -58,7 +58,23 @@
   
  demand_egg: "Требовать яйцо"
  demand_egg_desc: "[recipient.GetName] незаконно владеет драконьим яйцом!"
+ demanded_egg_interaction.desc: "[actor.GetName] потребовал(а) яйцо дракона!" #NT!
  mde_start_demand_egg_event_chain: "@warning_icon!#X Это выдвинет требование к [recipient.GetFullName] о передаче яйца!#"
+ mde_egg_access_gained: "Разрешено владение яйцом дракона." #NT!
+ mde_egg_access_removed: "Запрещено владение яйцом дракона." #NT!
+  
+ debug_take_egg: "#bold #color_red Отладка:#!#! Взять яйцо дракона" #NT!
+ debug_take_egg_desc: "[actor.GetName] получает это яйцо дракона" #NT!
+  
+ debug_take_all_eggs: "#bold #color_red Отладка:#!#! Взять все яйца драконов" #NT!
+ debug_take_all_eggs_desc: "[actor.GetName] получает все яйца" #NT!
+ debug_give_all_eggs: "#bold #color_red Отладка:#!#! Отдать все яйца драконов" #NT!
+ debug_give_all_eggs_desc: "[recipient.GetName] получает все яйца" #NT!
+  
+ debug_hatch_egg: "#bold #color_red Отладка:#!#! Высидеть яйцо" #NT!
+ debug_hatch_egg_bond_desc: "[recipient.GetName] установит связь с драконом, вылупившимся из яйца" #NT!
+ debug_hatch_egg_own_desc: "[recipient.GetName] будет владеть драконом, вылупившимся из яйца" #NT!
+ debug_hatch_egg_own_pit_desc: "[recipient.GetEmployer.GetName] будет владеть драконом, вылупившимся из яйца" #NT!
   
  demanded_egg_opinion: "Незаконно владеет драконьим яйцом"
   
@@ -75,3 +91,7 @@
   
  demanded_egg_interaction: "[actor.GetTitledFirstNameNoTooltip] потребовал ваш [artifact|E] [target.GetName]"
  demanded_egg_interaction.t: "Потребовал драконье яйцо!"
+  
+ agot_dragon_hatching.0401.opt.b: "Мои дети!" #NT!
+ mde_include_egg: "Включить" #NT!
+ mde_this_dragon_will_hatch_this: "#color_dark_gray [Artifact.Custom('mde_this_dragon_will_hatch')] #" #NT!

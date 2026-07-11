@@ -5,6 +5,81 @@
 	}
 }
 
+agot_is_canon_dragon = {
+	OR = {
+		has_inactive_trait = is_dragon_nagga
+		has_inactive_trait = is_dragon_urrax
+		has_inactive_trait = is_dragon_ancestor_5
+		has_inactive_trait = is_dragon_ancestor_1
+		has_inactive_trait = is_dragon_ancestor_6
+		has_inactive_trait = is_dragon_ancestor_2
+		has_inactive_trait = is_dragon_vassarion
+		has_inactive_trait = is_dragon_essovius
+		has_inactive_trait = is_dragon_valryon
+		has_inactive_trait = is_dragon_ghiscar
+		has_inactive_trait = is_dragon_vermithrax
+		has_inactive_trait = is_dragon_anogaros
+		has_inactive_trait = is_dragon_balerion
+		has_inactive_trait = is_dragon_nessarion
+		has_inactive_trait = is_dragon_archonei
+		has_inactive_trait = is_dragon_terrax
+		has_inactive_trait = is_dragon_ancestor_3
+		has_inactive_trait = is_dragon_rovax
+		has_inactive_trait = is_dragon_ancestor_4
+		has_inactive_trait = is_dragon_neltharion
+		has_inactive_trait = is_dragon_pythax
+		has_inactive_trait = is_dragon_meraxes
+		has_inactive_trait = is_dragon_vhagar
+		has_inactive_trait = is_dragon_quicksilver
+		has_inactive_trait = is_dragon_serporoth
+		has_inactive_trait = is_dragon_cannibal
+		has_inactive_trait = is_dragon_maegor_2
+		has_inactive_trait = is_dragon_maegor_3
+		has_inactive_trait = is_dragon_maegor_4
+		has_inactive_trait = is_dragon_dreamfyre
+		has_inactive_trait = is_dragon_vermithor
+		has_inactive_trait = is_dragon_silverwing
+		has_inactive_trait = is_dragon_maegor_6
+		has_inactive_trait = is_dragon_maegor_5
+		has_inactive_trait = is_dragon_maegor_7
+		has_inactive_trait = is_dragon_maegor_8
+		has_inactive_trait = is_dragon_meleys
+		has_inactive_trait = is_dragon_maegor_9
+		has_inactive_trait = is_dragon_maegor_10
+		has_inactive_trait = is_dragon_maegor_11
+		has_inactive_trait = is_dragon_aenys_1
+		has_inactive_trait = is_dragon_aenys_2
+		has_inactive_trait = is_dragon_caraxes
+		has_inactive_trait = is_dragon_aerea_1
+		has_inactive_trait = is_dragon_aerea_2
+		has_inactive_trait = is_dragon_aerea_3
+		has_inactive_trait = is_dragon_sheepstealer
+		has_inactive_trait = is_dragon_daenerys_1
+		has_inactive_trait = is_dragon_grey_ghost
+		has_inactive_trait = is_dragon_sunfyre
+		has_inactive_trait = is_dragon_tessarion
+		has_inactive_trait = is_dragon_aemond_1
+		has_inactive_trait = is_dragon_aemond_2
+		has_inactive_trait = is_dragon_aemond_3
+		has_inactive_trait = is_dragon_syrax
+		has_inactive_trait = is_dragon_seasmoke
+		has_inactive_trait = is_dragon_moondancer
+		has_inactive_trait = is_dragon_rhaena_1
+		has_inactive_trait = is_dragon_shrykos
+		has_inactive_trait = is_dragon_morghul
+		has_inactive_trait = is_dragon_vermax
+		has_inactive_trait = is_dragon_arrax
+		has_inactive_trait = is_dragon_tyraxes
+		has_inactive_trait = is_dragon_stormcloud
+		has_inactive_trait = is_dragon_morning
+		has_inactive_trait = is_dragon_laena_1
+		has_inactive_trait = is_dragon_nightfyre
+		has_inactive_trait = is_dragon_the_last
+		has_inactive_trait = is_dragon_drogon
+		has_inactive_trait = is_dragon_rhaegal
+		has_inactive_trait = is_dragon_viserion
+	}
+}
 
 agot_has_canon_rider = {
 	OR = {
@@ -47,88 +122,88 @@ agot_has_canon_rider = {
 
 agot_is_canon_rider = {
 	OR = {
-		is_character_targaryen_13_a = yes
-		is_character_targaryen_13 = yes
-		is_character_targaryen_13_b = yes
-		is_character_targaryen_13_c = yes
-		is_character_targaryen_14 = yes
-		is_character_targaryen_18 = yes
-		is_character_targaryen_23 = yes
-		is_character_targaryen_15 = yes
-		is_character_targaryen_17 = yes
-		is_character_targaryen_20 = yes
-		is_character_targaryen_27 = yes
-		is_character_targaryen_31 = yes
-		is_character_targaryen_41 = yes
-		is_character_targaryen_60 = yes
-		is_character_targaryen_13_d = yes
-		is_character_targaryen_16 = yes
-		is_character_targaryen_19 = yes
-		is_character_targaryen_22 = yes
-		is_character_targaryen_21 = yes
-		is_character_targaryen_24 = yes
-		is_character_targaryen_26 = yes
-		is_character_targaryen_29 = yes
-		is_character_targaryen_28 = yes
-		is_character_targaryen_46 = yes
-		is_character_velaryon_34 = yes
-		is_character_targaryen_67 = yes
-		is_character_targaryen_30 = yes
-		is_character_targaryen_33 = yes
-		is_character_targaryen_32 = yes
-		is_character_targaryen_66 = yes
-		is_character_targaryen_35 = yes
-		is_character_hammer_1 = yes
-		is_character_targaryen_36 = yes
-		is_character_white_1 = yes
-		is_character_targaryen_47 = yes
-		is_character_targaryen_59 = yes
-		is_character_targaryen_45 = yes
-		is_character_targaryen_61 = yes
-		is_character_farseed_1 = yes
-		is_character_targaryen_65 = yes
-		is_character_targaryen_68 = yes
-		is_character_targaryen_63 = yes
-		is_character_velaryon_35 = yes
-		is_character_velaryon_43 = yes
-		is_character_targaryen_69 = yes
-		is_character_targaryen_70 = yes
-		is_character_targaryen_72 = yes
-		is_character_targaryen_71 = yes
-		is_character_targaryen_75 = yes
-		is_character_targaryen_76 = yes
-		is_character_targaryen_77 = yes
-		is_character_targaryen_78 = yes
-		is_character_targaryen_74 = yes
-		is_character_targaryen_9 = yes
-		is_character_varezys_1 = yes
-		is_character_urnebar_1 = yes
-		is_character_sonaryen_1 = yes
-		is_character_mataeryon_1 = yes
-		is_character_belaerys_1 = yes
+		has_character_flag = is_Targaryen_13_a
+		has_character_flag = is_Targaryen_13
+		has_character_flag = is_Targaryen_13_b
+		has_character_flag = is_Targaryen_13_c
+		has_character_flag = is_Targaryen_14
+		has_character_flag = is_Targaryen_18
+		has_character_flag = is_Targaryen_23
+		has_character_flag = is_Targaryen_15
+		has_character_flag = is_Targaryen_17
+		has_character_flag = is_Targaryen_20
+		has_character_flag = is_Targaryen_27
+		has_character_flag = is_Targaryen_31
+		has_character_flag = is_Targaryen_41
+		has_character_flag = is_Targaryen_60
+		has_character_flag = is_Targaryen_13_d
+		has_character_flag = is_Targaryen_16
+		has_character_flag = is_Targaryen_19
+		has_character_flag = is_Targaryen_22
+		has_character_flag = is_Targaryen_21
+		has_character_flag = is_Targaryen_24
+		has_character_flag = is_Targaryen_26
+		has_character_flag = is_Targaryen_29
+		has_character_flag = is_Targaryen_28
+		has_character_flag = is_Targaryen_46
+		has_character_flag = is_Velaryon_34
+		has_character_flag = is_Targaryen_67
+		has_character_flag = is_Targaryen_30
+		has_character_flag = is_Targaryen_33
+		has_character_flag = is_Targaryen_32
+		has_character_flag = is_Targaryen_66
+		has_character_flag = is_Targaryen_35
+		has_character_flag = is_Hammer_1
+		has_character_flag = is_Targaryen_36
+		has_character_flag = is_White_1
+		has_character_flag = is_Targaryen_47
+		has_character_flag = is_Targaryen_59
+		has_character_flag = is_Targaryen_45
+		has_character_flag = is_Targaryen_61
+		has_character_flag = is_Farseed_1
+		has_character_flag = is_Targaryen_65
+		has_character_flag = is_Targaryen_68
+		has_character_flag = is_Targaryen_63
+		has_character_flag = is_Velaryon_35
+		has_character_flag = is_Velaryon_43
+		has_character_flag = is_Targaryen_69
+		has_character_flag = is_Targaryen_70
+		has_character_flag = is_Targaryen_72
+		has_character_flag = is_Targaryen_71
+		has_character_flag = is_Targaryen_75
+		has_character_flag = is_Targaryen_76
+		has_character_flag = is_Targaryen_77
+		has_character_flag = is_Targaryen_78
+		has_character_flag = is_Targaryen_74
+		has_character_flag = is_Targaryen_9
+		has_character_flag = is_Varezys_1
+		has_character_flag = is_Urnebar_1
+		has_character_flag = is_Sonaryen_1
+		has_character_flag = is_Mataeryon_1
+		has_character_flag = is_Belaerys_1
 	}
 }
 
 agot_has_canon_cradle_egg = {
 	OR = {
-		is_character_targaryen_13_b = yes
-		is_character_targaryen_13_d = yes
-		is_character_targaryen_21 = yes
-		is_character_targaryen_30 = yes
-		is_character_targaryen_35 = yes
-		is_character_targaryen_36 = yes
-		is_character_velaryon_35 = yes
-		is_character_targaryen_72 = yes
-		is_character_targaryen_71 = yes
-		is_character_targaryen_75 = yes
-		is_character_targaryen_76 = yes
-		is_character_targaryen_77 = yes
-		is_character_targaryen_78 = yes
-		is_character_targaryen_74 = yes
-		is_character_targaryen_69 = yes
-		is_character_targaryen_70 = yes
-		is_character_targaryen_9 = yes
-		is_character_belaerys_1 = yes
+		has_character_flag = is_Targaryen_13_b
+		has_character_flag = is_Targaryen_13_d
+		has_character_flag = is_Targaryen_21
+		has_character_flag = is_Targaryen_30
+		has_character_flag = is_Targaryen_35
+		has_character_flag = is_Targaryen_36
+		has_character_flag = is_Velaryon_35
+		has_character_flag = is_Targaryen_72
+		has_character_flag = is_Targaryen_71
+		has_character_flag = is_Targaryen_75
+		has_character_flag = is_Targaryen_76
+		has_character_flag = is_Targaryen_77
+		has_character_flag = is_Targaryen_78
+		has_character_flag = is_Targaryen_74
+		has_character_flag = is_Targaryen_69
+		has_character_flag = is_Targaryen_70
+		has_character_flag = is_Targaryen_9
+		has_character_flag = is_Belaerys_1
 	}
 }
 
@@ -141,8 +216,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_13_a = yes
-				is_character_targaryen_13 = yes
+				has_character_flag = is_Targaryen_13_a
+				has_character_flag = is_Targaryen_13
 			}
 		}
 	}
@@ -152,10 +227,10 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_13_b = yes
-				is_character_targaryen_14 = yes
-				is_character_targaryen_18 = yes
-				is_character_targaryen_23 = yes
+				has_character_flag = is_Targaryen_13_b
+				has_character_flag = is_Targaryen_14
+				has_character_flag = is_Targaryen_18
+				has_character_flag = is_Targaryen_23
 			}
 		}
 	}
@@ -165,13 +240,13 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_15 = yes
-				is_character_targaryen_17 = yes
-				is_character_targaryen_20 = yes
-				is_character_targaryen_27 = yes
-				is_character_targaryen_31 = yes
-				is_character_targaryen_41 = yes
-				is_character_targaryen_60 = yes
+				has_character_flag = is_Targaryen_15
+				has_character_flag = is_Targaryen_17
+				has_character_flag = is_Targaryen_20
+				has_character_flag = is_Targaryen_27
+				has_character_flag = is_Targaryen_31
+				has_character_flag = is_Targaryen_41
+				has_character_flag = is_Targaryen_60
 			}
 		}
 	}
@@ -181,7 +256,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_13_c = yes
+				has_character_flag = is_Targaryen_13_c
 			}
 		}
 	}
@@ -191,10 +266,10 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_13_d = yes
-				is_character_targaryen_16 = yes
-				is_character_targaryen_19 = yes
-				is_character_targaryen_22 = yes
+				has_character_flag = is_Targaryen_13_d
+				has_character_flag = is_Targaryen_16
+				has_character_flag = is_Targaryen_19
+				has_character_flag = is_Targaryen_22
 			}
 		}
 	}
@@ -204,10 +279,10 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_21 = yes
-				is_character_targaryen_24 = yes
-				is_character_targaryen_26 = yes
-				is_character_targaryen_29 = yes
+				has_character_flag = is_Targaryen_21
+				has_character_flag = is_Targaryen_24
+				has_character_flag = is_Targaryen_26
+				has_character_flag = is_Targaryen_29
 			}
 		}
 	}
@@ -217,10 +292,10 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_28 = yes
-				is_character_targaryen_46 = yes
-				is_character_velaryon_34 = yes
-				is_character_targaryen_67 = yes
+				has_character_flag = is_Targaryen_28
+				has_character_flag = is_Targaryen_46
+				has_character_flag = is_Velaryon_34
+				has_character_flag = is_Targaryen_67
 			}
 		}
 	}
@@ -230,8 +305,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_30 = yes
-				is_character_targaryen_33 = yes
+				has_character_flag = is_Targaryen_30
+				has_character_flag = is_Targaryen_33
 			}
 		}
 	}
@@ -241,8 +316,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_32 = yes
-				is_character_targaryen_66 = yes
+				has_character_flag = is_Targaryen_32
+				has_character_flag = is_Targaryen_66
 			}
 		}
 	}
@@ -252,8 +327,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_35 = yes
-				is_character_hammer_1 = yes
+				has_character_flag = is_Targaryen_35
+				has_character_flag = is_Hammer_1
 			}
 		}
 	}
@@ -263,8 +338,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_36 = yes
-				is_character_white_1 = yes
+				has_character_flag = is_Targaryen_36
+				has_character_flag = is_White_1
 			}
 		}
 	}
@@ -274,8 +349,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_47 = yes
-				is_character_targaryen_59 = yes
+				has_character_flag = is_Targaryen_47
+				has_character_flag = is_Targaryen_59
 			}
 		}
 	}
@@ -285,8 +360,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_45 = yes
-				is_character_targaryen_61 = yes
+				has_character_flag = is_Targaryen_45
+				has_character_flag = is_Targaryen_61
 			}
 		}
 	}
@@ -296,7 +371,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_farseed_1 = yes
+				has_character_flag = is_Farseed_1
 			}
 		}
 	}
@@ -306,7 +381,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_65 = yes
+				has_character_flag = is_Targaryen_65
 			}
 		}
 	}
@@ -316,7 +391,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_68 = yes
+				has_character_flag = is_Targaryen_68
 			}
 		}
 	}
@@ -326,7 +401,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_63 = yes
+				has_character_flag = is_Targaryen_63
 			}
 		}
 	}
@@ -336,8 +411,8 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_velaryon_35 = yes
-				is_character_velaryon_43 = yes
+				has_character_flag = is_Velaryon_35
+				has_character_flag = is_Velaryon_43
 			}
 		}
 	}
@@ -347,7 +422,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_69 = yes
+				has_character_flag = is_Targaryen_69
 			}
 		}
 	}
@@ -357,7 +432,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_70 = yes
+				has_character_flag = is_Targaryen_70
 			}
 		}
 	}
@@ -367,7 +442,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_72 = yes
+				has_character_flag = is_Targaryen_72
 			}
 		}
 	}
@@ -377,7 +452,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_71 = yes
+				has_character_flag = is_Targaryen_71
 			}
 		}
 	}
@@ -387,7 +462,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_75 = yes
+				has_character_flag = is_Targaryen_75
 			}
 		}
 	}
@@ -397,7 +472,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_76 = yes
+				has_character_flag = is_Targaryen_76
 			}
 		}
 	}
@@ -407,7 +482,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_77 = yes
+				has_character_flag = is_Targaryen_77
 			}
 		}
 	}
@@ -417,7 +492,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_78 = yes
+				has_character_flag = is_Targaryen_78
 			}
 		}
 	}
@@ -427,7 +502,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_70 = yes
+				has_character_flag = is_Targaryen_70
 			}
 		}
 	}
@@ -437,7 +512,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_74 = yes
+				has_character_flag = is_Targaryen_74
 			}
 		}
 	}
@@ -447,7 +522,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_targaryen_9 = yes
+				has_character_flag = is_Targaryen_9
 			}
 		}
 	}
@@ -457,7 +532,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_varezys_1 = yes
+				has_character_flag = is_Varezys_1
 			}
 		}
 	}
@@ -467,7 +542,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_urnebar_1 = yes
+				has_character_flag = is_Urnebar_1
 			}
 		}
 	}
@@ -477,7 +552,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_sonaryen_1 = yes
+				has_character_flag = is_Sonaryen_1
 			}
 		}
 	}
@@ -487,7 +562,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_mataeryon_1 = yes
+				has_character_flag = is_Mataeryon_1
 			}
 		}
 	}
@@ -497,7 +572,7 @@ agot_is_canon_rider_dragon_pair = {
 		}
 		scope:canon_rider = {
 			OR = {
-				is_character_belaerys_1 = yes
+				has_character_flag = is_Belaerys_1
 			}
 		}
 	}
@@ -552,7 +627,7 @@ agot_is_valid_vhagar_birth = {
 	}
 	NOT = { exists = character:dragon_vhagar }
 	NOT = {
-		any_artifact = {
+		any_artifact = { # MDE Modified
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:vhagar
 		}
@@ -573,7 +648,7 @@ agot_is_valid_serporoth_birth = {
 		var:dragon_parent ?= { is_character_dragon_meraxes = yes }
 	}
 	NOT = {
-		any_artifact = {
+		any_artifact = { # MDE Modified
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:serporoth
 		}
@@ -594,7 +669,7 @@ agot_is_valid_cannibal_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_meraxes = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:cannibal
@@ -616,7 +691,7 @@ agot_is_valid_maegor_2_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_serporoth = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_2
@@ -638,7 +713,7 @@ agot_is_valid_maegor_3_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_serporoth = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_3
@@ -660,7 +735,7 @@ agot_is_valid_maegor_4_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_serporoth = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_4
@@ -682,7 +757,7 @@ agot_is_valid_dreamfyre_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_vhagar = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:dreamfyre
@@ -704,7 +779,7 @@ agot_is_valid_maegor_6_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_quicksilver = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_6
@@ -726,7 +801,7 @@ agot_is_valid_maegor_5_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_quicksilver = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_5
@@ -748,7 +823,7 @@ agot_is_valid_maegor_7_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_quicksilver = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_7
@@ -770,7 +845,7 @@ agot_is_valid_maegor_8_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_quicksilver = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_8
@@ -792,7 +867,7 @@ agot_is_valid_meleys_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_quicksilver = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:meleys
@@ -814,7 +889,7 @@ agot_is_valid_maegor_9_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_maegor_3 = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_9
@@ -836,7 +911,7 @@ agot_is_valid_maegor_10_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_maegor_3 = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_10
@@ -858,7 +933,7 @@ agot_is_valid_maegor_11_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_maegor_3 = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:maegor_11
@@ -880,7 +955,7 @@ agot_is_valid_aenys_1_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_maegor_6 = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aenys_1
@@ -902,7 +977,7 @@ agot_is_valid_aenys_2_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_maegor_6 = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aenys_2
@@ -925,7 +1000,7 @@ agot_is_valid_caraxes_birth = {
 		var:dragon_parent ?= { is_character_dragon_silverwing = yes }
 		var:dragon_parent_other ?= { is_character_dragon_vermithor = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:caraxes
@@ -947,7 +1022,7 @@ agot_is_valid_aerea_1_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_dreamfyre = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aerea_1
@@ -969,7 +1044,7 @@ agot_is_valid_aerea_2_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_dreamfyre = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aerea_2
@@ -991,7 +1066,7 @@ agot_is_valid_aerea_3_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_dreamfyre = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aerea_3
@@ -1013,7 +1088,7 @@ agot_is_valid_sheepstealer_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_dreamfyre = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:sheepstealer
@@ -1035,7 +1110,7 @@ agot_is_valid_daenerys_1_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_dreamfyre = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:daenerys_1
@@ -1058,7 +1133,7 @@ agot_is_valid_grey_ghost_birth = {
 		var:dragon_parent ?= { is_character_dragon_silverwing = yes }
 		var:dragon_parent_other ?= { is_character_dragon_vermithor = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:grey_ghost
@@ -1081,7 +1156,7 @@ agot_is_valid_sunfyre_birth = {
 		var:dragon_parent ?= { is_character_dragon_silverwing = yes }
 		var:dragon_parent_other ?= { is_character_dragon_vermithor = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:sunfyre
@@ -1104,7 +1179,7 @@ agot_is_valid_tessarion_birth = {
 		var:dragon_parent ?= { is_character_dragon_silverwing = yes }
 		var:dragon_parent_other ?= { is_character_dragon_vermithor = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:tessarion
@@ -1127,7 +1202,7 @@ agot_is_valid_aemond_1_birth = {
 		var:dragon_parent ?= { is_character_dragon_silverwing = yes }
 		var:dragon_parent_other ?= { is_character_dragon_vermithor = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aemond_1
@@ -1150,7 +1225,7 @@ agot_is_valid_aemond_2_birth = {
 		var:dragon_parent ?= { is_character_dragon_silverwing = yes }
 		var:dragon_parent_other ?= { is_character_dragon_vermithor = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aemond_2
@@ -1173,7 +1248,7 @@ agot_is_valid_aemond_3_birth = {
 		var:dragon_parent ?= { is_character_dragon_silverwing = yes }
 		var:dragon_parent_other ?= { is_character_dragon_vermithor = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:aemond_3
@@ -1195,7 +1270,7 @@ agot_is_valid_syrax_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_meleys = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
 			this.var:dragon_embryo = flag:syrax
@@ -1217,10 +1292,10 @@ agot_is_valid_the_last_birth = {
 	scope:temp_egg = {
 		var:dragon_parent ?= { is_character_dragon_morning = yes }
 	}
-	NOT = {
+	NOT = { # MDE Modified
 		any_artifact = {
 			has_variable = dragon_embryo
-			this.var:dragon_embryo = flag:aemond_1
+			this.var:dragon_embryo = flag:the_last
 		}
 	}
 	NOT = { exists = character:dragon_the_last }
