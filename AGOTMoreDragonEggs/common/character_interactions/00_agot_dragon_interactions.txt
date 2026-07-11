@@ -19,8 +19,10 @@
 	can_be_picked_artifact = {
 		scope:target = {
 			has_variable = dragon_egg
-			NOT = { has_variable = cradled_egg }
-			NOT = { has_variable = dud_egg }
+			has_none_of_variables = {
+				name = cradled_egg
+				name = dud_egg
+			}
 		}
 	}
 
@@ -30,8 +32,10 @@
 			this = scope:recipient
 			any_character_artifact = {
 				has_variable = dragon_egg
-				NOT = { has_variable = cradled_egg }
-				NOT = { has_variable = dud_egg }
+				has_none_of_variables = {
+					name = cradled_egg
+					name = dud_egg
+				}
 			}
 			is_human = yes #just to be sure
 		}
@@ -63,8 +67,10 @@
 
 			every_character_artifact = {
 				limit = {
-					has_variable = dragon_egg
-					has_variable = cradled_egg
+					has_all_variables = {
+						name = dragon_egg
+						name = cradled_egg
+					}
 				}
 				save_scope_as = current_egg
 				custom_description = {
@@ -97,6 +103,7 @@
 				agot_has_dragonblood_heritage = yes
 			}
 		}
+		# MDE Modified
 		modifier = {
 			AND = {
 				has_game_rule = can_ai_cradle_dragon_eggs_no
@@ -132,11 +139,11 @@ give_egg = {
 				limit = {
 					scope:actor = { is_ai = yes }
 				}
-				NOR = {
-					has_variable = cradled_egg
-					has_variable = selected_egg_for_hatching
+				has_none_of_variables = {
+					name = cradled_egg
+					name = selected_egg_for_hatching
+					name = dud_egg
 				}
-				NOT = { has_variable = dud_egg }
 			}
 			NOT = { has_variable = agot_artifact_cannot_gift }
 		}
@@ -183,8 +190,10 @@ give_egg = {
 
 			every_character_artifact = {
 				limit = {
-					has_variable = dragon_egg
-					has_variable = cradled_egg
+					has_all_variables = {
+						name = dragon_egg
+						name = cradled_egg
+					}
 				}
 				save_scope_as = current_egg
 				custom_description = {
@@ -205,23 +214,7 @@ give_egg = {
 
 	ai_will_do = {
 		base = 0
-		modifier = {
-			factor = 0
-			scope:target = {
-				has_variable = dragon_embryo
-			}
-			cradler_is_valid = { EGG = scope:target ACTOR = scope:actor } # If it is a canon egg check if the canon hatcher is dragonless and alive and the game year is after birthdate (except for Rhaena who hatches hers ) and has the right relation to the AI
-			NOT = { is_canon_cradle_egg = { EGG = scope:target ACTOR = scope:actor CHILD = scope:recipient } } # Check if the recipient is NOT the canon cradler of this egg to prevent anyone else getting it
-		}
-		modifier = {
-			add = 1
-			factor = 1000
-			scope:target = {
-				has_variable = dragon_embryo
-			}
-			cradler_is_valid = { EGG = scope:target ACTOR = scope:actor } # If it is a canon egg check if the canon hatcher is dragonless and alive and the game year is after birthdate and has the right relation to the AI
-			is_canon_cradle_egg = { EGG = scope:target ACTOR = scope:actor CHILD = scope:recipient } # Check if the recipient is the canon cradler of this egg
-		}
+
 		#Give eggs to your children
 		modifier = {
 			add = 25
@@ -304,10 +297,10 @@ give_egg = {
 								type = agot_dragon
 								count = 0
 							}
-							NOT = {
-								any_character_artifact = {
-									has_variable = dragon_egg
-									has_variable = cradled_egg
+							any_character_artifact = {
+								has_none_of_variables = {
+									name = dragon_egg
+									name = cradled_egg
 								}
 							}
 						}
@@ -324,8 +317,10 @@ give_egg = {
 						type = agot_dragon
 					}
 					any_character_artifact = {
-						has_variable = dragon_egg
-						has_variable = cradled_egg
+						has_all_variables = {
+							name = dragon_egg
+							name = cradled_egg
+						}
 					}
 				}
 			}

@@ -1,4 +1,4 @@
-agot_ruins_spicetown_02 = {
+﻿agot_ruins_spicetown_02 = {
 
 	can_construct_potential = {
 		building_requirement_tribal = no

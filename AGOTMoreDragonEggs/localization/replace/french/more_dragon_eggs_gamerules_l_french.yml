@@ -1,0 +1,386 @@
+﻿l_french:
+ #Major
+ rule_use_dragon_pit_mover:0 "@mde_icon!@dragon_majestic_icon!Utiliser le MDE pour changer les fosses aux dragons"
+ setting_use_dragon_pit_mover_no:0 "Paramètres du jeu de base AGOT"
+ setting_use_dragon_pit_mover_yes:0 "@mde_icon!Plus d'œufs de dragon"
+
+ setting_use_dragon_pit_mover_no_desc:0 "Cela désactivera la fonctionnalité ajoutée Plus d’œufs de dragons. Il n’existe actuellement aucun équivalent vanilla."
+ setting_use_dragon_pit_mover_yes_desc:0 "Cela activera le menu pour changer les fosse aux dragons créé par More Dragon Eggs."
+ 
+ rule_realm_affairs_extended:0  "@mde_icon!@dragon_majestic_icon!Plus d'œufs de dragon Extra UI"
+ setting_realm_affairs_extended_off:0  "Off"
+ setting_realm_affairs_extended_buttons:0 "Boutons uniquement"
+ setting_realm_affairs_extended_decisions:0 "Décisions uniquement"
+ setting_realm_affairs_extended_decisions_and_buttons:0 "Décisions et boutons"
+
+ setting_realm_affairs_extended_off_desc:0 "L'interface utilisateur supplémentaire sera désactivée."
+ setting_realm_affairs_extended_buttons_desc:0 "Des boutons apparaissent pour afficher toutes les fosses à dragons, tous les dragons et tous les œufs, s'il y en a."
+ setting_realm_affairs_extended_decisions_desc:0 "Des décisions apparaîtront pour afficher toutes les fosses à dragons, tous les dragons et tous les œufs, s'il y en a."
+ setting_realm_affairs_extended_decisions_and_buttons_desc:0 "Des décisions et des boutons apparaîtront pour afficher toutes les fosses à dragons, tous les dragons ou tous les œufs, s'ils existent."
+ #Hatching
+ rule_can_hatch_multiple_dragons:0 "@mde_icon!@hatching_icon!Éclore plusieurs œufs dans une cérémonie"
+ setting_can_hatch_multiple_dragons_no:0 "Ce ne sera pas possible"
+ setting_can_hatch_multiple_dragons_yes_5_percent:0 "Oui - 5 % de chances chacun"
+ setting_can_hatch_multiple_dragons_yes_25_percent:0 "Oui - 25 % de chances chacun"
+ setting_can_hatch_multiple_dragons_yes_50_percent:0 "Oui - 50 % de chances chacun"
+ setting_can_hatch_multiple_dragons_yes_75_percent:0 "Oui - 75 % de chances chacun"
+ setting_can_hatch_multiple_dragons_yes_95_percent:0 "Oui - 95 % de chances chacun"
+ setting_can_hatch_multiple_dragons_yes_all:0 "Tous les œufs vont éclore"
+
+ setting_can_hatch_multiple_dragons_no_desc:0 "Il n'y a aucune chance qu'un autre œuf que celui qui a été sélectionné éclose à la suite d'une éclosion réussie."
+ setting_can_hatch_multiple_dragons_yes_5_percent_desc:0 "Il y a 5 % de chances qu'un autre œuf que celui qui a été sélectionné éclose à la suite d'une éclosion réussie."
+ setting_can_hatch_multiple_dragons_yes_25_percent_desc:0 "Il y a 25 % de chances qu'un autre œuf que celui qui a été sélectionné éclose à la suite d'une éclosion réussie."
+ setting_can_hatch_multiple_dragons_yes_50_percent_desc:0 "Il y a 50 % de chances qu'un autre œuf que celui qui a été sélectionné éclose à la suite d'une éclosion réussie."
+ setting_can_hatch_multiple_dragons_yes_75_percent_desc:0 "Il y a 75 % de chances qu'un autre œuf que celui qui a été sélectionné éclose à la suite d'une éclosion réussie."
+ setting_can_hatch_multiple_dragons_yes_95_percent_desc:0 "Il y a 95 % de chances qu'un autre œuf que celui qui a été sélectionné éclose à la suite d'une éclosion réussie."
+ setting_can_hatch_multiple_dragons_yes_all_desc:0 "Chaque œuf de dragon dans l'inventaire du personnage donnera naissance à un dragon qu'il possède si l'éclosion est réussie."
+
+ rule_dragon_hatching_success_chance:0 "@mde_icon!@hatching_icon!Chance de réussite de l'éclosion"
+ setting_dragon_hatching_guaranteed:0 "Garantie"
+ setting_dragon_hatching_very_likely:0 "Très probable"
+ setting_dragon_hatching_normal:0 "Défaut"
+ setting_dragon_hatching_not:0 "Échec"
+ 
+ setting_dragon_hatching_guaranteed_desc:0 "L'activité d'éclosion d'un dragon réussira à faire naître un dragon."
+ setting_dragon_hatching_very_likely_desc:0 "Il y a environ 50 % de chances que l'activité d'éclosion du dragon donne naissance à un dragon."
+ setting_dragon_hatching_normal_desc:0 "L'activité d'éclosion du dragon suivra les probabilités de succès et d'échec par défaut."
+ setting_dragon_hatching_not_desc:0 "L'activité d'éclosion des dragons échouera."
+
+ rule_extant_hatching_ceremonies:0 "@mde_icon!@hatching_icon!Les cérémonies d'éclosion sont-elles toujours disponibles"
+ setting_extant_hatching_ceremonies_yes:0 "Oui"
+ setting_extant_hatching_ceremonies_no:0 "Non"
+
+ setting_extant_hatching_ceremonies_yes_desc:0 "Les cérémonies d'éclosion seront possibles si les dragons existent encore."
+ setting_extant_hatching_ceremonies_no_desc:0 "Les cérémonies d'éclosion ne seront pas possibles si les dragons existent encore."
+ #Egg + Dragonlore
+ rule_dragon_egg_spawn_likelihood:0 "@mde_icon!@iceFire_dragon_egg_icon!Probabilité d'apparition d'œufs de dragon"
+ setting_no_spawns:0 "Pas d'apparitions"
+ setting_extremely_unlikely_spawn:0 "Apparitions extrêmement improbables"
+ setting_very_unlikely_spawn:0 "Apparitions très improbables"
+ setting_normal_unlikely_spawn:0 "Normal - Apparitions peu probables"
+ setting_fairly_likely_spawn:0 "Apparitions assez probables"
+ setting_very_likely_spawn:0 "Apparitions très probables"
+ setting_absolute_spawn:0 "Apparitions garanties"
+
+ setting_no_spawns_desc:0 "Aucun œuf de dragon ne peut être ramassé sur la carte, que ce soit dans les lieux liés à la légende des dragons, à Winterfell, ou à la suite de décisions telles que « Une journée à Dragonstone » ou « Évasion vers Summerhall/Reconstruction de Summerhall »."
+ setting_extremely_unlikely_spawn_desc:0 "~1/1200 de chance pour n'importe quel personnage, y compris l'IA (à moins qu'elles ne soient désactivées), de ramasser des œufs de dragon à partir d'un emplacement ou d'une décision."
+ setting_very_unlikely_spawn_desc:0 "~1/600 de chance pour n'importe quel personnage, y compris l'IA (à moins qu'elles ne soient désactivées), de ramasser des œufs de dragon à partir d'un emplacement ou d'une décision."
+ setting_normal_unlikely_spawn_desc:0 "~1/300 de chance pour n'importe quel personnage, y compris l'IA (à moins qu'elles ne soient désactivées), de ramasser des œufs de dragon à partir d'un emplacement ou d'une décision. Il s'agit de la chance AGOT par défaut."
+ setting_fairly_likely_spawn_desc:0 "~1/50 de chance pour n'importe quel personnage, y compris l'IA (à moins qu'elles ne soient désactivées), de ramasser des œufs de dragon à partir d'un emplacement ou d'une décision."
+ setting_very_likely_spawn_desc:0 "~75% de chance pour n'importe quel personnage, y compris l'IA (à moins qu'elles ne soient désactivées), de ramasser des œufs de dragon à partir d'un emplacement ou d'une décision. Ils seront tous ramassés assez rapidement. Il est recommandé de désactiver les œufs de Dragonstone si l'IA peut les ramasser, car elle en ramassera beaucoup."
+ setting_absolute_spawn_desc:0 "Une chance garantie pour la première personne à visiter ces lieux ou à prendre la décision de ramasser les œufs de dragon. Désactivez les œufs de Dragonstone, sinon il y en aura un milliard."
+
+ rule_spawn_cannibal_egg:0 "@mde_icon!@wildfire_dragon_egg_icon!Faire apparaître un œuf de Cannibal"
+ setting_spawn_cannibal_egg_enabled:0 "Activé"
+ setting_spawn_cannibal_egg_disabled:0 "Désactivé"
+
+ setting_spawn_cannibal_egg_enabled_desc:0 "L'œuf de dragon descendant de Cannibal peut être récupéré par les voyageurs se rendant à Skagos."
+ setting_spawn_cannibal_egg_disabled_desc:0 "L'événement Dragonlore sur Skagos restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_sheepstealer_egg:0 "@mde_icon!@brown_dragon_egg_icon!Faire apparaître un œuf de Voleur de Mouton"
+ setting_spawn_sheepstealer_egg_enabled:0 "Activé"
+ setting_spawn_sheepstealer_egg_disabled:0 "Désactivé"
+
+ setting_spawn_sheepstealer_egg_enabled_desc:0 "L'œuf de dragon descendant de Voleur de Moutons peut être récupéré par les voyageurs se rendant dans les montagnes du Val."
+ setting_spawn_sheepstealer_egg_disabled_desc:0 "L'événement Dragonlore dans la Vallée restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_vhagar_egg:0 "@mde_icon!@vhagar_dragon_egg_icon!Faire apparaître un œuf de Vhagar"
+ setting_spawn_vhagar_egg_enabled:0 "Activé"
+ setting_spawn_vhagar_egg_disabled:0 "Désactivé"
+
+ setting_spawn_vhagar_egg_enabled_desc:0 "Les voyageurs se rendant à Harrenhal peuvent ramasser l'œuf de dragon de Vhagar."
+ setting_spawn_vhagar_egg_disabled_desc:0 "L'événement Dragonlore à Harrenhal restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_moondancer_egg:0 "@mde_icon!@palebluepink_dragon_egg_icon!Faire apparaître un œuf de Danselune"
+ setting_spawn_moondancer_egg_enabled:0 "Activé"
+ setting_spawn_moondancer_egg_disabled:0 "Désactivé"
+
+ setting_spawn_moondancer_egg_enabled_desc:0 "L'œuf de dragon descendant de Moondancer peut être récupéré par les voyageurs se rendant dans les montagnes du Val."
+ setting_spawn_moondancer_egg_disabled_desc:0 "L'événement Dragonlore dans la Vallée restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_nagga_egg:0 "@mde_icon!@darkblue_dragon_egg_icon!Faire apparaître un œuf de Nagga"
+ setting_spawn_nagga_egg_enabled:0 "Activé"
+ setting_spawn_nagga_egg_disabled:0 "Désactivé"
+
+ setting_spawn_nagga_egg_enabled_desc:0 "L'œuf de dragon descendant de Nagga peut être récupéré par les voyageurs se rendant dans les montagnes du Val."
+ setting_spawn_nagga_egg_disabled_desc:0 "L'événement Dragonlore dans la Vallée restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_meraxes_egg:0 "@mde_icon!@whitegold_dragon_egg_icon!Faire apparaître un œuf de Meraxes"
+ setting_spawn_meraxes_egg_enabled:0 "Activé"
+ setting_spawn_meraxes_egg_disabled:0 "Désactivé"
+
+ setting_spawn_meraxes_egg_enabled_desc:0 "L'œuf de dragon descendant de Meraxes peut être récupéré par les voyageurs se rendant dans les montagnes du Val."
+ setting_spawn_meraxes_egg_disabled_desc:0 "L'événement Dragonlore dans la Vallée restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_pythax_egg:0 "@mde_icon!@darkpurple_dragon_egg_icon!Faire apparaître un œuf de Pythax"
+ setting_spawn_pythax_egg_enabled:0 "Activé"
+ setting_spawn_pythax_egg_disabled:0 "Désactivé"
+
+ setting_spawn_pythax_egg_enabled_desc:0 "L'œuf de dragon descendant de Pythax peut être récupéré par les voyageurs se rendant dans les montagnes du Val."
+ setting_spawn_pythax_egg_disabled_desc:0 "L'événement Dragonlore dans la Vallée restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_vassarion_egg:0 "@mde_icon!@gold_dragon_egg_icon!Faire apparaître un œuf de Vessarion"
+ setting_spawn_vassarion_egg_enabled:0 "Activé"
+ setting_spawn_vassarion_egg_disabled:0 "Désactivé"
+
+ setting_spawn_vassarion_egg_enabled_desc:0 "L'œuf de dragon descendant de Vessarion peut être récupéré par les voyageurs se rendant dans les montagnes du Val."
+ setting_spawn_vassarion_egg_disabled_desc:0 "L'événement Dragonlore dans la Vallée restera en place, mais il ne donnera jamais naissance à un œuf de dragon."
+
+ rule_spawn_hightower_egg:0 "@mde_icon!@blue_dragon_egg_icon!Faire apparaître des œufs à Haute-tour chez les Hightowers"
+ setting_spawn_hightower_egg_enabled:0 "Activé"
+ setting_spawn_hightower_egg_disabled:0 "Désactivé"
+ 
+ setting_spawn_hightower_egg_enabled_desc:0 "Tessarion + Seasmoke est détenu par le propriétaire de la Haute Tour au début du jeu (toujours Haute-Tour principal)."
+ setting_spawn_hightower_egg_disabled_desc:0 "Les Hightowers ne commenceront pas avec un œuf de dragon."
+
+ rule_spawn_dragonstone_eggs:0 "@mde_icon!@rainbow_dragon_egg_icon!Faire apparaître des œufs à Peyredragon"
+ setting_spawn_dragonstone_eggs_enabled:0 "Activé"
+ setting_spawn_dragonstone_eggs_disabled:0 "Désactivé"
+
+ setting_spawn_dragonstone_eggs_enabled_desc:0 "Les œufs de dragon de Nessarion / Meraxes / Vhagar/ Vif Argent/ Songefeu / Meleys / Ailes d'Argent + Vermithor / Syrax + Caraxes, quelle que soit leur couleur, peuvent être ramassés par les voyageurs se rendant à Peyredragon."
+ setting_spawn_dragonstone_eggs_disabled_desc:0 "L'événement Dragonlore à Peyredragon restera en place, mais il ne donnera plus lieu à l'apparition d'un œuf de dragon lors de votre visite. L'événement Un jour à Peyredragon restera inchangé. Les inspirations d'aventuriers pour Peyredragon resteront inchangées."
+
+ rule_can_ai_get_eggs:0 "@mde_icon!@iceFire_dragon_egg_icon!L'IA peut aller chercher des œufs"
+ setting_ai_can_get_eggs:0 "Activé"
+ setting_ai_can_not_get_eggs:0 "Désactivé"
+
+ setting_ai_can_get_eggs_desc:0 "Les personnages IA pourront obtenir des œufs de dragon en voyageant vers des lieux ou par décision, etc., de la même manière que le joueur."
+ setting_ai_can_not_get_eggs_desc:0 "Seuls les joueurs peuvent récupérer des œufs de dragon par quelque moyen que ce soit. Cela devrait fonctionner en multijoueur, commentez sur Steam si ce n'est pas le cas."
+
+ rule_can_ai_get_dragonstone_eggs:0 "@mde_icon!@rainbow_dragon_egg_icon!L'IA peut obtenir des œufs à Peyredragon"
+ setting_ai_can_get_dragonstone_eggs:0 "Activé"
+ setting_ai_can_not_get_dragonstone_eggs:0 "Désactivé"
+
+ setting_ai_can_get_dragonstone_eggs_desc:0 "Les personnages IA pourront obtenir des œufs à Peyredragon. Soyez prêt, il y aura du spam !"
+ setting_ai_can_not_get_dragonstone_eggs_desc:0 "Seuls les joueurs peuvent récupérer des œufs de dragon à Peyredragon."
+ #Egg
+ rule_can_cradle_eggs_fail:0 "@mde_icon!@white_dragon_egg_icon!Les œufs au berceau peuvent-ils devenir des ratés"
+ setting_can_cradle_eggs_fail_yes:0 "Oui"
+ setting_can_cradle_eggs_fail_no:0 "Non"
+
+ setting_can_cradle_eggs_fail_yes_desc:0 "Les œufs bercés par des enfants peuvent devenir ratés."
+ setting_can_cradle_eggs_fail_no_desc:0 "Les œufs bercés par des enfants finiront toujours par éclore."
+
+ rule_can_ai_cradle_dragon_eggs:0 "@mde_icon!@white_dragon_egg_icon!L'IA peut-elle couver des œufs de dragon"
+ setting_can_ai_cradle_dragon_eggs_yes:0 "Oui"
+ setting_can_ai_cradle_dragon_eggs_no:0 "Non"
+
+ setting_can_ai_cradle_dragon_eggs_yes_desc:0 "L'IA donnera des œufs de dragon à leurs enfants pour qu'ils les bercent."
+ setting_can_ai_cradle_dragon_eggs_no_desc:0 "L'IA ne donnera pas d'œufs de dragon à ses enfants pour qu'ils les bercent."
+
+ rule_cradle_egg_hatch_likelihood:0 "@mde_icon!@white_dragon_egg_icon!Probabilité d'éclosion des œufs de dragon"
+ setting_cradle_egg_hatch_likelihood_rare:0 "Rare"
+ setting_cradle_egg_hatch_likelihood_less_likely:0 "Moins probable"
+ setting_cradle_egg_hatch_likelihood_default:0 "Par défaut"
+ setting_cradle_egg_hatch_likelihood_more_likely:0 "Plus probable"
+ setting_cradle_egg_hatch_likelihood_common:0 "Commun"
+
+ setting_cradle_egg_hatch_likelihood_rare_desc:0 "Les œufs couverts et creusés éclosent rarement."
+ setting_cradle_egg_hatch_likelihood_less_likely_desc:0 "Les œufs couverts et creusés éclosent moins souvent que les œufs normaux."
+ setting_cradle_egg_hatch_likelihood_default_desc:0 "Les œufs couverts et creusés utiliseront les probabilités de vanilla pour déterminer s'ils vont éclore."
+ setting_cradle_egg_hatch_likelihood_more_likely_desc:0 "Les œufs couverts et creusés ont plus de chances d'éclore que les œufs normaux."
+ setting_cradle_egg_hatch_likelihood_common_desc:0 "Les œufs couverts et creusés ont de grandes chances d'éclore avec succès."
+
+ rule_dragon_egg_clutch_size:0 "@mde_icon!@dragon_icon!@white_dragon_egg_icon!Taille de la couvée d'œufs de dragon"
+ setting_dragon_egg_clutch_size_default:0 "Par défaut"
+ setting_dragon_egg_clutch_size_plus_one:0 "+1"
+ setting_dragon_egg_clutch_size_plus_two:0 "+2" 
+ setting_dragon_egg_clutch_size_plus_three:0 "+3"
+
+ setting_dragon_egg_clutch_size_default_desc:0 "Les dragons pondront le nombre normal d'œufs par couvée."
+ setting_dragon_egg_clutch_size_plus_one_desc:0 "Les dragons pondront un œuf supplémentaire par couvée. Se cumule avec la fertilité."
+ setting_dragon_egg_clutch_size_plus_two_desc:0 "Les dragons pondront deux œufs supplémentaires par couvée. Se cumule avec la fertilité."
+ setting_dragon_egg_clutch_size_plus_three_desc:0 "Les dragons pondront trois œufs supplémentaires par couvée. Se cumule avec la fertilité."
+
+ rule_dragon_egg_clutch_frequency:0 "@mde_icon!@dragon_icon!@white_dragon_egg_icon!Fréquence d'apparition des œufs de dragon appartenant aux joueurs"
+ setting_dragon_egg_clutch_frequency_less_likely:0 "Moins probable"
+ setting_dragon_egg_clutch_frequency_default:0 "Par défaut"
+ setting_dragon_egg_clutch_frequency_more_likely:0 "Plus probable"
+ setting_dragon_egg_clutch_frequency_common:0 "Commun"
+
+ setting_dragon_egg_clutch_frequency_less_likely_desc:0 "Les dragons seront moins susceptibles que d'habitude de pondre une couvée d'œufs."
+ setting_dragon_egg_clutch_frequency_default_desc:0 "Les dragons utiliseront les chances normales de pondre une couvée d'œufs."
+ setting_dragon_egg_clutch_frequency_more_likely_desc:0 "Les dragons seront plus enclins que d'habitude à pondre une couvée d'œufs."
+ setting_dragon_egg_clutch_frequency_common_desc:0 "Les dragons pondent fréquemment une couvée d'œufs."
+
+ rule_dragon_egg_clutch_frequency_ai:0 "@mde_icon!@dragon_icon!@white_dragon_egg_icon!Fréquence d'apparition des œufs de dragon appartenant à l'IA"
+ setting_dragon_egg_clutch_frequency_less_likely_ai:0 "Moins probable"
+ setting_dragon_egg_clutch_frequency_default_ai:0 "Par défaut"
+ setting_dragon_egg_clutch_frequency_more_likely_ai:0 "Plus probable"
+ setting_dragon_egg_clutch_frequency_common_ai:0 "Commun"
+
+ setting_dragon_egg_clutch_frequency_less_likely_ai_desc:0 "Les dragons seront moins susceptibles que d'habitude de pondre une couvée d'œufs."
+ setting_dragon_egg_clutch_frequency_default_ai_desc:0 "Les dragons utiliseront les chances normales de pondre une couvée d'œufs."
+ setting_dragon_egg_clutch_frequency_more_likely_ai_desc:0 "Les dragons seront plus enclins que d'habitude à pondre une couvée d'œufs."
+ setting_dragon_egg_clutch_frequency_common_ai_desc:0 "Les dragons pondent fréquemment une couvée d'œufs."
+
+
+ rule_dragon_gene_frequency:0 "@mde_icon!@dragon_icon!Fréquence des traits génétiques du dragon"
+ setting_dragon_gene_frequency_less_likely:0 "Moins probable"
+ setting_dragon_gene_frequency_default:0 "Par défaut"
+ setting_dragon_gene_frequency_more_likely:0 "Plus probable"
+ setting_dragon_gene_frequency_common:0 "Très probable"
+
+ setting_dragon_gene_frequency_less_likely_desc:0 "Les dragons sont moins susceptibles d'apparaître avec des traits génétiques."
+ setting_dragon_gene_frequency_default_desc:0 "Les dragons utilisent les probabilités par défaut pour apparaître avec des traits génétiques."
+ setting_dragon_gene_frequency_more_likely_desc:0 "Les dragons sont plus susceptibles d'apparaître avec des traits génétiques."
+ setting_dragon_gene_frequency_common_desc:0 "Les dragons sont très susceptibles d'apparaître avec des traits génétiques."
+
+ rule_dragon_gene_frequency_naughty_or_nice:0 "@mde_icon!@dragon_icon!Application de la fréquence des traits génétiques du dragon"
+ setting_dragon_gene_frequency_naughty_or_nice_negative:0 "Négatif"
+ setting_dragon_gene_frequency_naughty_or_nice_both:0 "Les deux"
+ setting_dragon_gene_frequency_naughty_or_nice_positive:0 "Positif"
+
+ setting_dragon_gene_frequency_naughty_or_nice_negative_desc:0 "La règle du jeu « Fréquence des traits génétiques du Dragon » ne s'appliquera qu'aux traits négatifs."
+ setting_dragon_gene_frequency_naughty_or_nice_both_desc:0 "La règle du jeu « Fréquence des traits génétiques du Dragon »  s'appliquera aux traits négatifs et positifs."
+ setting_dragon_gene_frequency_naughty_or_nice_positive_desc:0 "La règle du jeu « Fréquence des traits génétiques du Dragon » ne s'appliquera qu'aux traits positifs."
+ 
+ rule_cannibal_instinct_odds:0 "@mde_icon!@dragon_icon!cotes de l'événement Instinct Cannibal"
+ setting_cannibal_instinct_odds_never:0 "Jamais"
+ setting_cannibal_instinct_odds_rare:0 "Rare"
+ setting_cannibal_instinct_odds_unlikely:0 "Peu probable"
+ setting_cannibal_instinct_odds_default:0 "Par défaut"
+ setting_cannibal_instinct_odds_likely:0 "Probable"
+ setting_cannibal_instinct_odds_high:0 "Élevé"
+
+ setting_cannibal_instinct_odds_never_desc:0 "L'événement « instinct Cannibal » ne se déclenchera jamais."
+ setting_cannibal_instinct_odds_rare_desc:0 "L'événement « instinct Cannibal » ne se déclenchera que très rarement."
+ setting_cannibal_instinct_odds_unlikely_desc:0 "L'événement « instinct Cannibal » a peu de chances de se déclencher."
+ setting_cannibal_instinct_odds_default_desc:0 "L'événement « instinct Cannibal » utilisera les probabilités par défaut."
+ setting_cannibal_instinct_odds_likely_desc:0 "L'événement « instinct Cannibal » est susceptible de se déclencher."
+ setting_cannibal_instinct_odds_high_desc:0 "L'événement « instinct Cannibal » a de fortes chances de se déclencher."
+
+ rule_ride_dragon_decision_cooldown:0 "@mde_icon!@dragon_icon!Temps de recharge de la décision Chevauchez le Dragon"
+ setting_ride_dragon_decision_cooldown_three_months:0 "3 mois"
+ setting_ride_dragon_decision_cooldown_six_months:0 "6 mois"
+ setting_ride_dragon_decision_cooldown_nine_months:0 "9 mois"
+ setting_ride_dragon_decision_cooldown_one_year:0 "1 an"
+ setting_ride_dragon_decision_cooldown_two_years:0 "2 ans"
+ setting_ride_dragon_decision_cooldown_default:0 "3 ans"
+ setting_ride_dragon_decision_cooldown_four_years:0 "4 ans"
+ setting_ride_dragon_decision_cooldown_five_years_hash_avoid:0 "5 ans"
+
+ setting_ride_dragon_decision_cooldown_three_months_desc:0 "La durée du temps de recharge pour la décision « Chevaucher le dragon »"
+ setting_ride_dragon_decision_cooldown_six_months_desc:0 "La durée du temps de recharge pour la décision « Chevaucher le dragon »"
+ setting_ride_dragon_decision_cooldown_nine_months_desc:0 "TLa durée du temps de recharge pour la décision « Chevaucher le dragon »"
+ setting_ride_dragon_decision_cooldown_one_year_desc:0 "La durée du temps de recharge pour la décision « Chevaucher le dragon »"
+ setting_ride_dragon_decision_cooldown_two_years_desc:0 "La durée du temps de recharge pour la décision « Chevaucher le dragon »"
+ setting_ride_dragon_decision_cooldown_default_desc:0 "La durée du temps de recharge pour la décision « Chevaucher le dragon »"
+ setting_ride_dragon_decision_cooldown_four_years_desc:0 "La durée du temps de recharge pour la décision « Chevaucher le dragon »"
+ setting_ride_dragon_decision_cooldown_five_years_hash_avoid_desc:0 "La durée du temps de recharge pour la décision « Chevaucher le dragon »"
+
+ rule_capture_dragon_time_limit:0 "@mde_icon!@dragon_icon!Limite de temps pour capturer un dragon"
+ setting_capture_dragon_time_limit_none:0 "Pas de limite de temps"
+ setting_capture_dragon_time_limit_90_days:0 "Trimestre"
+ setting_capture_dragon_time_limit_182_days:0 "Semestre"
+ setting_capture_dragon_time_limit_default:0 "1 an"
+ setting_capture_dragon_time_limit_double:0 "2 ans"
+
+ setting_capture_dragon_time_limit_none_desc:0 "Vous pourrez toujours capturer un dragon."
+ setting_capture_dragon_time_limit_90_days_desc:0 "Vous pourrez capturer un dragon tous les 90 jours."
+ setting_capture_dragon_time_limit_182_days_desc:0 "Vous pourrez capturer un dragon tous les six mois."
+ setting_capture_dragon_time_limit_default_desc:0 "Vous pourrez capturer un dragon une fois par an."
+ setting_capture_dragon_time_limit_double_desc:0 "Vous pourrez capturer un dragon tous les deux ans."
+
+ #Scenario Modification
+ 
+ rule_summerhall_success_chance:0 "@mde_icon!Chance de réussite à Summerhall"
+ setting_summerhall_seven_wild:0 "7 dragons sauvages"
+ setting_summerhall_guaranteed_all_seven:0 "7 Dragons garantis"
+ setting_summerhall_guaranteed:0 "Garanti"
+ setting_summerhall_very_likely:0 "Très probable"
+ setting_summerhall_normal:0 "Par défaut"
+ setting_summerhall_not:0 "Échec"
+
+ setting_summerhall_seven_wild_desc:0 "La série d'événements de Summerhall entraînera la mort d'Aegon V et l'éclosion de sept dragons sauvages."
+ setting_summerhall_guaranteed_all_seven_desc:0 "La série d'événements Summerhall entraînera l'apparition d'Aegon V dans les Septs Dragons."
+ setting_summerhall_guaranteed_desc:0 "La série d'événements Summerhall entraînera l'apparition d'au moins un dragon."
+ setting_summerhall_very_likely_desc:0 "Il y a environ 50 % de chances que l'événement Summerhall donne naissance à au moins un dragon."
+ setting_summerhall_normal_desc:0 "La série d'événements Summerhall suivra la probabilité par défaut de réussite et d'échec."
+ setting_summerhall_not_desc:0 "La série d'événements Summerhall ne permettra pas de faire renaître les dragons."
+
+ rule_maelys_hatching_success_chance:0 "@mde_icon!Chance de réussite d'éclosion de Maelys"
+ setting_maelys_guaranteed:0 "Garanti"
+ setting_maelys_very_likely:0 "Très probable"
+ setting_maelys_normal:0 "Par défaut"
+ setting_maelys_not:0 "Échec"
+
+ setting_maelys_guaranteed_desc:0 "La série d'événements d'éclosion de Maelys entraînera l'apparition d'au moins un dragon pour Maelys le Monstrueux."
+ setting_maelys_very_likely_desc:0 "Il y a environ 50 % de chances que l'événement d'éclosion de Maelys donne naissance à au moins un dragon."
+ setting_maelys_normal_desc:0 "La série d'événements d'éclosion de Maelys suivra la probabilité par défaut de réussite et d'échec."
+ setting_maelys_not_desc:0 "La série d'événements d'éclosion de Maelys ne permettra pas de faire renaître les dragons."
+
+ rule_will_maelys_sacrifice:0 "@mde_icon!Maelys sacrifiera-t-il son fils"
+ setting_maelys_will:0 "Maelys le fera"
+ setting_maelys_might:0 "Maelys pourrait"
+ setting_maelys_wont:0 "Maelys ne le fera pas"
+
+ setting_maelys_will_desc:0 "Maelys sacrifiera son fils dans le but de faire éclore son œuf de dragon. Cela pourrait réussir, ou pas."
+ setting_maelys_might_desc:0 "Maelys pourrait sacrifier son fils pour tenter de faire éclore son œuf de dragon. Cela pourrait réussir ou échouer."
+ setting_maelys_wont_desc:0 "MMaelys ne sacrifiera pas son fils pour tenter de faire éclore son œuf de dragon."
+
+ rule_targaryen_exile_success_chance:0 "@mde_icon!Chance de réussite de l'éclosion de l'exilé Targaryen@drogon_dragon_egg_icon!@tan_dragon_egg_icon!@vhagar_dragon_egg_icon!"
+ setting_targaryen_exile_guaranteed:0 "Garanti"
+ setting_targaryen_exile_very_likely:0 "Très probable"
+ setting_targaryen_exile_normal:0 "Par défaut"
+ setting_targaryen_exile_not:0 "Échec"
+
+ setting_targaryen_exile_guaranteed_desc:0 "La chaîne d'événements « L'exil des Targaryen » entraînera l'apparition de trois dragons pour Viserys ou Daenerys."
+ setting_targaryen_exile_very_likely_desc:0 "La chaîne d'événements « L'exil des Targaryen » est très susceptible d'entraîner l'apparition de trois dragons pour Viserys ou Daenerys."
+ setting_targaryen_exile_normal_desc:0 "La chaîne d'événements « L'exil des Targaryen » aura une chance par défaut de faire apparaître Viserys ou Daenerys avec trois dragons."
+ setting_targaryen_exile_not_desc:0 "La chaîne d'événements « L'exil des Targaryen » n'entraînera pas l'apparition de trois dragons pour Viserys ou Daenerys."
+
+ rule_stepstone_invasion_frequency:0 "@mde_icon!Fréquence d'invasion des aventuriers dans les Degrès de Pierre"
+ setting_stepstone_invasion_frequency_never:0 "Jamais"
+ setting_stepstone_invasion_frequency_every_year:0 "Chaque année"
+ setting_stepstone_invasion_frequency_every_5_years:0 "5 ans"
+ setting_stepstone_invasion_frequency_every_10_years:0 "10 ans"
+ setting_stepstone_invasion_frequency_every_20_years:0 "20 ans"
+ setting_stepstone_invasion_frequency_every_50_years:0 "50 ans"
+
+ setting_stepstone_invasion_frequency_never_desc:0 "Les invasions dans les Degrès de Pierre ne se produiront jamais."
+ setting_stepstone_invasion_frequency_every_year_desc:0 "Les invasions dans les Degrès de Pierre auront lieu une fois par an."
+ setting_stepstone_invasion_frequency_every_5_years_desc:0 "Les invasions dans les Degrès de Pierre auront lieu tous les 5 ans. C'est l'option de vanilla AGOT."
+ setting_stepstone_invasion_frequency_every_10_years_desc:0 "Les invasions dans les Degrès de Pierre auront lieu tous les 10 ans."
+ setting_stepstone_invasion_frequency_every_20_years_desc:0 "Les invasions dans les Degrès de Pierre auront lieu tous les 20 ans."
+ setting_stepstone_invasion_frequency_every_50_years_desc:0 "Les invasions dans les Degrès de Pierre auront lieu tous les 50 ans."
+
+ rule_can_children_be_landless:0 "@mde_icon!Les enfants peuvent-ils devenir des aventuriers sans terre ?"
+ setting_can_children_be_landless_never:0 "Jamais"
+ setting_can_children_be_landless_default:0 "Par défaut"
+ setting_can_children_be_landless_not_dragonrider:0 "Pas des chevaucheurs de dragons"
+ setting_can_children_be_landless_not_targaryen:0 "Pas les Targaryens"
+
+ setting_can_children_be_landless_never_desc:0 "L'événement de succession qui fait d'un enfant aléatoire un aventurier sans terre ne se déclenchera plus."
+ setting_can_children_be_landless_default_desc:0 "Les paramètres par défaut seront utilisés pour l'événement de succession qui fait d'un enfant choisi au hasard un aventurier sans terres."
+ setting_can_children_be_landless_not_dragonrider_desc:0 "Les chevaucheurs de dragons ne seront pas considérés comme éligibles pour devenir des aventuriers sans terre dans le cadre de cet événement.."
+ setting_can_children_be_landless_not_targaryen_desc:0 "Les membres de la maison Targaryen ne seront pas considérés comme éligibles pour devenir des aventuriers sans terres dans le cadre de cet événement."
+
+ rule_can_landless_steal:0 "@mde_icon!Vol d'un aventurier sans terre"
+ setting_can_landless_steal_vanilla:0 "Jeu de base AGOT"
+ setting_can_landless_steal_dragon_eggs:0 "Oeufs de dragon"
+ setting_can_landless_steal_valyrian_steel:0 "Acier Valyrien"
+ setting_can_landless_steal_eggs_and_steel:0 "Œufs de dragon et acier valyrien"
+ setting_can_landless_steal_everything:0 "Vanilla CK3"
+
+ setting_can_landless_steal_vanilla_desc:0 "Les aventuriers sans terre disposeront de règles sur les artefacts pouvant être volés, déterminées par les règles utilisées dans le jeu de base AGOT.."
+ setting_can_landless_steal_dragon_eggs_desc:0 "Les aventuriers sans terre pourront également voler des œufs de dragon s'ils emploient un maître voleur."
+ setting_can_landless_steal_valyrian_steel_desc:0 "Les aventuriers sans terre pourront également voler des objets en acier valyrien s'ils emploient un maître voleur."
+ setting_can_landless_steal_eggs_and_steel_desc:0 "Les aventuriers sans terre pourront également voler des œufs de dragon et des objets en acier valyrien s'ils emploient un maître voleur."
+ setting_can_landless_steal_everything_desc:0 "Les aventuriers sans terre auront les règles sur les artefacts pouvant être volés, déterminées par les règles utilisées dans Vanilla CK3."
+
+ rule_enable_delete_dud_eggs_decision:0 "@mde_icon!Activer la décision de suppression des œufs ratés"
+ setting_enable_delete_dud_eggs_decision_yes:0 "Activé"
+ setting_enable_delete_dud_eggs_decision_no:0 "Désactivé"
+
+ setting_enable_delete_dud_eggs_decision_yes_desc:0 "Apparaît lorsqu’il existe des œufs ratés et supprime tous les œufs ratés. Disponible uniquement pour le joueur. Désactivez lorsque vous jouez en multijoueur."
+ setting_enable_delete_dud_eggs_decision_no_desc:0 "Il n'y aura aucun moyen de supprimer les œufs ratés"
+
+ game_rule_category_mde:0 "@mde_icon!Plus d'œufs de dragon"
+ game_rule_category_mde_major:0 "Plus d'œufs de dragon majeurs"
+ game_rule_category_hatching:0 "Cérémonies d'éclosion"
+ game_rule_category_egg:0 "Oeufs de dragon"
+ game_rule_category_dragonlore:0 "Histoire des dragons"
+ game_rule_category_dragon:0 "Dragons"
+ game_rule_category_scenario_modification:0 "Modification du scénario"
+ game_rule_category_mde_misc:0 "Plus d'ajustements pour les œufs de dragon"

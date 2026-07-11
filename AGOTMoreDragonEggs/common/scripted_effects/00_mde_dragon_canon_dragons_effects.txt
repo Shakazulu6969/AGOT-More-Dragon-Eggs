@@ -1,0 +1,1074 @@
+﻿
+mde_spawn_canon_dragon_from_egg_effect = {
+	$EGG$ = { save_scope_as = egg }
+    if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:vermithrax
+		}
+		agot_spawn_vermithrax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:anogaros
+		}
+		agot_spawn_anogaros_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:archonei
+		}
+		agot_spawn_archonei_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:nessarion
+		}
+		agot_spawn_nessarion_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:balerion
+		}
+		agot_spawn_balerion_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:meraxes
+		}
+		agot_spawn_meraxes_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:quicksilver
+		}
+		agot_spawn_quicksilver_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:vhagar
+		}
+		agot_spawn_vhagar_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:caraxes
+		}
+		agot_spawn_caraxes_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:meleys
+		}
+		agot_spawn_meleys_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:dreamfyre
+		}
+		agot_spawn_dreamfyre_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:vermithor
+		}
+		agot_spawn_vermithor_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:silverwing
+		}
+		agot_spawn_silverwing_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:seasmoke
+		}
+		agot_spawn_seasmoke_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:sunfyre
+		}
+		agot_spawn_sunfyre_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:syrax
+		}
+		agot_spawn_syrax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:tessarion
+		}
+		agot_spawn_tessarion_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:vermax
+		}
+		agot_spawn_vermax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:arrax
+		}
+		agot_spawn_arrax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:tyraxes
+		}
+		agot_spawn_tyraxes_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:stormcloud
+		}
+		agot_spawn_stormcloud_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:moondancer
+		}
+		agot_spawn_moondancer_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:laena_1
+		}
+		agot_spawn_rhaena_1_effect = yes
+	}
+	else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:shrykos
+		}
+		agot_spawn_shrykos_effect = yes
+	}
+	else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:morghul
+		}
+		agot_spawn_morghul_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:morning
+		}
+		agot_spawn_morning_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:the_last
+		}
+		agot_spawn_the_last_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:nightfyre
+		}
+		agot_spawn_nightfyre_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:cannibal
+		}
+		agot_spawn_cannibal_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:sheepstealer
+		}
+		agot_spawn_sheepstealer_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:grey_ghost
+		}
+		agot_spawn_grey_ghost_effect = yes
+	}
+	else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:drogon
+		}
+		agot_spawn_drogon_effect = yes
+	}
+	else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:viserion
+		}
+		agot_spawn_viserion_effect = yes
+	}
+	else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:rhaegal
+		}
+		agot_spawn_rhaegal_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:serporoth
+		}
+		agot_spawn_serporoth_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_2
+		}
+		agot_spawn_maegor_2_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_3
+		}
+		agot_spawn_maegor_3_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_4
+		}
+		agot_spawn_maegor_4_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_5
+		}
+		agot_spawn_maegor_5_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_6
+		}
+		agot_spawn_maegor_6_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_7
+		}
+		agot_spawn_maegor_7_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_8
+		}
+		agot_spawn_maegor_8_effect = yes
+	}
+
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_9
+		}
+		agot_spawn_maegor_9_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_10
+		}
+		agot_spawn_maegor_10_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:maegor_11
+		}
+		agot_spawn_maegor_11_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aenys_1
+		}
+		agot_spawn_aenys_1_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aenys_2
+		}
+		agot_spawn_aenys_2_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aerea_1
+		}
+		agot_spawn_aerea_1_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aerea_2
+		}
+		agot_spawn_aerea_2_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aerea_3
+		}
+		agot_spawn_aerea_3_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:daenerys_1
+		}
+		agot_spawn_daenerys_1_effect = yes
+	}
+     else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aemond_1
+		}
+		agot_spawn_aemond_1_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aemond_2
+		}
+		agot_spawn_aemond_2_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:aemond_3
+		}
+		agot_spawn_aemond_3_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:essovius
+		}
+		agot_spawn_essovius_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:valryon
+		}
+		agot_spawn_valryon_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:ghiscar
+		}
+		agot_spawn_ghiscar_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:terrax
+		}
+		agot_spawn_terrax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:vassarion
+		}
+		agot_spawn_vassarion_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:rovax
+		}
+		agot_spawn_rovax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:neltharion
+		}
+		agot_spawn_neltharion_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:pythax
+		}
+		agot_spawn_pythax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:nagga
+		}
+		agot_spawn_nagga_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:urrax
+		}
+		agot_spawn_urrax_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:dragon_ancestor_1
+		}
+		agot_spawn_ancestor_1_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:dragon_ancestor_2
+		}
+		agot_spawn_ancestor_2_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:dragon_ancestor_3
+		}
+		agot_spawn_ancestor_3_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:dragon_ancestor_4
+		}
+		agot_spawn_ancestor_4_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:dragon_ancestor_5
+		}
+		agot_spawn_ancestor_5_effect = yes
+	}
+    else_if = {
+		limit = {
+			scope:egg.var:dragon_embryo = flag:dragon_ancestor_6
+		}
+		agot_spawn_ancestor_6_effect = yes
+	}
+	else = {
+		create_character = {
+			location = scope:cradlemate.location
+			template = agot_dragon_hatchling_template
+			random_traits = no
+			save_scope_as = dragon
+		}
+	}
+	agot_dragon_birth_magic_effect = yes
+}
+mde_spawn_all_agot_dragons_effect = {
+    agot_spawn_vermithrax_effect = yes
+    agot_spawn_anogaros_effect = yes
+    agot_spawn_nessarion_effect = yes
+    agot_spawn_archonei_effect = yes
+    agot_spawn_balerion_effect = yes
+    agot_spawn_meraxes_effect = yes
+    agot_spawn_quicksilver_effect = yes
+    agot_spawn_vhagar_effect = yes
+    agot_spawn_caraxes_effect = yes
+    agot_spawn_meleys_effect = yes
+    agot_spawn_dreamfyre_effect = yes
+    agot_spawn_vermithor_effect = yes
+    agot_spawn_silverwing_effect = yes
+    agot_spawn_seasmoke_effect = yes
+    agot_spawn_sunfyre_effect = yes
+    agot_spawn_syrax_effect = yes
+    agot_spawn_tessarion_effect = yes
+    agot_spawn_vermax_effect = yes
+    agot_spawn_arrax_effect = yes
+    agot_spawn_tyraxes_effect = yes
+    agot_spawn_stormcloud_effect = yes
+    agot_spawn_moondancer_effect = yes
+	agot_spawn_shrykos_effect = yes
+    agot_spawn_morghul_effect = yes
+    agot_spawn_rhaena_1_effect = yes
+    agot_spawn_morning_effect = yes
+    agot_spawn_the_last_effect = yes
+    agot_spawn_nightfyre_effect = yes
+    agot_spawn_cannibal_effect = yes
+    agot_spawn_sheepstealer_effect = yes
+    agot_spawn_grey_ghost_effect = yes
+    agot_spawn_drogon_effect = yes
+    agot_spawn_rhaegal_effect = yes
+    agot_spawn_viserion_effect = yes
+    agot_spawn_serporoth_effect = yes
+    agot_spawn_maegor_2_effect = yes
+    agot_spawn_maegor_3_effect = yes
+    agot_spawn_maegor_4_effect = yes
+    agot_spawn_maegor_5_effect = yes
+    agot_spawn_maegor_6_effect = yes
+    agot_spawn_maegor_7_effect = yes
+    agot_spawn_maegor_8_effect = yes
+    agot_spawn_maegor_9_effect = yes
+    agot_spawn_maegor_10_effect = yes
+    agot_spawn_maegor_11_effect = yes
+    agot_spawn_aenys_1_effect = yes
+    agot_spawn_aenys_2_effect = yes
+    agot_spawn_aerea_1_effect = yes
+    agot_spawn_aerea_2_effect = yes
+    agot_spawn_aerea_3_effect = yes
+    agot_spawn_daenerys_1_effect = yes
+    agot_spawn_aemond_1_effect = yes
+    agot_spawn_aemond_2_effect = yes
+    agot_spawn_aemond_3_effect = yes
+    agot_spawn_essovius_effect = yes
+    agot_spawn_valryon_effect = yes
+    agot_spawn_ghiscar_effect = yes
+    agot_spawn_terrax_effect = yes
+    agot_spawn_vassarion_effect = yes
+    agot_spawn_rovax_effect = yes
+    agot_spawn_neltharion_effect = yes
+    agot_spawn_pythax_effect = yes
+    agot_spawn_nagga_effect = yes
+    agot_spawn_urrax_effect = yes
+    agot_spawn_ancestor_1_effect = yes
+    agot_spawn_ancestor_2_effect = yes
+    agot_spawn_ancestor_3_effect = yes
+    agot_spawn_ancestor_4_effect = yes
+    agot_spawn_ancestor_5_effect = yes
+    agot_spawn_ancestor_6_effect = yes
+}
+mde_spawn_all_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_vermithrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_anogaros_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_nessarion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_archonei_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_balerion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_meraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_quicksilver_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vhagar_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_caraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_meleys_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dreamfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vermithor_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_silverwing_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_seasmoke_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_sunfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_syrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_tessarion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vermax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_arrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_tyraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_stormcloud_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_moondancer_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_shrykos_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_morghul_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_wyrmling_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_morning_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_the_last_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_nightfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_cannibal_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_sheepstealer_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_grey_ghost_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_drogon_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_rhaegal_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_viserion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_serporoth_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_4_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_5_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_6_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_7_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_8_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_9_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_10_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_11_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aenys_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aenys_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_daenerys_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_essovius_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_valryon_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_ghiscar_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_terrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vassarion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_rovax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_neltharion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_pythax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_nagga_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_urrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_4_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_5_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_6_effect = { OWNER = scope:owner }
+}
+mde_spawn_all_canon_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_vermithrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_anogaros_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_nessarion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_archonei_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_balerion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_meraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_quicksilver_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vhagar_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_caraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_meleys_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dreamfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vermithor_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_silverwing_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_seasmoke_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_sunfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_syrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_tessarion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vermax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_arrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_tyraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_stormcloud_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_moondancer_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_shrykos_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_morghul_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_wyrmling_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_morning_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_the_last_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_nightfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_cannibal_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_sheepstealer_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_grey_ghost_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_drogon_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_rhaegal_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_viserion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_serporoth_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_4_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_5_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_6_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_7_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_8_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_9_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_10_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_11_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aenys_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aenys_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_daenerys_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_3_effect = { OWNER = scope:owner }
+}
+mde_spawn_canon_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_balerion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_meraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_quicksilver_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vhagar_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_caraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_meleys_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dreamfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vermithor_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_silverwing_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_seasmoke_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_sunfyre_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_syrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_tessarion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_vermax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_arrax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_tyraxes_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_stormcloud_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_moondancer_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_shrykos_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_morghul_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_wyrmling_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_morning_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_the_last_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_cannibal_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_sheepstealer_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_grey_ghost_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_drogon_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_rhaegal_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_viserion_effect = { OWNER = scope:owner }
+}
+mde_spawn_dany_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_drogon_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_rhaegal_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_viserion_effect = { OWNER = scope:owner }
+}
+mde_spawn_fourteen_hatchlings_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_serporoth_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_4_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_5_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_6_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_7_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_8_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_9_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_10_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_maegor_11_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aenys_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aenys_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aerea_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_daenerys_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_aemond_3_effect = { OWNER = scope:owner }
+}
+mde_spawn_semi_canon_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_essovius_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_valryon_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_ghiscar_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_terrax_effect = { OWNER = scope:owner }
+}
+mde_spawn_historical_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_vassarion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_rovax_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_neltharion_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_pythax_effect = { OWNER = scope:owner }
+	create_artifact_dragon_egg_dragon_ancestor_1_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_2_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_3_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_4_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_5_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_dragon_ancestor_6_effect = { OWNER = scope:owner }
+}
+mde_spawn_mythical_dragon_eggs = {
+    $OWNER$ = { save_scope_as = owner }
+	create_artifact_dragon_egg_nagga_effect = { OWNER = scope:owner }
+    create_artifact_dragon_egg_urrax_effect = { OWNER = scope:owner }
+}
+mde_spawn_canon_dragons = {
+    agot_spawn_balerion_effect = yes
+    agot_spawn_meraxes_effect = yes
+    agot_spawn_quicksilver_effect = yes
+    agot_spawn_vhagar_effect = yes
+    agot_spawn_caraxes_effect = yes
+    agot_spawn_meleys_effect = yes
+    agot_spawn_dreamfyre_effect = yes
+    agot_spawn_vermithor_effect = yes
+    agot_spawn_silverwing_effect = yes
+    agot_spawn_seasmoke_effect = yes
+    agot_spawn_sunfyre_effect = yes
+    agot_spawn_syrax_effect = yes
+    agot_spawn_tessarion_effect = yes
+    agot_spawn_vermax_effect = yes
+    agot_spawn_arrax_effect = yes
+    agot_spawn_tyraxes_effect = yes
+    agot_spawn_stormcloud_effect = yes
+    agot_spawn_moondancer_effect = yes
+    agot_spawn_rhaena_1_effect = yes
+    agot_spawn_morning_effect = yes
+    agot_spawn_the_last_effect = yes
+    agot_spawn_cannibal_effect = yes
+    agot_spawn_sheepstealer_effect = yes
+    agot_spawn_grey_ghost_effect = yes
+    agot_spawn_drogon_effect = yes
+    agot_spawn_rhaegal_effect = yes
+    agot_spawn_viserion_effect = yes
+}
+mde_spawn_dany_dragons = {
+    agot_spawn_drogon_effect = yes
+    agot_spawn_rhaegal_effect = yes
+    agot_spawn_viserion_effect = yes
+}
+mde_spawn_fourteen_hatchlings = {
+    agot_spawn_serporoth_effect = yes
+    agot_spawn_maegor_2_effect = yes
+    agot_spawn_maegor_3_effect = yes
+    agot_spawn_maegor_4_effect = yes
+    agot_spawn_maegor_5_effect = yes
+    agot_spawn_maegor_6_effect = yes
+    agot_spawn_maegor_7_effect = yes
+    agot_spawn_maegor_8_effect = yes
+    agot_spawn_maegor_9_effect = yes
+    agot_spawn_maegor_10_effect = yes
+    agot_spawn_maegor_11_effect = yes
+    agot_spawn_aenys_1_effect = yes
+    agot_spawn_aenys_2_effect = yes
+    agot_spawn_aerea_1_effect = yes
+    agot_spawn_aerea_2_effect = yes
+    agot_spawn_aerea_3_effect = yes
+    agot_spawn_daenerys_1_effect = yes
+    agot_spawn_aemond_1_effect = yes
+    agot_spawn_aemond_2_effect = yes
+    agot_spawn_aemond_3_effect = yes
+}
+mde_spawn_semi_canon_dragons = {
+    agot_spawn_essovius_effect = yes
+    agot_spawn_valryon_effect = yes
+    agot_spawn_ghiscar_effect = yes
+    agot_spawn_terrax_effect = yes
+}
+mde_spawn_historical_dragons = {
+	agot_spawn_vassarion_effect = yes
+    agot_spawn_rovax_effect = yes
+    agot_spawn_neltharion_effect = yes
+    agot_spawn_pythax_effect = yes
+    agot_spawn_ancestor_1_effect = yes
+    agot_spawn_ancestor_2_effect = yes
+    agot_spawn_ancestor_3_effect = yes
+    agot_spawn_ancestor_4_effect = yes
+    agot_spawn_ancestor_5_effect = yes
+    agot_spawn_ancestor_6_effect = yes
+}
+mde_spawn_mythical_dragons = {
+    agot_spawn_nagga_effect = yes
+    agot_spawn_urrax_effect = yes
+}
+
+mde_spawn_adult_cannibal_effect = {  # (History id = dragon_cannibal)
+	create_character = {
+		name = "Cannibal"
+		gender = male
+		culture = culture:dragon_culture
+		faith = faith:valyrian_pan_freehold
+		location = scope:owner.location
+		age = 0
+		mother = character:dragon_meraxes
+		dynasty = none
+		trait = dragon
+		trait = dragon_physique_good_3
+		trait = dragon_cannibal #he ate his twin in the womb
+
+		random_traits = no
+		save_scope_as = dragon
+
+		# Cannibal
+		after_creation = {
+			make_trait_inactive = is_dragon_cannibal
+
+			set_variable = {
+				name = dragon_gender_hidden
+				value = 1
+			}
+
+			create_story = story_dragon_alive
+
+			# Needed for visuals
+			set_variable = {
+				name = dragon_age
+				value = age
+			}
+			set_variable = {
+				name = dragon_size
+				value = 0
+			}
+			set_variable = {
+				name = dragon_size_base
+				value = 0
+			}
+
+			agot_back_apply_dragon_aging_effect = yes
+
+			# Dragon Appearance
+			set_variable = {
+				name = gene_dragon_primary_color_hue
+				value = 1.00
+			}
+			set_variable = {
+				name = gene_dragon_metallic_scales_strength
+				value = 0.0
+			}
+			set_variable = {
+				name = gene_dragon_wounded
+				value = 0.5
+			}
+			set_variable = {
+				name = gene_dragon_body_shading_template
+				value = 1
+			}
+			set_variable = {
+				name = gene_dragon_body_shading_value
+				value = 0.1
+			}
+			set_variable = {
+				name = gene_dragon_wings_shading_template
+				value = 1
+			}
+			set_variable = {
+				name = gene_dragon_wings_shading_value
+				value = 0.05
+			}
+			set_variable = {
+				name = gene_dragon_primary_color_value
+				value = 1.00
+			}
+			set_variable = {
+				name = gene_dragon_secondary_hue
+				value = 1.00
+			}
+			set_variable = {
+				name = gene_dragon_tertiary_hue
+				value = 1.00
+			}
+			set_variable = {
+				name = gene_dragon_tertiary_value
+				value = 1.00
+			}
+			set_variable = {
+				name = gene_dragon_secondary_value
+				value = 1.00
+			}
+			set_variable = {
+				name = gene_dragon_eye_color_hue
+				value = 0.27
+			}
+			set_variable = {
+				name = gene_dragon_eye_color_value
+				value = 0.55
+			}
+			set_variable = {
+				name = gene_dragon_horn_color_hue
+				value = 0.49
+			}
+			set_variable = {
+				name = gene_dragon_horn_color_value
+				value = 0.93
+			}
+			set_variable = {
+				name = gene_dragon_brow_width
+				value = 0.89
+			}
+			set_variable = {
+				name = gene_dragon_cheek_width
+				value = 0.68
+			}
+			set_variable = {
+				name = gene_dragon_chin_profile
+				value = 0.89
+			}
+			set_variable = {
+				name = gene_dragon_crest_depth
+				value = 0.21
+			}
+			set_variable = {
+				name = gene_dragon_head_roundness
+				value = 0.34
+			}
+			set_variable = {
+				name = gene_dragon_horns_eyebrow_length
+				value = 0.32
+			}
+			set_variable = {
+				name = gene_dragon_main_horn_shape_value
+				value = 1.0
+			}
+			set_variable = {
+				name = gene_dragon_main_horn_shape_template
+				value = 3
+			}
+			set_variable = {
+				name = gene_dragon_jaw_width
+				value = 0.48
+			}
+			set_variable = {
+				name = gene_dragon_lower_jaw_height
+				value = 0.49
+			}
+			set_variable = {
+				name = gene_dragon_lower_jaw_width
+				value = 0.14
+			}
+			set_variable = {
+				name = gene_dragon_old_neck
+				value = 1.00
+			}
+			set_variable = {
+				name = gene_dragon_outer_brow_height
+				value = 0.15
+			}
+			set_variable = {
+				name = gene_dragon_snout_height
+				value = 0.56
+			}
+			set_variable = {
+				name = gene_dragon_snout_length
+				value = 0.26
+			}
+			set_variable = {
+				name = gene_dragon_snout_profile
+				value = 0.36
+			}
+			set_variable = {
+				name = gene_dragon_snout_width
+				value = 0.36
+			}
+			set_variable = {
+				name = gene_dragon_upper_jaw_width
+				value = 0.04
+			}
+			set_variable = {
+				name = gene_dragon_back_spike_size
+				value = 0.88
+			}
+			set_variable = {
+				name = gene_dragon_center_fin_size
+				value = 0.13
+			}
+			set_variable = {
+				name = gene_dragon_horns_eyebrow
+				value = 0.35
+			}
+			set_variable = {
+				name = gene_dragon_neck_spike_size
+				value = 0.73
+			}
+			set_variable = {
+				name = gene_dragon_side_fin_size
+				value = 0.97
+			}
+			set_variable = {
+				name = gene_dragon_snout_end_width
+				value = 0.30
+			}
+			set_variable = {
+				name = gene_dragon_neck_length
+				value = 0.00
+			}
+			set_variable = {
+				name = gene_dragon_tail_length
+				value = 0.65
+			}
+			set_variable = {
+				name = primary_color_grading
+				value = flag:middle
+			}
+			set_variable = {
+				name = primary_color
+				value = flag:black
+			}
+
+			agot_dragon_transfer_vars_to_story_cycle_effect = { DRAGON = scope:dragon }
+
+			#Stop current egg from being reforged
+			if = {
+				limit = {
+					exists = scope:egg
+				}
+				scope:egg = {
+					set_variable = { name = currently_hatching }
+				}
+			}
+			agot_dragon_birth_magic_effect = yes
+
+			#Canon Traits
+			if = {
+				limit = { has_game_rule = agot_canon_dragons_enabled_traits }
+
+				add_character_flag = agot_canon_education_dragon_1
+
+				add_character_flag = agot_developing_canon_dragon_traits
+				trigger_event = {
+					id = agot_dragon_canon_personality.0012 # dragon_solitary
+					years = 3
+				}
+				trigger_event = {
+					id = agot_dragon_canon_personality.0004 # dragon_bloodthirsty
+					years = 6
+				}
+				trigger_event = {
+					id = agot_dragon_canon_personality.0014 # dragon_voracious
+					years = 10
+				}
+				trigger_event = {
+					id = agot_dragon_canon_personality.0006 # dragon_defiant
+					years = 12
+				}
+				trigger_event = {
+					id = agot_dragon_canon_personality.9999
+					years = 15
+				}
+			}
+		}
+	}
+}
+
+mde_spawn_adult_cannibal_set_age_effect = {
+	mde_spawn_adult_cannibal_effect = yes
+	scope:dragon = {
+		set_age = the_cannibal_age_value
+	}
+}

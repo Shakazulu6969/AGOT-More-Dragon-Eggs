@@ -1,0 +1,160 @@
+﻿fix_my_errors_please = {
+    effect = {
+        selected_set_error_fixer = yes
+    }
+}
+
+apply_dragon_portrait_variable_on_start = {
+    effect = {
+        if = {
+            limit = {
+                has_game_rule = show_dragon_portrait_on_start_yes
+            }
+            set_global_variable = global_show_dragon_portrait
+        }
+    }
+}
+
+turn_on_dragon_management_buttons = {
+    effect = {
+        every_player = {
+           set_variable = mde_dragon_button_toggle_on
+           set_variable = mde_egg_button_toggle_on
+           set_variable = mde_dragonpit_button_toggle_on
+           set_variable = mde_kingsguard_button_toggle_on
+           set_variable = mde_valyrian_steel_button_toggle_on
+        }
+    }
+}
+
+remove_dragonkeepers_when_dead = {
+    effect = {
+        if = {
+            limit = {
+                game_start_date > 8161.6.8
+            }
+            title:c_dragonstone = {
+                remove_variable = has_dragonkeeper_order
+            }
+        }
+    }
+}
+
+build_kingsguard_menu_trait_list = {
+    effect = {
+        every_trait = {
+            limit = {
+              OR = {
+                 this = trait:squire
+                this = trait:dragonrider
+              }
+            }
+            add_to_global_variable_list = {
+                name = kingsguard_relevant_traits
+                target = this
+            }
+        }
+        every_trait = {
+            limit = {
+                OR = {
+                    
+                    this = trait:education_martial_prowess_1
+                    this = trait:education_martial_prowess_2
+                    this = trait:education_martial_prowess_3
+                    this = trait:education_martial_prowess_4
+                    this = trait:education_martial_prowess_5
+                }
+            }
+            add_to_global_variable_list = {
+                name = kingsguard_relevant_traits
+                target = this
+            }
+        }
+        
+        every_trait = {
+            limit = {
+                OR = {
+                    
+                    this = trait:education_martial_1
+                    this = trait:education_martial_2
+                    this = trait:education_martial_3
+                    this = trait:education_martial_4
+                    this = trait:education_martial_5
+                }
+            }
+            add_to_global_variable_list = {
+                name = kingsguard_relevant_traits
+                target = this
+            }
+        }
+         every_trait = {
+            limit = {
+                OR = {
+                    
+                    this = {
+                        has_trait_category = lifestyle
+                    }
+                }
+            }
+            add_to_global_variable_list = {
+                name = kingsguard_relevant_traits
+                target = this
+            }
+        }
+        every_trait = {
+            limit = {
+                OR = {
+                    
+                    this = {
+                        has_trait_category = commander
+                    }
+                }
+            }
+            add_to_global_variable_list = {
+                name = kingsguard_relevant_traits
+                target = this
+            }
+        }
+        every_trait = {
+            limit = {
+                OR = {
+                    this = trait:physique_good_1
+                    this = trait:physique_good_2    
+                    this = trait:physique_good_3
+                    this = trait:giant
+                    this = trait:strong
+                }
+            }
+            add_to_global_variable_list = {
+                name = kingsguard_relevant_traits
+                target = this
+            }
+        }
+        every_trait = {
+            limit = {
+                this = trait:refusing_marriage
+            }
+            add_to_global_variable_list = {
+                name = kingsguard_relevant_traits
+                target = this
+            }
+        }
+    }
+}
+
+
+on_game_start = {
+    on_actions = {
+        fix_my_errors_please
+        apply_dragon_portrait_variable_on_start
+        build_kingsguard_menu_trait_list
+        
+    }
+}
+
+on_game_start_after_lobby = {
+    on_actions = {
+        turn_on_dragon_management_buttons
+    }
+}
+

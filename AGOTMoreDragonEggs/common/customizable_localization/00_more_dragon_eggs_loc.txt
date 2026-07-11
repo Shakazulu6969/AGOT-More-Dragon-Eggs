@@ -239,7 +239,7 @@ mde_this_dragon_will_hatch = {
     text = {
         trigger = {
             has_variable = dragon_embryo
-            var:dragon_embryo = flag:wyrmling
+            var:dragon_embryo = flag:laena_1
         }
         localization_key = dragon_egg_wyrmling_ui_desc
     }
@@ -571,5 +571,26 @@ mde_this_dragon_will_hatch = {
             var:dragon_embryo = flag:dragon_ancestor_6
         }
         localization_key = dragon_egg_dragon_ancestor_6_ui_desc
+    }
+}
+
+mde_temp_kingsguard_gender_title_switch = {
+    type = character
+
+    text = {
+        localization_key = queensguard_name
+        trigger = {
+            title:h_the_iron_throne.holder = {
+                is_female = yes
+            }
+        }
+    }
+    text = {
+        localization_key = kingsguard_name
+        trigger = {
+            title:h_the_iron_throne.holder = {
+                is_female = no
+            }
+        }
     }
 }

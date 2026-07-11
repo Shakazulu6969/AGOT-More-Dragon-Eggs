@@ -1,0 +1,16 @@
+﻿@generic_event_theme_sound = "event:/SFX/Events/Themes/sfx_event_theme_type_generic"
+
+blank_white = {
+	icon = {
+		reference = "gfx/interface/icons/event_types/_frame_learning.dds"
+	}
+	header_background = {
+		reference = "gfx/interface/window_event/event_header_grey.dds"
+	}
+	sound = {
+		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_generic"
+	}
+	background = {
+		reference = blank_placeholder
+	}
+}

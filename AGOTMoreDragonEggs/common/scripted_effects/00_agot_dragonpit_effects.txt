@@ -35,7 +35,7 @@
 }
 
 # Dragonpit handling
-agot_send_to_dragonpit = {
+agot_send_to_dragonpit_effect = {
 	$DRAGON$ = {
 		add_character_flag = in_dragonpit
 		add_character_modifier = agot_dragon_in_dragonpit
@@ -86,11 +86,15 @@ agot_send_to_dragonpit_no_event = {
 	}
 }
 
-agot_remove_from_dragonpit = {
+agot_remove_from_dragonpit_effect = {
 	$DRAGON$ = {
 		remove_character_flag = in_dragonpit
 		remove_character_modifier = agot_dragon_in_dragonpit
 		remove_variable = pitted_dragon_location
+		if = {
+			limit = { has_character_flag = dragon_put_in_different_pit }
+			remove_character_flag = dragon_put_in_different_pit
+		}
 		save_scope_as = removed_dragon
 	}
 	$DRAGONPIT_COUNTY$ = {
@@ -125,9 +129,13 @@ agot_remove_from_dragonpit_no_event = {
 	}
 	$DRAGON$ = {
 		remove_character_flag = in_dragonpit
-		remove_character_flag = in_dragonpen
+		remove_character_flag = in_dragonpen # MDE Modified
 		remove_character_modifier = agot_dragon_in_dragonpit
 		remove_variable = pitted_dragon_location
+		if = {
+			limit = { has_character_flag = dragon_put_in_different_pit }
+			remove_character_flag = dragon_put_in_different_pit
+		}
 		save_scope_as = removed_dragon
 	}
 }
@@ -140,12 +148,12 @@ agot_force_wild_dragon_into_dragonpit_effect = {
 		trigger_event = agot_dragon_pits.1200
 	}
 	$DRAGONPIT_COUNTY$ = {
-		save_scope_as = dragon_pit_location
+
 	}
 }
 
-agot_change_dragonpit_status = {
-	root = {
+agot_change_dragonpit_status = { # MDE Modified
+	root = { # MDE Modified
 		save_scope_as = button_selected_dragon
 	}
 	scope:owner = {
@@ -199,46 +207,56 @@ agot_change_dragonpit_status = {
 		}
 	}
 	else = { #AGOT Base Game
-		scope:owner = {
-			random_held_county = {
+			scope:owner = {
+			if = {
 				limit = {
-					OR = {
-						any_county_province = {
-							has_holding_type = castle_holding
-							has_building_or_higher = generic_dragon_pit_01
-						}
-						any_county_province = {
-							OR = {
-								has_building_or_higher = dragonpit_01 # Historical Version
-								has_building = dragonpit_ruins_03 # Fully Restored Ruin Version
-								has_building = agot_dragonmont_01 # Dragonmont Version
+					agot_has_multiple_active_dragonpits = yes
+				}
+				trigger_event = agot_choose_dragonpit_event.0001
+			}
+			else = { # If not, assume default AGOT logic
+				random_held_county = {
+					limit = {
+						OR = {
+							any_county_province = {
+								has_holding_type = castle_holding
+								has_building_or_higher = generic_dragon_pit_01
+							}
+							any_county_province = {
+								OR = {
+									has_building_or_higher = dragonpit_01 # Historical Version
+									has_building = dragonpit_ruins_03 # Fully Restored Ruin Version
+									has_building = agot_dragonmont_01 # Dragonmont Version
+								}
 							}
 						}
+						has_variable = has_dragonkeeper_order
 					}
-					has_variable = has_dragonkeeper_order
+					save_scope_as = dragon_pit_location
 				}
-				save_scope_as = dragon_pit_location
-			}
-		}
-		if = {
-			limit = {
-				has_character_flag = in_dragonpit
-			}
-			agot_remove_from_dragonpit = { DRAGON = root DRAGONPIT_HOLDER = scope:owner DRAGONPIT_COUNTY = scope:dragon_pit_location }
-		}
-		else_if = {
-			limit = {
-				has_character_flag = owned_dragon
-			}
-			agot_send_to_dragonpit = { DRAGON = root DRAGONPIT_HOLDER = scope:owner DRAGONPIT_COUNTY = scope:dragon_pit_location }
-		}
-		else_if = {
-			limit = {
-				NOT = {
-					has_character_flag = owned_dragon
+				scope:dragon = {
+					if = {
+						limit = {
+							has_character_flag = in_dragonpit
+						}
+						agot_remove_from_dragonpit_effect = { DRAGON = root DRAGONPIT_HOLDER = scope:owner DRAGONPIT_COUNTY = scope:dragon_pit_location }
+					}
+					else_if = {
+						limit = {
+							has_character_flag = owned_dragon
+						}
+						agot_send_to_dragonpit_effect = { DRAGON = root DRAGONPIT_HOLDER = scope:owner DRAGONPIT_COUNTY = scope:dragon_pit_location }
+					}
+					else_if = {
+						limit = {
+							NOT = {
+								has_character_flag = owned_dragon
+							}
+						}
+						agot_force_wild_dragon_into_dragonpit_effect = { DRAGON = root DRAGONPIT_HOLDER = scope:owner DRAGONPIT_COUNTY = scope:dragon_pit_location }
+					}
 				}
 			}
-			agot_force_wild_dragon_into_dragonpit_effect = { DRAGON = root DRAGONPIT_HOLDER = scope:owner DRAGONPIT_COUNTY = scope:dragon_pit_location }
 		}
 	}
 }
@@ -254,6 +272,10 @@ agot_remove_from_dragonpit_skip_county_effects = {
 			}
 		}
 		remove_variable = pitted_dragon_location
+		if = {
+			limit = { has_character_flag = dragon_put_in_different_pit }
+			remove_character_flag = dragon_put_in_different_pit
+		}
 	}
 }
 
@@ -284,13 +306,13 @@ agot_change_dragonpit_status_ai = {
 			limit = {
 				has_character_flag = in_dragonpit
 			}
-			agot_remove_from_dragonpit = { DRAGON = $DRAGON_REC$ DRAGONPIT_HOLDER = $OWNER$ DRAGONPIT_COUNTY = scope:dragon_pit_location }
+			agot_remove_from_dragonpit_effect = { DRAGON = $DRAGON_REC$ DRAGONPIT_HOLDER = $OWNER$ DRAGONPIT_COUNTY = scope:dragon_pit_location }
 		}
 		else_if = {
 			limit = {
 				has_character_flag = owned_dragon
 			}
-			agot_send_to_dragonpit = { DRAGON = $DRAGON_REC$ DRAGONPIT_HOLDER = $OWNER$ DRAGONPIT_COUNTY = scope:dragon_pit_location }
+			agot_send_to_dragonpit_effect = { DRAGON = $DRAGON_REC$ DRAGONPIT_HOLDER = $OWNER$ DRAGONPIT_COUNTY = scope:dragon_pit_location }
 		}
 		else_if = {
 			limit = {
@@ -331,6 +353,10 @@ agot_remove_from_dragonpit_war = {
 			value = var:pitted_dragon_location
 		}
 		remove_variable = pitted_dragon_location
+		if = {
+			limit = { has_character_flag = dragon_put_in_different_pit }
+			remove_character_flag = dragon_put_in_different_pit
+		}
 		var:return_pitted_dragon_location = {
 			remove_list_variable = {
 				name = dragons_in_pit
@@ -349,7 +375,7 @@ agot_generate_head_dragonkeeper = {
 		}
 		if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 1 }  # Lowest Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 1 }  # Lowest Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_lowest_funding_template
@@ -361,7 +387,7 @@ agot_generate_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 2 }  # Basic Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 2 }  # Basic Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_low_funding_template
@@ -373,7 +399,7 @@ agot_generate_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 3 } # Medium Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 3 } # Medium Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_med_funding_template
@@ -385,7 +411,7 @@ agot_generate_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 4 } # High Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 4 } # High Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_high_funding_template
@@ -397,7 +423,7 @@ agot_generate_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 5 } # Grand Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 5 } # Grand Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_grand_funding_template
@@ -468,61 +494,61 @@ agot_generate_IT_head_dragonkeeper = {
 		}
 		if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 1 }  # Lowest Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 1 }  # Lowest Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_lowest_funding_template
-				employer = title:e_the_iron_throne.holder
-				culture = title:e_the_iron_throne.holder.location.culture
-				faith = title:e_the_iron_throne.holder.location.faith
+				employer = title:h_the_iron_throne.holder
+				culture = title:h_the_iron_throne.holder.location.culture
+				faith = title:h_the_iron_throne.holder.location.faith
 				save_scope_as = head_dragonkeeper
 			}
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 2 }  # Basic Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 2 }  # Basic Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_low_funding_template
-				employer = title:e_the_iron_throne.holder
-				culture = title:e_the_iron_throne.holder.location.culture
-				faith = title:e_the_iron_throne.holder.location.faith
+				employer = title:h_the_iron_throne.holder
+				culture = title:h_the_iron_throne.holder.location.culture
+				faith = title:h_the_iron_throne.holder.location.faith
 				save_scope_as = head_dragonkeeper
 			}
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 3 } # Medium Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 3 } # Medium Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_med_funding_template
-				employer = title:e_the_iron_throne.holder
-				culture = title:e_the_iron_throne.holder.location.culture
-				faith = title:e_the_iron_throne.holder.location.faith
+				employer = title:h_the_iron_throne.holder
+				culture = title:h_the_iron_throne.holder.location.culture
+				faith = title:h_the_iron_throne.holder.location.faith
 				save_scope_as = head_dragonkeeper
 			}
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 4 } # High Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 4 } # High Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_high_funding_template
-				employer = title:e_the_iron_throne.holder
-				culture = title:e_the_iron_throne.holder.location.culture
-				faith = title:e_the_iron_throne.holder.location.faith
+				employer = title:h_the_iron_throne.holder
+				culture = title:h_the_iron_throne.holder.location.culture
+				faith = title:h_the_iron_throne.holder.location.faith
 				save_scope_as = head_dragonkeeper
 			}
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 5 } # Grand Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 5 } # Grand Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_grand_funding_template
-				employer = title:e_the_iron_throne.holder
-				culture = title:e_the_iron_throne.holder.location.culture
-				faith = title:e_the_iron_throne.holder.location.faith
+				employer = title:h_the_iron_throne.holder
+				culture = title:h_the_iron_throne.holder.location.culture
+				faith = title:h_the_iron_throne.holder.location.faith
 				save_scope_as = head_dragonkeeper
 			}
 		}
@@ -532,45 +558,45 @@ agot_generate_IT_head_dragonkeeper = {
 			20 = {
 				create_character = { # Create Head Dragonkeeper
 					template = agot_head_dragonkeeper_lowest_funding_template
-					employer = title:e_the_iron_throne.holder
-					culture = title:e_the_iron_throne.holder.location.culture
-					faith = title:e_the_iron_throne.holder.location.faith
+					employer = title:h_the_iron_throne.holder
+					culture = title:h_the_iron_throne.holder.location.culture
+					faith = title:h_the_iron_throne.holder.location.faith
 					save_scope_as = head_dragonkeeper
 				}
 			}
 			20 = {
 				create_character = { # Create Head Dragonkeeper
 					template = agot_head_dragonkeeper_low_funding_template
-					employer = title:e_the_iron_throne.holder
-					culture = title:e_the_iron_throne.holder.location.culture
-					faith = title:e_the_iron_throne.holder.location.faith
+					employer = title:h_the_iron_throne.holder
+					culture = title:h_the_iron_throne.holder.location.culture
+					faith = title:h_the_iron_throne.holder.location.faith
 					save_scope_as = head_dragonkeeper
 				}
 			}
 			20 = {
 				create_character = { # Create Head Dragonkeeper
 					template = agot_head_dragonkeeper_med_funding_template
-					employer = title:e_the_iron_throne.holder
-					culture = title:e_the_iron_throne.holder.location.culture
-					faith = title:e_the_iron_throne.holder.location.faith
+					employer = title:h_the_iron_throne.holder
+					culture = title:h_the_iron_throne.holder.location.culture
+					faith = title:h_the_iron_throne.holder.location.faith
 					save_scope_as = head_dragonkeeper
 				}
 			}
 			20 = {
 				create_character = { # Create Head Dragonkeeper
 					template = agot_head_dragonkeeper_high_funding_template
-					employer = title:e_the_iron_throne.holder
-					culture = title:e_the_iron_throne.holder.location.culture
-					faith = title:e_the_iron_throne.holder.location.faith
+					employer = title:h_the_iron_throne.holder
+					culture = title:h_the_iron_throne.holder.location.culture
+					faith = title:h_the_iron_throne.holder.location.faith
 					save_scope_as = head_dragonkeeper
 				}
 			}
 			20 = {
 				create_character = { # Create Head Dragonkeeper
 					template = agot_head_dragonkeeper_grand_funding_template
-					employer = title:e_the_iron_throne.holder
-					culture = title:e_the_iron_throne.holder.location.culture
-					faith = title:e_the_iron_throne.holder.location.faith
+					employer = title:h_the_iron_throne.holder
+					culture = title:h_the_iron_throne.holder.location.culture
+					faith = title:h_the_iron_throne.holder.location.faith
 					save_scope_as = head_dragonkeeper
 				}
 			}
@@ -586,7 +612,7 @@ agot_generate_dragonstone_head_dragonkeeper = {
 		}
 		if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 1 }  # Lowest Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 1 }  # Lowest Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_lowest_funding_template
@@ -598,7 +624,7 @@ agot_generate_dragonstone_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 2 }  # Basic Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 2 }  # Basic Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_low_funding_template
@@ -610,7 +636,7 @@ agot_generate_dragonstone_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 3 } # Medium Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 3 } # Medium Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_med_funding_template
@@ -622,7 +648,7 @@ agot_generate_dragonstone_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 4 } # High Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 4 } # High Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_high_funding_template
@@ -634,7 +660,7 @@ agot_generate_dragonstone_head_dragonkeeper = {
 		}
 		else_if = {
 			limit = {
-				amenity_level = { type = agot_dragonpit_amenities value = 5 } # Grand Funding
+				amenity_level = { target = agot_dragonpit_amenities value = 5 } # Grand Funding
 			}
 			create_character = { # Create Head Dragonkeeper
 				template = agot_head_dragonkeeper_grand_funding_template
@@ -719,7 +745,7 @@ agot_dragonpit_access_law_close_family_effect = {
 		remove_realm_law = dragonpit_everyone_law
 		add_realm_law = dragonpit_close_family_law
 	}
-	else_if = {
+	else_if = { # MDE Modified
 		limit = {
 			has_realm_law = dragonpit_ruler_law
 		}
@@ -749,7 +775,7 @@ agot_dragonpit_access_law_house_effect = {
 		remove_realm_law = dragonpit_everyone_law
 		add_realm_law = dragonpit_house_law
 	}
-	else_if = {
+	else_if = { # MDE Modified
 		limit = {
 			has_realm_law = dragonpit_ruler_law
 		}
@@ -779,7 +805,7 @@ agot_dragonpit_access_law_dynasty_effect = {
 		remove_realm_law = dragonpit_everyone_law
 		add_realm_law = dragonpit_dynasty_law
 	}
-	else_if = {
+	else_if = { # MDE Modified
 		limit = {
 			has_realm_law = dragonpit_ruler_law
 		}
@@ -809,7 +835,7 @@ agot_dragonpit_access_law_everyone_effect = {
 		remove_realm_law = dragonpit_dynasty_law
 		add_realm_law = dragonpit_everyone_law
 	}
-	else_if = {
+	else_if = { # MDE Modified
 		limit = {
 			has_realm_law = dragonpit_ruler_law
 		}
@@ -817,7 +843,7 @@ agot_dragonpit_access_law_everyone_effect = {
 		add_realm_law = dragonpit_everyone_law
 	}
 }
-agot_dragonpit_access_law_ruler_effect = {
+agot_dragonpit_access_law_ruler_effect = { # MDE Modified
 	if = {
 		limit = {
 			has_realm_law = dragonpit_house_law
@@ -922,6 +948,10 @@ agot_destroy_dragonpit_effect = {
 					variable = dragons_in_pit
 					save_scope_as = dragon_in_pit
 					remove_variable = pitted_dragon_location
+					if = {
+						limit = { has_character_flag = dragon_put_in_different_pit }
+						remove_character_flag = dragon_put_in_different_pit
+					}
 					remove_character_flag = in_dragonpit
 					remove_character_modifier = agot_dragon_in_dragonpit
 				}

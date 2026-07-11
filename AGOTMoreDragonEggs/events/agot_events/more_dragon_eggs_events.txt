@@ -20,17 +20,56 @@ more_dragon_eggs_events.0001 = { #Delete Dud Eggs
 	}
 }
 
-more_dragon_eggs_events.0002 = { #Debug Event
-    type = character_event
-	title = more_dragon_eggs_events.0002.t
-	desc = more_dragon_eggs_events.0002.desc
-	theme = dragon
-
-	
-	option = {
-		name = more_dragon_eggs_events.0002.a
-	}
-}
+#more_dragon_eggs_events.0002 = { #Debug Event
+ #   type = character_event
+#	title = more_dragon_eggs_events.0002.t
+#	desc = more_dragon_eggs_events.0002.desc
+#	theme = dragon
+#
+#	immediate = {
+#		root = {
+#			remove_variable = promised_grand_wedding_to
+#			remove_variable = promised_grand_wedding_by
+#			title:b_the_red_keep = {
+#			save_scope_as = birth_location
+#			create_character = {
+#				age = 9
+#				name = "Ygritte"
+#				dynasty = none
+#				gender_female_chance = 100
+#				random_traits = no
+#				location = scope:birth_location.title_province
+#				faith = faith:old_gods_btw_fnf
+#				culture = culture:fangman
+#				trait = education_diplomacy_2
+#				trait = diligent
+#				trait = brave
+#				trait = stubborn
+#				trait = honest
+#				trait = bossy
+#				diplomacy = 4
+#				martial = 16
+#				stewardship = 12
+#				intrigue = 4
+#				learning = 4
+#				prowess = 12
+#				save_scope_as = historical_character
+#			}
+#			scope:historical_character ?= {
+#				historical_character_finalization_effect = yes
+#				set_variable = ygritte_hh
+#				copy_inheritable_appearance_from = character:Dummy_Lowborn_Wildling_1
+#				make_trait_inactive = is_lowborn_wildling_1
+#			}
+#			}
+#			
+#		}
+#	}
+#	
+#	option = {
+#		name = more_dragon_eggs_events.0002.a
+#	}
+#}
 
 more_dragon_eggs_events.0003 = { #Dragon selection menu
     type = character_event
@@ -42,9 +81,7 @@ more_dragon_eggs_events.0003 = { #Dragon selection menu
 	widget = {
 		is_shown = {
 			is_ai = no
-			any_living_dragon = {
-				count >= 0
-			}
+			agot_dragon_population_extinct = no
 		}
 		gui = "event_window_dragon_selection_tall"
 		container = "custom_widgets_container"
@@ -484,6 +521,7 @@ more_dragon_eggs_events.0008 = { #Dragonpit selection menu called by button
 	after = {
 		##Clean Up
 		clear_variable_list = possible_dragonpit_view_only
+		remove_variable =mde_dragonpit_button_open
 	}
 
 	option = { #Move to Dragonpit
@@ -565,11 +603,12 @@ more_dragon_eggs_events.0009 = { #Remove Dragonpit Button Call
 		var:selected_dragonpit = {
 			save_scope_as = selected_dragonpit_loc
 		}
+		
 	}
 
 	after = {
 		
-		agot_remove_from_dragonpit = { DRAGON = scope:selected_dragon_loc DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:selected_dragon_loc.location.county }
+		agot_remove_from_dragonpit_effect = { DRAGON = scope:selected_dragon_loc DRAGONPIT_HOLDER = root DRAGONPIT_COUNTY = scope:selected_dragon_loc.location.county }
 		##Clean Up
 		clear_variable_list = possible_dragonpit_view_only
 		
@@ -845,9 +884,10 @@ more_dragon_eggs_events.0014 = { #DP New View All Dragons
 	theme = dragon
 	override_background = { reference = agot_dragonpit }
 
+	window = event_window_dragon_viewer
+
 	widget = {
 		is_shown = {
-			is_ai = no
 			any_living_dragon = {
 				count >= 0
 			}
@@ -856,16 +896,8 @@ more_dragon_eggs_events.0014 = { #DP New View All Dragons
 		container = "custom_widgets_container"
 	}
 
-	left_portrait = {
-		character = root
-		animation = chancellor
-	}
-
 	immediate = {
 		every_living_dragon = {
-			limit = {
-				has_trait = dragon
-			}
 			root = {
 				add_to_variable_list = {
 					name = possible_characters_view_only
@@ -875,24 +907,9 @@ more_dragon_eggs_events.0014 = { #DP New View All Dragons
 		}
 	}
 	option = {
-		name = more_dragon_eggs_events.0014.a
-		trigger = {
-			can_move_a_dragon_trigger = yes
-		}
-		clear_variable_list = possible_characters_view_only
-		trigger_event = more_dragon_eggs_events.0003
-		remove_variable = dp_dragon_button_open
-	}
-	option = {
-		name = more_dragon_eggs_events.0014.b
-		clear_variable_list = possible_characters_view_only
-		trigger_event = agot_dragon_maintenance.800
-		remove_variable = dp_dragon_button_open
-	}
-	option = {
 		name = more_dragon_eggs_events.0014.c
 		clear_variable_list = possible_characters_view_only
-		remove_variable = dp_dragon_button_open
+		remove_variable = mde_dragon_button_open
 	}
 }
 
@@ -956,7 +973,7 @@ more_dragon_eggs_events.0015 = { # DP Select An Owned Dragonpit
 		name = more_dragon_eggs_events.0015.a
 		
 		#clear_variable_list = possible_dragonpit_view_only
-		remove_variable = dp_dragonpit_button_open
+		remove_variable = mde_dragonpit_button_open
 		trigger_event = more_dragon_eggs_events.0016
 
 	}
@@ -964,13 +981,13 @@ more_dragon_eggs_events.0015 = { # DP Select An Owned Dragonpit
 		name = more_dragon_eggs_events.0015.b
 		#clear_variable_list = possible_dragonpit_view_only
 		trigger_event = more_dragon_eggs_events.0017
-		remove_variable = dp_dragonpit_button_open
+		remove_variable = mde_dragonpit_button_open
 	}
 	option = {
 		name = more_dragon_eggs_events.0015.c
 		#clear_variable_list = possible_dragonpit_view_only
 		trigger_event = more_dragon_eggs_events.0018
-		remove_variable = dp_dragonpit_button_open
+		remove_variable = mde_dragonpit_button_open
 	}
 	option = {
 		trigger = {
@@ -982,13 +999,13 @@ more_dragon_eggs_events.0015 = { # DP Select An Owned Dragonpit
 		name = more_dragon_eggs_events.0015.d
 		#clear_variable_list = possible_dragonpit_view_only
 		trigger_event = agot_dragon_maintenance.0807
-		remove_variable = dp_dragonpit_button_open
+		remove_variable = mde_dragonpit_button_open
 	}
 	option = {
 		name = more_dragon_eggs_events.0015.e
 		clear_variable_list = possible_dragonpit_view_only
 		trigger_event = more_dragon_eggs_events.0007
-		remove_variable = dp_dragonpit_button_open
+		remove_variable = mde_dragonpit_button_open
 	}
 }
 
@@ -1112,9 +1129,10 @@ more_dragon_eggs_events.0017 = { #Dragonpit Move All In Handler
 		if = {
 			limit = {
 				scope:selected_dragonpit_loc = { exists = yes }
-				any_county_province = {
-					this = scope:selected_dragonpit_loc
-					has_any_dragonpits = yes
+				scope:selected_dragonpit_loc = {
+					any_county_province = {
+						has_any_dragonpits = yes
+					}
 				}
 			}
 			every_living_dragon = {
@@ -1295,41 +1313,41 @@ more_dragon_eggs_events.0019 = { #DP View All In Pit No Move Option
 	}
 }
 
-more_dragon_eggs_events.0020 = { #Debug Event
-    type = character_event
-	title = more_dragon_eggs_events.0020.t
-	desc = more_dragon_eggs_events.0020.desc
-	theme = dragon
-	widget = {
-		is_shown = {
-			is_ai = no
-		}
-		gui = "mde_hatching_egg_selection"
-		container = "custom_widgets_container"
-	}
-
-	immediate = {
-		mde_egg_hatching_list_builder = yes
-		clear_variable_list = mde_egg_hatching_list
-		every_character_artifact = {
-			limit = {
-				has_variable = dragon_egg
-			}
-			root = {
-				add_to_variable_list = {
-					name = mde_egg_hatching_list
-					target = prev
-				}
-			}
-		}
-		random_in_list = {
-			list = mde_egg_hatching_list
-			save_scope_as = gui_egg
-		}
-	}
-	
-	option = {
-		name = more_dragon_eggs_events.0020.a
-		clear_variable_list = mde_egg_hatching_list
-	}
-}
+#more_dragon_eggs_events.0020 = { #Debug Event
+#   type = character_event
+#	title = more_dragon_eggs_events.0020.t
+#	desc = more_dragon_eggs_events.0020.desc
+#	theme = dragon
+#	widget = {
+#		is_shown = {
+#			is_ai = no
+#		}
+#		gui = "mde_hatching_egg_selection"
+#		container = "custom_widgets_container"
+#	}
+#
+#	immediate = {
+#		mde_egg_hatching_remove_list_builder = yes
+#		clear_variable_list = mde_egg_hatching_remove_list
+#		every_character_artifact = {
+#			limit = {
+#				has_variable = dragon_egg
+#			}
+#			root = {
+#				add_to_variable_list = {
+#					name = mde_egg_hatching_remove_list
+#					target = prev
+#				}
+#			}
+#		}
+#		random_in_list = {
+#			list = mde_egg_hatching_remove_list
+#			save_scope_as = gui_egg
+#		}
+#	}
+#	
+#	option = {
+#		name = more_dragon_eggs_events.0020.a
+#		clear_variable_list = mde_egg_hatching_remove_list
+#	}
+#}

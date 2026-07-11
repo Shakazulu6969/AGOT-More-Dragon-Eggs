@@ -1,24 +1,35 @@
 ﻿selected_set_error_fixer = {
 	character:Unknown_Empress = {
 		save_scope_as = selected_dragon
+		save_scope_as = gui_egg
+		save_scope_as = relevant_trait
+		random_character_artifact = {
+			character:Unknown_Empress = {
+				add_to_variable_list = {
+					name = mde_egg_hatching_remove_list
+					target = prev
+				}
+			}
+		}
 	}
-    set_variable = {
-		name = selected_dragon
-		value = character:Unknown_Empress
-	}
+    #set_variable = {
+	#	name = selected_dragon
+	#	value = character:Unknown_Empress
+	#}
 	title:c_unknown = {
 		save_scope_as = selected_dragonpit
 	}
-	set_variable = {
-		name = selected_dragonpit
-		value = title:c_unknown
-	}
+	#set_variable = {
+	#	name = selected_dragonpit
+	#	value = title:c_unknown
+	#}
+	#clear_variable_list = mde_egg_hatching_remove_list
 }
 
-mde_egg_hatching_list_builder = {
+mde_egg_hatching_remove_list_builder = {
 	every_artifact = {
 		limit = { has_variable = dragon_egg }
-		add_to_list = mde_egg_hatching_list
+		add_to_list = mde_egg_hatching_remove_list
 	}
 }
 
@@ -28,4 +39,28 @@ mde_get_dragon_parents_for_gui = {
             save_scope_as = tempdragonparent
         }
     }
+}
+
+agot_rediscover_hightower_egg_effect = {
+	remove_global_variable = hightower_egg_hidden
+	character:dragon_tessarion = { save_scope_as = dragon_parent }
+	character:dragon_seasmoke = { save_scope_as = dragon_parent_other }
+	agot_create_random_blue_dragon_egg_artifact = { OWNER = $OWNER$ }
+	if = {
+		limit = {
+			exists = dynasty:dynn_Targaryen.dynasty_founder.house.house_head
+		}
+		dynasty:dynn_Targaryen.dynasty_founder.house.house_head = { save_scope_as = targ_heir }
+	}
+	if = {
+		limit = {
+			any_secret = { secret_type = secret_agot_hidden_artifact }
+		}
+		random_secret = {
+			limit = { secret_type = secret_agot_hidden_artifact }
+			remove_secret = yes
+		}
+	}
+	character:dragon_tessarion = { save_scope_as = tessarion }
+	save_scope_as = current_hightower
 }

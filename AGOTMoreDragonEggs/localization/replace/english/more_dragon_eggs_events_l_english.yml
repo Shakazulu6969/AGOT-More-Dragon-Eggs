@@ -4,7 +4,7 @@
  more_dragon_eggs_events.0001.a:0 "Destruction!"
 
  more_dragon_eggs_events.0002.t:0 "Debug notifier"
- more_dragon_eggs_events.0002.desc:0 "[relocation_destination.GetName] This event deletes all dud eggs in your game. You'll it works by hovering over the tooltip. It will tell you which eggs were destroyed. The decision will reappear again when/if there are new dud eggs."
+ more_dragon_eggs_events.0002.desc:0 "This event deletes all dud eggs in your game. You'll it works by hovering over the tooltip. It will tell you which eggs were destroyed. The decision will reappear again when/if there are new dud eggs."
  more_dragon_eggs_events.0002.a:0 "Destruction!"
 
  more_dragon_eggs_events.0003.t:0 "[dragon|E] Selection List"
@@ -45,7 +45,7 @@
 
  more_dragon_eggs_events.0012.a:0 ""
 
- more_dragon_eggs_events.0014.t:0 "All Living [dragons_plural|E]"
+ more_dragon_eggs_events.0014.t:0 "All Living Dragons"
  more_dragon_eggs_events.0014.desc:0 ""
  more_dragon_eggs_events.0014.a:0 "View your [dragons_plural|E]"
  more_dragon_eggs_events.0014.b:0 "View other [dragons_plural|E]"
@@ -77,6 +77,12 @@
  more_dragon_eggs_events.0019.b:0 "View Other [dragonpits|E]"
  more_dragon_eggs_events.0019.c:0 "Dismiss"
 
+
+ more_dragon_eggs_events.0020.t:0 ""
+ more_dragon_eggs_events.0020.desc:0 ""
+ more_dragon_eggs_events.0020.a:0 ""
+
+
  agot_dragon_maintenance.0807.t:0 "Show Active Dragonpits"
  agot_dragon_maintenance.0807.a:0 "View all [dragons_plural|E] in the selected [dragonpit|E]"
  agot_dragon_maintenance.0807.b:0 "Dismiss"
@@ -104,6 +110,7 @@
 
  mde_dragon_eggs_events.0007.t:0 "Dragonlore: Gifts from the Past"
  mde_dragon_eggs_events.0007.desc:0 "I walk high up on the cliffs of Dragonstone, the sound of waves crashing against the rocks below mixing with the slow rumble of the volcano in my ears. As I walk, I find a small opening — the perfect place for my cave exploration to begin.\n\nI climb over a crest of rock, guided by the light cascading over the rocks. Several passages lead off from the main chamber, but the light streaks through a single vein of obsidian, as though guiding me. I follow it, and where it leads me, I cannot believe.\n\nAn egg rests in the center of the room, the light ending just above it! As soon as I touch it however, the passage of time makes itself known, and the light begins to fade. I barely have enough time to grab the egg and rush out of the cave before the light would fade completely, locking me in darkness.\n\nWith heavy breaths of exertion, I make it out of the cave, the egg in my hands!"
+ mde_dragon_eggs_events.0007.desc_missing:0 "I walk high up on the cliffs of Dragonstone, the sound of waves crashing against the rocks below mixing with the slow rumble of the volcano in my ears. As I walk, I find a small opening — the perfect place for my cave exploration to begin.\n\nI climb over a crest of rock, guided by the light cascading over the rocks. Several passages lead off from the main chamber, but the light streaks through a single vein of obsidian, as though guiding me. I follow it, and where it leads me, I cannot believe.\n\nA clutch of eggs rests in the center of the room, the light ending just above it! As soon as I touch it however, the passage of time makes itself known, and the light begins to fade. I barely have enough time to grab the eggs and rush out of the cave before the light would fade completely, locking me in darkness.\n\nWith heavy breaths of exertion, I make it out of the cave, the eggs in my arms! I've found [aegon_ii.GetNamePossessive] missing dragon eggs, last seen with [valarr.GetName]!"
  mde_dragon_eggs_events.0007.a:0 "That was close, but well worth it!"
  mde_dragon_eggs_events.0007.tt:0 "You gained a Dragon Egg!"
 
@@ -133,20 +140,21 @@
  mde_dragon_eggs_events.0013.a:0 "My precious!"
 
  mde_dragon_eggs_events.0014.t:0 "Dragonlore: The Gardener of The Glass Orb"
- mde_dragon_eggs_events.0014.desc:0 "Few were the dragonlords following the Doom. It was only with the magical foresight of Daenys the Dreamer that the Targaryens were able to hold on to their fire made flesh. Although, in the time immediately after the Doom, there were others.\n\n[jaehaelor.GetName] was a landowner and dragonrider in the Valyrian Freehold who rode the dragon [pythax.GetName] who appeared to be a scholar with a particular aptitude in botany, as he wrote often of glass orb greenhouse in Valyria proper.\n\n When the Doom shook the heavens and earth, [jaehaelor.GetName] was visiting the Forests of Qohor to gather samples. He passed through this very location as he flew back from Qohor to Old Volantis, wherein he would spend the remainder of his life committing as much as he could remember of his gardens to memory. His dragon [pythax.GetName] perished soon after the doom after refusing to eat. [jaehaelor.GetName] died soon after, while intervening in the lashing of a slave on the Long Bridge."
+ mde_dragon_eggs_events.0014.desc:0 "Few were the dragonlords following the Doom. It was only with the magical foresight of Daenys the Dreamer that the Targaryens were able to hold on to their fire made flesh. Although, in the time immediately after the Doom, there were others.\n\nJaehaelor Mataeryon was a landowner and dragonrider in the Valyrian Freehold who rode the dragon [pythax.GetName] who appeared to be a scholar with a particular aptitude in botany, as he wrote often of glass orb greenhouse in Valyria proper.\n\n When the Doom shook the heavens and earth, Jaehaelor Mataeryon was visiting the Forests of Qohor to gather samples. He passed through this very location as he flew back from Qohor to Old Volantis, wherein he would spend the remainder of his life committing as much as he could remember of his gardens to memory. His dragon [pythax.GetName] perished soon after the doom after refusing to eat. Jaehaelor Mataeryon died soon after, while intervening in the lashing of a slave on the Long Bridge."
  mde_dragon_eggs_events.0014.a:0 "An ironic end."
 
  mde_dragon_eggs_events.0015.t:0 "Dragonlore: Left In Haste"
  mde_dragon_eggs_events.0015.desc:0 "It is known that he camped in this very spot, but no evidence of the fact remains. As I search for my own spot to set up camp, I push through thick shrubbery and discover some items that clearly belonged to an upper class member of the Freehold.\n\nI follow a haphazard trail of strewn about Valyrian artifacts, certainly all of immense value. However, almost fully buried in mud, and camouflaged with dirt, I find a hitherto untouched trunk that must have been left behind in a hurry.\n\nWith great effort, I unearth the trunk and rip it open from its petrified hinges, revealing a treasure far greater than the surrounding loot. A dragon egg!"
- mde_dragon_eggs_events.0015.a:0 "[jaehaelor.GetNamePossessiveNoTooltip] last gift!"
+ mde_dragon_eggs_events.0015.a:0 "The Glass Gardener's last gift!"
 
  mde_dragon_eggs_events.0016.t:0 "Dragonlore: The Emperor Who Never Was"
- mde_dragon_eggs_events.0016.desc:0 "Few were the dragonlords following the Doom. It was only with the magical foresight of Daenys the Dreamer that the Targaryens were able to hold on to their fire made flesh. Although, in the time immediately after the Doom, there were others.\n\n[oreo.GetName] was perhaps the most well known of them. Aurion Varezys was a powerful dragonlord in the Valyrian Freehold. When the Doom shook the heavens and earth, Aurion Varezys was visiting Qohor. Upon his realization that there was no other who could his power, Aurion Varezys raised a host 30,000 strong and proclaimed himself the first Emperor of Valyria. Aurion Varezys, his fearsome dragon [vassarion.GetName], and his great host all marched south from Qohor with the goal of retaking Valyria, unopposed. However, the moment they crossed into the doom was the last that any had ever seen of them."
+ mde_dragon_eggs_events.0016.desc:0 "Few were the dragonlords following the Doom. It was only with the magical foresight of Daenys the Dreamer that the Targaryens were able to hold on to their fire made flesh. Although, in the time immediately after the Doom, there were others.\n\n Aurion was perhaps the most well known of them. Aurion Varezys was a powerful dragonlord in the Valyrian Freehold. When the Doom shook the heavens and earth, Aurion Varezys was visiting Qohor. Upon his realization that there was no other who could his power, Aurion Varezys raised a host 30,000 strong and proclaimed himself the first Emperor of Valyria. Aurion Varezys, his fearsome dragon [vassarion.GetName], and his great host all marched south from Qohor with the goal of retaking Valyria, unopposed. However, the moment they crossed into the doom was the last that any had ever seen of them."
  mde_dragon_eggs_events.0016.a:0 "Bold, but foolish."
 
  mde_dragon_eggs_events.0017.t:0 "Dragonlore: The Golden Egg"
  mde_dragon_eggs_events.0017.desc:0 "It is known that his host camped in this very spot on their way from Qohor to Valyria. But after so long a time, little evidence of the fact remains. What does remain however, is a traditional Valyrian effigy, crafted by the members of the Imperial Valyrian Host, commemorating those lost in the disaster, presumably the soldiers’ distant, and now lost, families.\n\nThe Valyrian writing carved into stone here was not carved by fire, but raggedly, with metal, and I can just make out a phrase about something below. I trust my instincts and dig under the effigy, revealing a cache of weapons and something even greater, a golden dragon egg!"
  mde_dragon_eggs_events.0017.a:0 "Free of the dead's hold!"
+
 
 
 
@@ -163,9 +171,7 @@
  DRAGON_PITTED_WITH_GUI:0 "$DRAGON_RELATION_IS_PITTED$ • [Character.Custom('DPGetDragonTypeGuiTooltip')]"
  DRAGON_WANDERING_WITH_GUI:0 "$DRAGON_RELATION_IS_WANDERING$ • [Character.Custom('DPGetDragonTypeGuiTooltip')]"
  DRAGON_CANT_GO_OUTSIDE:0 "Moving this dragon outside would cause you to lose possession of it!"
- SHOW_DRAGONPITS:1 "#T Show Dragonpits\n#!Shows active [dragonpits|E] and their corresponding menus."
- SHOW_DRAGONS:1 "#T Show Dragons\n#!Shows living [dragons_plural|E] and their corresponding menus."
- SHOW_EGGS:1 "#T Show Dragons' Eggs\n#!Shows exising [dragon|E] eggs and their corresponding menus."
+
  can_move_a_dragon_tooltip:0 "You are eligible to move a dragon."
  TRAVEL_POINT_OF_INTEREST_TT_more_dragon_eggs_poi_dragonlore:0 "Site of Draconic Significance"
 
@@ -180,6 +186,10 @@
  agot_dragon_maintenance.0806.t:0 "Show the Dud Dragon Eggs"
  agot_dragon_maintenance.0806.a:0 "Show the Dud Dragon Eggs"
  agot_dragon_maintenance.0806.desc:0 ""
+ agot_dragon_maintenance.0808.t:0 "Show those with Dragonblood"
+ agot_dragon_maintenance.0808.a:0 "Show those with Dragonblood"
+ agot_dragon_maintenance.0808.desc:0 ""
+ global_events_settings.0001.dragonblood:0 "About those with dragonblood..."
 
  agot_filler_crownlands.0004.t:0 "A Day on Dragonstone: Gifts from the Past"
  agot_filler_crownlands.0004.desc:0 "I walk high up on the cliffs of Dragonstone, the sound of waves crashing against the rocks below mixing with the slow rumble of the volcano in my ears. As I walk, I find a small opening — the perfect place for my cave exploration to begin.\n\nI climb over a crest of rock, guided by the light cascading over the rocks. Several passages lead off from the main chamber, but the light streaks through a single vein of obsidian, as though guiding me. I follow it, and where it leads me, I cannot believe.\n\nAn egg rests in the center of the room, the light ending just above it! As soon as I touch it however, the passage of time makes itself known, and the light begins to fade. I barely have enough time to grab the egg and rush out of the cave before the light would fade completely, locking me in darkness.\n\nWith heavy breaths of exertion, I make it out of the cave, the egg in my hands!"
@@ -210,5 +220,11 @@
  agot_ruins.2002.d:0 "My vassal [egg_giver.GetName] has found an egg in the process of restoring the ruins of Spicetown! Even better news, they have offered it to us as its rightful stewards!"
  agot_ruins.2002.a:0 "We accept!"
  agot_ruins.2002.b:0 "Better they keep it."
+
+ mde_canon_dragon_clutch_events.0001.t:0 "[dragon_parent.GetNameNoTooltip] Brings Forth a Clutch!@historical_character_icon_small!"
+
+ agot_ninepenny.1014.c:0 "The night is alive with the music of dragons! This child is the the 'Dragonborn'!"
+ agot_ninepenny.1014.d:0 "Despite the tragedy, there is hope with this child, the 'Dragonborn'."
+
 
  

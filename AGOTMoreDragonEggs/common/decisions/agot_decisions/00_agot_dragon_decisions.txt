@@ -3,12 +3,19 @@
 		reference = "gfx/interface/illustrations/decisions/decision_dragons.dds"
 	}
 
-	decision_group_type = dragon_group
+	decision_group_type = dragon_group # MDE Modified
 
 	desc = become_dragonrider_house_decision_desc
 	selection_tooltip = become_dragonrider_house_decision_tooltip
 
-	ai_check_interval = 120
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
 
 	is_shown = {
 		is_house_head = yes
@@ -56,7 +63,14 @@ call_for_dragonseeds_decision = {
 	desc = call_for_dragonseeds_decision_desc
 	selection_tooltip = call_for_dragonseeds_decision_tooltip
 
-	ai_check_interval = 0
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
 
 	cooldown = { days = 1825 }
 
@@ -242,7 +256,14 @@ conduct_terror_campaign = {
 	}
 
 	ai_goal = no
-	ai_check_interval = 2
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 2
+		duchy = 2
+		kingdom = 2
+		empire = 2
+		hegemony = 2
+	}
 	ai_potential = {
 		is_at_war = yes
 	}
@@ -306,7 +327,7 @@ conduct_terror_campaign = {
 		}
 	}
 
-	decision_group_type = dragon_group
+	decision_group_type = dragon_group # MDE Modified
 }
 
 stop_terror_campaign = {
@@ -347,7 +368,14 @@ stop_terror_campaign = {
 	}
 
 	ai_goal = no
-	ai_check_interval = 2
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 2
+		duchy = 2
+		kingdom = 2
+		empire = 2
+		hegemony = 2
+	}
 	ai_potential = {
 		is_at_war = no
 	}
@@ -411,7 +439,7 @@ stop_terror_campaign = {
 		}
 	}
 
-	decision_group_type = dragon_group
+	decision_group_type = major
 }
 
 ride_dragon_decision = {
@@ -422,17 +450,32 @@ ride_dragon_decision = {
 	desc = ride_dragon_decision_desc
 	selection_tooltip = ride_dragon_decision_tooltip
 
-	ai_check_interval = 120
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
 
-	cooldown = { days = ride_dragon_val }
+	cooldown = { days = ride_dragon_val } # MDE Modified
 
 	is_shown = {
-		is_current_dragonrider = yes
+		has_trait = dragonrider
 		NOT = { has_character_flag = cant_go_dragonriding }
 	}
 
 	is_valid_showing_failures_only = {
 		is_available = yes
+		any_relation = {
+			type = agot_dragon
+			is_alive = yes
+			save_temporary_scope_as = dragon_for_trigger
+		}
+		NOT = {
+			dragon_homed_separate_from_rider = { DRAGON = scope:dragon_for_trigger }
+		}
 	}
 
 	effect = {
@@ -517,6 +560,7 @@ ride_dragon_decision = {
 	ai_will_do = {
 		base = 100
 	}
+	decision_group_type = dragon_group # MDE Modified
 }
 
 use_dragon_decision = {
@@ -527,12 +571,30 @@ use_dragon_decision = {
 	desc = use_dragon_decision_desc
 	selection_tooltip = use_dragon_decision_tooltip
 
-	ai_check_interval = 0
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
 
 	is_shown = {
 		has_trait = dragonrider
 		any_relation = { type = agot_dragon is_alive = yes }
 		has_character_flag = agot_not_using_dragon
+	}
+
+	is_valid_showing_failures_only = {
+		any_relation = {
+			type = agot_dragon
+			is_alive = yes
+			save_temporary_scope_as = dragon_for_trigger
+		}
+		NOT = {
+			dragon_homed_separate_from_rider = { DRAGON = scope:dragon_for_trigger }
+		}
 	}
 
 	effect = {
@@ -550,7 +612,7 @@ use_dragon_decision = {
 		base = 0
 	}
 
-	decision_group_type = dragon_group
+	decision_group_type = dragon_group # MDE Modified
 }
 
 dont_use_dragon_decision = {
@@ -561,7 +623,14 @@ dont_use_dragon_decision = {
 	desc = dont_use_dragon_decision_desc
 	selection_tooltip = dont_use_dragon_decision_tooltip
 
-	ai_check_interval = 0
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
 
 	is_shown = {
 		has_trait = dragonrider
@@ -584,7 +653,7 @@ dont_use_dragon_decision = {
 		base = 0
 	}
 
-	decision_group_type = dragon_group
+	decision_group_type = dragon_group # MDE Modified
 }
 
 drink_wildfire_decision = {
@@ -599,10 +668,10 @@ drink_wildfire_decision = {
 			has_trait = lunatic_genetic
 		}
 		OR = {
-			has_title = title:e_the_iron_throne
+			has_title = title:h_the_iron_throne
 			any_close_or_extended_family_member = {
 				is_alive = yes
-				has_title = title:e_the_iron_throne
+				has_title = title:h_the_iron_throne
 			}
 		}
 		NOT = { has_title = title:k_the_wall }
@@ -621,7 +690,14 @@ drink_wildfire_decision = {
 		}
 	}
 
-	ai_check_interval = 120
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
 
 	ai_potential = {
 		is_adult = yes
@@ -643,8 +719,15 @@ bind_dragon_horn_decision = {
 		reference = "gfx/interface/illustrations/decisions/decision_dragons.dds"
 	}
 
-	decision_group_type = dragon_group
-	ai_check_interval = 12
+	decision_group_type = dragon_group # MDE Modified
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
 	cooldown = { years = 1 }
 	is_shown = {
 		is_landed = yes
@@ -756,14 +839,12 @@ bind_dragon_horn_decision = {
 
 			random_councillor = {
 				limit = {
+					has_council_position = councillor_court_chaplain
 					OR = {
-						has_council_position = councillor_court_chaplain
-						OR = {
-							has_religion = religion:the_rhllor_religion
-							has_religion = religion:the_flames_religion
-						}
-						is_available_ai_adult = yes
+						has_religion = religion:the_rhllor_religion
+						has_religion = religion:the_flames_religion
 					}
+					is_available_ai_adult = yes
 				}
 
 				save_scope_as = ritualist

@@ -1,7 +1,7 @@
 ﻿@demand_egg_cooldown_value = 365
 
 demand_egg = {
-    category = interaction_category_friendly
+    category = interaction_category_hostile
 	common_interaction = yes
 	interface_priority = 80
 	icon = icon_scheme_dragon
@@ -13,7 +13,10 @@ demand_egg = {
     can_be_picked_artifact = {
 		scope:target = {
 			has_variable = dragon_egg
-			NOT = {
+			trigger_if = {
+				limit = {
+					has_variable = already_demanded
+				}
 				var:already_demanded = scope:actor
 			}
 		}
@@ -105,7 +108,8 @@ demand_egg = {
 								AND = {
 									has_realm_law = egg_ruler_law
 									scope:recipient = {
-										NOT = {
+										NAND = {
+											has_variable = granted_egg_access
 											var:granted_egg_access = scope:actor.primary_title
 										}
 									}
@@ -181,8 +185,9 @@ demand_egg = {
 					
 				}
 			}
+			is_human = yes
 		}
-        is_human = yes
+        
 		NOT = {
 			# Can't buy from yourself
 			scope:recipient = scope:actor
@@ -190,6 +195,7 @@ demand_egg = {
 			scope:recipient = { is_imprisoned_by = scope:actor }
 		}
 		scope:recipient = {
+			is_human = yes
 			in_diplomatic_range = scope:actor
 			any_character_artifact = {
 				exists = this
@@ -226,9 +232,6 @@ demand_egg = {
 					left_icon = scope:recipient
 					right_icon = scope:target
 					# Determine prestige cost
-					scope:actor = { 
-						add_prestige = -2000
-					}
 				}
 			}
 			else = {
@@ -239,9 +242,6 @@ demand_egg = {
 					left_icon = scope:recipient
 					right_icon = scope:target
 					# Determine prestige cost
-					scope:actor = { 
-						add_prestige = -5000
-					}
 				}
 			}
 			save_scope_as = egg_taker
@@ -278,9 +278,8 @@ demand_egg = {
 	}
 }
 
-
 take_prisoner_egg = {
-    category = interaction_category_friendly
+    category = interaction_category_hostile
 	common_interaction = yes
 	interface_priority = 80
 	icon = icon_scheme_dragon
@@ -387,8 +386,9 @@ take_prisoner_egg = {
 					
 				}
 			}
+			is_human = yes
 		}
-        is_human = yes
+        
 		NOT = {
 			# Can't buy from yourself
 			scope:recipient = scope:actor
@@ -399,17 +399,24 @@ take_prisoner_egg = {
 			any_character_artifact = {
 				has_variable = dragon_egg
 			}
-			var:rightfully_demanded_egg = scope:actor
+			trigger_if = {
+				limit = {
+					has_variable = rightfully_demanded_egg
+				}
+				var:rightfully_demanded_egg = scope:actor
+			}
 		}
 	}
+
+
     auto_accept = yes
 
 
 	on_accept = {
+		
 		scope:target = {
 			set_owner = scope:actor
 		}
-		
 		# If it's a religous artifact...
         scope:actor = {
 			send_interface_toast = {
@@ -476,8 +483,10 @@ mde_grant_egg_permission = {
 			this = scope:recipient.top_liege
 		}
 		scope:recipient = {
-			is_human = yes
-			NOT = { var:granted_egg_access = scope:actor.primary_title }
+			NAND = {
+				has_variable = granted_egg_access
+				var:granted_egg_access = scope:actor.primary_title
+			}
 			trigger_if = {
 				limit = {
 					scope:actor = { has_realm_law = egg_close_family_law }
@@ -537,7 +546,7 @@ mde_grant_egg_permission = {
 
 mde_remove_egg_permission = {
 	icon = icon_scheme_dragon
-	category = interaction_category_friendly
+	category = interaction_category_hostile
 	desc = mde_remove_egg_permission_desc
 	common_interaction = yes
 	interface_priority = 91
@@ -574,16 +583,135 @@ mde_remove_egg_permission = {
 	}
 }
 
-debug_take_all_eggs = {
-	category = interaction_debug_main
+
+debug_take_egg = {
+	category = interaction_category_agot_debug
 	common_interaction = yes
 	interface_priority = 80
 	icon = icon_scheme_dragon
-	desc = cradle_egg_desc
+	desc = debug_take_egg_desc
+
+	target_type = artifact
+	target_filter = recipient_artifacts
+
+    can_be_picked_artifact = {
+		scope:target = {
+			has_variable = dragon_egg
+		}
+	}
+	
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			any_character_artifact = {
+				has_variable = dragon_egg
+			}
+		}
+		debug_only = yes
+	}
+
+	on_accept = {
+		scope:target = {
+			set_owner = scope:actor
+		}
+	}
+
+	auto_accept = yes
+}
+
+
+debug_hatch_egg = {
+	category = interaction_category_agot_debug
+	common_interaction = yes
+	interface_priority = 80
+	icon = icon_scheme_dragon
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:recipient = {
+						has_court_position = head_dragonkeeper_court_position
+					}
+				}
+				desc = debug_hatch_egg_own_pit_desc
+			}
+			triggered_desc = {
+				trigger = {
+					NOT = {
+						scope:recipient = {
+							any_relation = {
+								type = agot_dragon
+							}
+						}
+					}
+				}
+				desc = debug_hatch_egg_bond_desc
+			}
+			desc = debug_hatch_egg_own_desc
+		}
+	}
+
+	target_type = artifact
+	target_filter = recipient_artifacts
+
+    can_be_picked_artifact = {
+		scope:target = {
+			has_variable = dragon_egg
+		}
+	}
+	
+	is_shown = {
+		debug_only = yes
+	}
+
+	on_accept = {
+		if = {
+			limit = {
+				scope:target = {
+					has_variable = pitted_egg
+				}
+			}
+			scope:target = {
+				save_scope_as = egg
+				scope:recipient = {
+					save_scope_as = head_dragonkeeper
+				}
+				var:pitted_egg.holder = {
+					trigger_event = agot_dragon_pits.2005
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:recipient = {
+					NOT = {
+						any_relation = {
+							type = agot_dragon
+						}
+					}
+				}
+			}
+			agot_spawn_bonded_hatchling_from_egg_effect = { OWNER = scope:recipient EGG = scope:target }
+		}
+		else = {
+			agot_spawn_owned_hatchling_from_egg_effect = { OWNER = scope:recipient EGG = scope:target }
+		}
+	}
+
+	auto_accept = yes
+}
+
+debug_take_all_eggs = {
+	category = interaction_category_agot_debug
+	common_interaction = yes
+	interface_priority = 80
+	icon = icon_scheme_dragon
+	desc = debug_take_all_eggs_desc
 
 
 	
 	is_shown = {
+		scope:recipient = scope:actor
 		debug_only = yes
 	}
 
@@ -595,6 +723,34 @@ debug_take_all_eggs = {
 			remove_variable = pitted_egg
 			remove_variable = cradled_egg
 			set_owner = scope:actor
+		}
+	}
+
+	auto_accept = yes
+}
+
+debug_give_all_eggs = {
+	category = interaction_category_agot_debug
+	common_interaction = yes
+	interface_priority = 80
+	icon = icon_scheme_dragon
+	desc = cradle_egg_desc
+
+
+	
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		debug_only = yes
+	}
+
+	on_accept = {
+		every_artifact = {
+			limit = {
+				has_variable = dragon_egg
+			}
+			remove_variable = pitted_egg
+			remove_variable = cradled_egg
+			set_owner = scope:recipient
 		}
 	}
 

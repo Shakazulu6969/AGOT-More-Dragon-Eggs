@@ -1,50 +1,179 @@
-﻿agot_canon_children_setup_trigger = {
-	has_game_rule = agot_canon_children_enabled
+﻿agot_canon_children_enabled_trigger = {
+	OR = {
+		has_game_rule = agot_canon_children_enabled
+		has_game_rule = agot_canon_children_enabled_strict
+	}
 }
 
-agot_canon_children_force_pregnancy_spouse_trigger = {
+agot_canon_children_traits_enabled_trigger = {
 	OR = {
-		is_spouse_of = $SPOUSE$
-		betrothed = $SPOUSE$
-		$SPOUSE$ = {
-			is_concubine_of = prev
+		has_game_rule = agot_canon_children_traits
+		has_game_rule = agot_canon_children_traits_and_edu
+	}
+}
+
+agot_canon_children_start_pregnancy_basic_trigger = {
+	$MOTHER$ = { save_temporary_scope_as = mother }
+	$FATHER$ = { save_temporary_scope_as = father }
+
+	scope:mother = {
+		OR = {
+			is_spouse_of = scope:father
+			has_relation_lover = scope:father
+			is_concubine_of = scope:father # MDE Modified
 		}
 	}
-	
 }
 
-agot_canon_children_force_pregnancy_real_father_trigger = {
-	$REAL_FATHER$ = {
-		# TODO: Check for lover on strict mode
-		is_alive = yes
-		can_have_children = yes
-		trigger_if = {
-			limit = {
-				OR = {
-					is_ai = no
-					$MOTHER$ = { is_ai = no }
+agot_canon_children_start_pregnancy_strong_boys_trigger  = {
+	$MOTHER$ = { save_temporary_scope_as = mother }
+	$FATHER$ = { save_temporary_scope_as = father }
+
+	scope:mother = {
+		OR = {
+			is_spouse_of = scope:father
+			has_relation_lover = scope:father
+			AND = {
+				#is_ai = yes
+				primary_spouse ?= { has_character_flag = is_Velaryon_35 }
+				scope:father = {
+					is_ai = yes
+					agot_valid_to_have_canon_bastard_canon_unmarried_trigger = { PARTNER = scope:mother }
 				}
 			}
-			has_relation_lover = $MOTHER$
 		}
 	}
 }
 
-agot_canon_children_force_pregnancy_happy_accident_trigger = {
-	$MOTHER$ = { is_alive = yes }
+agot_valid_to_have_canon_bastard_canon_married_trigger = {
+	$PARTNER$ = { save_temporary_scope_as = partner }
+	trigger_if = {
+		limit = {
+			OR = {
+				is_spouse_of = scope:partner
+				has_relation_lover = scope:partner
+				betrothed ?= scope:partner
+			}
+		}
+		always = yes
+	}
+	trigger_else_if = {
+		limit = {
+			is_married = yes
+		}
+		NOT = {
+			any_spouse = {
+				has_relation_soulmate = prev
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			is_betrothed = yes
+		}
+		NOT = {
+			has_relation_soulmate = betrothed
+		}
+	}
+	trigger_else = {
+		always = yes
+	}
+}
+
+agot_valid_to_have_canon_bastard_canon_unmarried_trigger = {
+	$PARTNER$ = { save_temporary_scope_as = partner }
+	trigger_if = {
+		limit = {
+			OR = {
+				is_spouse_of = scope:partner
+				has_relation_lover = scope:partner
+				betrothed ?= scope:partner
+			}
+		}
+		always = yes
+	}
+	trigger_else_if = {
+		limit = {
+			OR = {
+				is_married = yes
+				is_betrothed = yes
+			}
+		}
+		always = no
+	}
+	trigger_else = {
+		always = yes
+	}
+}
+
+agot_canon_children_start_pregnancy_canon_bastard_trigger = {
+	$MOTHER$ = { save_temporary_scope_as = mother }
+	$FATHER$ = { save_temporary_scope_as = father }
+	save_temporary_scope_value_as = {
+		name = canon_parent_flag_status
+		value = flag:$CANON_PARENT_STATUS_FLAG$
+	}
 
 	# More strict conditions for players to avoid getting children with strangers (until custom events are added)
 	trigger_if = {
 		limit = {
 			OR = {
-				is_ai = no
-				$MOTHER$ = { is_ai = no }
+				scope:mother = { is_ai = no }
+				scope:father = { is_ai = no }
 			}
 		}
-		# TODO: Check for location/title on strict mode - eg Robert should be king to make bastards in King's Landing
-		OR = {
-			has_relation_lover = $MOTHER$
-			is_spouse_of = $MOTHER$
+		scope:mother = {
+			OR = {
+				is_spouse_of = scope:father
+				has_relation_lover = scope:father
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			scope:canon_parent_flag_status = flag:unmarried_father_unmarried_mother
+		}
+		scope:father = {
+			agot_valid_to_have_canon_bastard_canon_married_trigger = { PARTNER = scope:mother }
+		}
+		scope:mother = {
+			agot_valid_to_have_canon_bastard_canon_unmarried_trigger = { PARTNER = scope:father }
+		}
+	}
+	trigger_else = {
+		#Father Valid
+		trigger_if = {
+			limit = {
+				OR = {
+					scope:canon_parent_flag_status = flag:married_father_married_mother
+					scope:canon_parent_flag_status = flag:married_father_unmarried_mother
+				}
+			}
+			scope:father = {
+				agot_valid_to_have_canon_bastard_canon_married_trigger = { PARTNER = scope:mother }
+			}
+		}
+		trigger_else = {
+			scope:father = {
+				agot_valid_to_have_canon_bastard_canon_unmarried_trigger = { PARTNER = scope:mother }
+			}
+		}
+		#Mother Valid
+		trigger_if = {
+			limit = {
+				OR = {
+					scope:canon_parent_flag_status= flag:married_father_married_mother
+					scope:canon_parent_flag_status = flag:unmarried_father_married_mother
+				}
+			}
+			scope:mother = {
+				agot_valid_to_have_canon_bastard_canon_married_trigger = { PARTNER = scope:father }
+			}
+		}
+		trigger_else = {
+			scope:mother = {
+				agot_valid_to_have_canon_bastard_canon_unmarried_trigger = { PARTNER = scope:father }
+			}
 		}
 	}
 }
@@ -52,7 +181,7 @@ agot_canon_children_force_pregnancy_happy_accident_trigger = {
 agot_canon_children_birth_year_trigger = {
 	OR = {
 		AND = {
-			current_year >= $BIRTH_YEAR$_min
+			current_year >= $BIRTH_YEAR_MIN$
 			current_month >= 4
 		}
 		current_year >= $BIRTH_YEAR$
@@ -65,33 +194,60 @@ agot_canon_children_had_child_trigger = {
 		$MOTHER$ = {
 			any_child = {
 				even_if_dead = yes
-				has_inactive_trait = $TRAIT$
+				has_character_flag = is_$ID$
 			}
+		}
+		is_target_in_global_variable_list = {
+			name = agot_triggered_canon_children
+			target = flag:$ID$
 		}
 	}
 }
 
 agot_canon_children_should_block_pregnancy_trigger = {
-	# Block pregnancies if flags preventing pregnancy are set
-	has_character_flag = canon_children_prevent_pregnancy
-	NOT = {
-		has_character_flag = agot_is_pregnant
-	}
-
-	trigger_if = { # Allow players to make bastards with canon mothers
-		limit = {
-			exists = scope:real_father
-			scope:real_father = { is_ai = no }
-			NOT = {
-				scope:real_father = {
-					OR = {
-						is_spouse_of = root
-						betrothed = root
-					}
+	OR = {
+		# Block pregnancies if flags preventing pregnancy are set
+		AND = {
+			OR = {
+				has_character_flag = canon_children_prevent_pregnancy
+				any_in_list = {
+					variable = blocked_canon_fathers
+					this = scope:real_father
 				}
 			}
+			NOT = { has_character_flag = agot_is_pregnant }
+			trigger_if = { # Allow players to make bastards with canon mothers
+				limit = {
+					scope:real_father ?= {
+						is_ai = no
+						NOT = {
+							any_in_list = {
+								variable = canon_mothers
+								this = root
+							}
+						}
+					}
+				}
+				always = no
+			}
 		}
-		always = no
+
+		#Special Canon Cases
+		trigger_if = {
+			limit = {
+				has_character_flag = is_Targaryen_63
+				primary_spouse ?= { has_character_flag = is_Velaryon_35 }
+			}
+			primary_spouse = scope:real_father
+		}
+		trigger_if = {
+			limit = {
+				has_character_flag = is_Lannister_6
+				primary_spouse ?= { has_character_flag = is_Baratheon_2 }
+				NOT = { has_relation_lover = primary_spouse }
+			}
+			primary_spouse = scope:real_father
+		}
 	}
 }
 
@@ -249,22 +405,111 @@ agot_canon_children_can_add_personality_trigger = {
 	}
 }
 
+agot_canon_children_has_base_education_flag = {
+	OR = {
+		agot_canon_children_has_diplomacy_education_flag = yes
+		agot_canon_children_has_martial_education_flag = yes
+		agot_canon_children_has_stewardship_education_flag = yes
+		agot_canon_children_has_learning_education_flag = yes
+		agot_canon_children_has_intrigue_education_flag = yes
+	}
+}
+
+agot_canon_children_has_diplomacy_education_flag = {
+	OR = {
+		has_character_flag = agot_canon_children_education_education_diplomacy_1
+		has_character_flag = agot_canon_children_education_education_diplomacy_2
+		has_character_flag = agot_canon_children_education_education_diplomacy_3
+		has_character_flag = agot_canon_children_education_education_diplomacy_4
+		has_character_flag = agot_canon_children_education_education_diplomacy_5
+	}
+}
+
+agot_canon_children_has_martial_education_flag = {
+	OR = {
+		has_character_flag = agot_canon_children_education_education_martial_1
+		has_character_flag = agot_canon_children_education_education_martial_2
+		has_character_flag = agot_canon_children_education_education_martial_3
+		has_character_flag = agot_canon_children_education_education_martial_4
+		has_character_flag = agot_canon_children_education_education_martial_5
+	}
+}
+
+agot_canon_children_has_stewardship_education_flag = {
+	OR = {
+		has_character_flag = agot_canon_children_education_education_stewardship_1
+		has_character_flag = agot_canon_children_education_education_stewardship_2
+		has_character_flag = agot_canon_children_education_education_stewardship_3
+		has_character_flag = agot_canon_children_education_education_stewardship_4
+		has_character_flag = agot_canon_children_education_education_stewardship_5
+	}
+}
+
+agot_canon_children_has_learning_education_flag = {
+	OR = {
+		has_character_flag = agot_canon_children_education_education_learning_1
+		has_character_flag = agot_canon_children_education_education_learning_2
+		has_character_flag = agot_canon_children_education_education_learning_3
+		has_character_flag = agot_canon_children_education_education_learning_4
+		has_character_flag = agot_canon_children_education_education_learning_5
+	}
+}
+
+agot_canon_children_has_intrigue_education_flag = {
+	OR = {
+		has_character_flag = agot_canon_children_education_education_intrigue_1
+		has_character_flag = agot_canon_children_education_education_intrigue_2
+		has_character_flag = agot_canon_children_education_education_intrigue_3
+		has_character_flag = agot_canon_children_education_education_intrigue_4
+		has_character_flag = agot_canon_children_education_education_intrigue_5
+	}
+}
+
+agot_canon_children_has_prowess_education_flag = {
+	OR = {
+		has_character_flag = agot_canon_children_education_education_martial_prowess_1
+		has_character_flag = agot_canon_children_education_education_martial_prowess_2
+		has_character_flag = agot_canon_children_education_education_martial_prowess_3
+		has_character_flag = agot_canon_children_education_education_martial_prowess_4
+		has_character_flag = agot_canon_children_education_education_martial_prowess_5
+	}
+}
+
+agot_canon_children_has_republican_education_flag = {
+	OR = {
+		has_character_flag = agot_canon_children_education_education_republican_knowledge_1
+		has_character_flag = agot_canon_children_education_education_republican_knowledge_2
+		has_character_flag = agot_canon_children_education_education_republican_knowledge_3
+		has_character_flag = agot_canon_children_education_education_republican_knowledge_4
+		has_character_flag = agot_canon_children_education_education_republican_knowledge_5
+	}
+}
+
 agot_canon_children_child_pregnancy_trigger = {
 	save_temporary_scope_as = mother
+	NOT = { has_character_flag = agot_story_cycle_blocking_canon_children }
 	NOT = {
 		agot_canon_children_had_child_trigger = {
 			ID = $ID$
 			MOTHER = scope:mother
-			TRAIT = $TRAIT$
 		}
 	}
-	agot_canon_children_birth_year_trigger = { BIRTH_YEAR = $BIRTH_YEAR$ }
+	agot_canon_children_birth_year_trigger = {
+		BIRTH_YEAR = $BIRTH_YEAR$
+		BIRTH_YEAR_MIN = $BIRTH_YEAR_MIN$
+	}
+	is_adult = yes
 	is_alive = yes
 	is_pregnant = no
 	can_have_children = yes
+	is_imprisoned = no
 
 	scope:canon_father = {
+		is_adult = yes
 		can_have_children = yes
+		is_imprisoned = no
+		# No booty calls at the wall
+		NOT = { has_trait = nightswatch }
 	}
 }
 

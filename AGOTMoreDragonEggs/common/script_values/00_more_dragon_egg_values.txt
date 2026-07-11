@@ -55,7 +55,7 @@ ride_dragon_val = {
 	}
     else_if = {
 		limit = {
-			has_game_rule = ride_dragon_decision_cooldown_five_years
+			has_game_rule = ride_dragon_decision_cooldown_five_years_hash_avoid
 		}
 		add = 730
 	}
@@ -187,24 +187,8 @@ more_eggs_val = {
 	else = { }
 }
 
-find_dragon_egg_game_rule_val = {
-	value = 0 
-	
-	if = {
-		if = {
-			limit = {
-				has_game_rule = normal_unlikely_spawn
-			}
-			add = 299
-		}
-		else_if = {
-			limit = {
-				has_game_rule = very_likely_spawn
-			}
-			add = 4
-		}
-	}
-}
+
+
 
 the_cannibal_age_value = {
 	value = current_year

@@ -1,0 +1,80 @@
+﻿on_death = {
+    on_actions = {
+        eggs_no_dissapear
+        keep_display_variables
+    }
+}
+
+eggs_no_dissapear = {
+    effect = {
+        if = {
+            limit = {
+                any_artifact = {
+                    has_variable = dragon_egg
+                    has_variable = dragon_embryo
+                }
+                NOT = { exists = primary_heir }
+            }
+            every_character_artifact = {
+                limit = {
+                    has_variable = dragon_egg
+                    has_variable = dragon_embryo
+                }
+                set_owner = prev.liege
+            }
+        }
+    }
+}
+
+keep_display_variables = {
+    effect = {
+        if = {
+            limit = {
+                has_variable = show_dragon_portrait
+            }
+            primary_heir = {
+                set_variable = show_dragon_portrait
+            }
+        }
+        if = {
+            limit = {
+                has_variable = mde_dragon_button_toggle_on
+            }
+            primary_heir = {
+                set_variable = mde_dragon_button_toggle_on
+            }
+        }
+        if = {
+            limit = {
+                has_variable = mde_dragonpit_button_toggle_on
+            }
+            primary_heir = {
+                set_variable = mde_dragonpit_button_toggle_on
+            }
+        }
+        if = {
+            limit = {
+                has_variable = mde_egg_button_toggle_on
+            }
+            primary_heir = {
+                set_variable = mde_egg_button_toggle_on
+            }
+        }
+        if = {
+            limit = {
+                has_variable = mde_kingsguard_button_toggle_on
+            }
+            primary_heir = {
+                set_variable = mde_kingsguard_button_toggle_on
+            }
+        }
+        if = {
+            limit = {
+                has_variable = mde_valyrian_steel_button_toggle_on
+            }
+            primary_heir = {
+                set_variable = mde_valyrian_steel_button_toggle_on
+            }
+        }
+    }
+}

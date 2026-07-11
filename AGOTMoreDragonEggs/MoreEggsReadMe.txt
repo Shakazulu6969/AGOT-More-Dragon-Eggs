@@ -1,2 +1,3 @@
-# This is version 37
-# Agot Version "0.4.7.1"
+# This is version 55.2
+# CK3 Version 1.19.0.6
+# Agot Version "0.4.37"

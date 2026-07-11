@@ -34,11 +34,12 @@ agot_spawn_owned_hatchling_from_egg_effect = {
 	if = {
 		limit = {
 			agot_canon_dragons_enabled = yes
+			# MDE Modified
 			scope:egg = {
 				has_variable = dragon_embryo
 			}
 		}
-		dp_spawn_canon_dragon_from_egg_effect = { EGG = scope:egg }
+		mde_spawn_canon_dragon_from_egg_effect = { EGG = scope:egg }
 	}
 	else_if = {
 		limit = {

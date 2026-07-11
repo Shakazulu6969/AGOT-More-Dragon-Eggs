@@ -8,9 +8,16 @@ use_dragon_pit_mover = {
 	use_dragon_pit_mover_no = {}
 }
 
+show_dragon_portrait_on_start = {
+	categories = { mde mde_major }
+	default = show_dragon_portrait_on_start_yes
+	show_dragon_portrait_on_start_yes = {}
+	show_dragon_portrait_on_start_no = {}
+}
+
 realm_affairs_extended = {
 	categories = { mde mde_major }
-	default = realm_affairs_extended_decisions_and_buttons
+	default = realm_affairs_extended_buttons
 	realm_affairs_extended_off = {}
 	realm_affairs_extended_buttons = {}
 	realm_affairs_extended_decisions = {}
@@ -28,7 +35,6 @@ can_hatch_multiple_dragons = {
 	can_hatch_multiple_dragons_yes_95_percent = {}
 	can_hatch_multiple_dragons_yes_all = {}
 }
-
 
 dragon_hatching_success_chance = {
 	categories = { mde hatching }
@@ -116,7 +122,8 @@ spawn_vassarion_egg = {
 
 spawn_hightower_egg = {
 	categories = { mde egg dragonlore }
-	default = spawn_hightower_egg_enabled
+	default = spawn_hightower_egg_secret
+	spawn_hightower_egg_secret = {}
 	spawn_hightower_egg_enabled = {}
 	spawn_hightower_egg_disabled = {}
 }
@@ -140,6 +147,13 @@ can_ai_get_dragonstone_eggs = {
 	default = ai_can_not_get_dragonstone_eggs
 	ai_can_get_dragonstone_eggs = {}
 	ai_can_not_get_dragonstone_eggs = {}
+}
+
+spawn_starting_eggs = {
+	categories = { mde egg }
+	default = spawn_starting_eggs_enabled
+	spawn_starting_eggs_enabled = {}
+	spawn_starting_eggs_disabled = {}
 }
 
 can_cradle_eggs_fail = {
@@ -167,8 +181,18 @@ cradle_egg_hatch_likelihood = {
 	cradle_egg_hatch_likelihood_common = {}
 }
 
+canon_dragon_egg_hatch_likelihood = {
+	categories = { mde egg }
+	default = canon_dragon_egg_hatch_likelihood_default
+	canon_dragon_egg_hatch_likelihood_less_likely = {}
+	canon_dragon_egg_hatch_likelihood_default = {}
+	canon_dragon_egg_hatch_likelihood_more_likely = {}
+	canon_dragon_egg_hatch_likelihood_common = {}
+	canon_dragon_egg_hatch_likelihood_guaranteed = {}
+}
+
 dragon_egg_clutch_size = {
-	categories = { mde egg dragon }
+	categories = { mde egg agot_dragons }
 	default = dragon_egg_clutch_size_default
 	dragon_egg_clutch_size_default = {}
 	dragon_egg_clutch_size_plus_one = {}
@@ -177,7 +201,7 @@ dragon_egg_clutch_size = {
 }
 
 dragon_egg_clutch_frequency = {
-	categories = { mde egg dragon }
+	categories = { mde egg agot_dragons }
 	default = dragon_egg_clutch_frequency_default
 	dragon_egg_clutch_frequency_less_likely = {}
 	dragon_egg_clutch_frequency_default = {}
@@ -186,7 +210,7 @@ dragon_egg_clutch_frequency = {
 }
 
 dragon_egg_clutch_frequency_ai = {
-	categories = { mde egg dragon ai }
+	categories = { mde egg agot_dragons ai }
 	default = dragon_egg_clutch_frequency_default_ai
 	dragon_egg_clutch_frequency_less_likely_ai = {}
 	dragon_egg_clutch_frequency_default_ai = {}
@@ -194,8 +218,23 @@ dragon_egg_clutch_frequency_ai = {
 	dragon_egg_clutch_frequency_common_ai = {}
 }
 
+canon_dragon_egg_clutch_spawns = {
+	categories = { mde egg agot_dragons }
+	default = canon_dragon_egg_clutch_spawns_all
+	canon_dragon_egg_clutch_spawns_no = {}
+	canon_dragon_egg_clutch_spawns_canon_only = {}
+	canon_dragon_egg_clutch_spawns_all = {}
+}
+
+canon_dragon_egg_clutch_blocker = {
+	categories = { mde egg agot_dragons }
+	default = canon_dragon_egg_clutch_blocker_yes
+	canon_dragon_egg_clutch_blocker_yes = {}
+	canon_dragon_egg_clutch_blocker_no = {}
+}
+
 dragon_gene_frequency = {
-	categories = { mde dragon }
+	categories = { mde agot_dragons }
 	default = dragon_gene_frequency_default
 	dragon_gene_frequency_less_likely = {}
 	dragon_gene_frequency_default = {}
@@ -204,7 +243,7 @@ dragon_gene_frequency = {
 }
 
 dragon_gene_frequency_naughty_or_nice = {
-	categories = { mde dragon }
+	categories = { mde agot_dragons }
 	default = dragon_gene_frequency_naughty_or_nice_both
 	dragon_gene_frequency_naughty_or_nice_positive = {}
 	dragon_gene_frequency_naughty_or_nice_both = {}
@@ -212,7 +251,7 @@ dragon_gene_frequency_naughty_or_nice = {
 }
 
 cannibal_instinct_odds = {
-	categories = { mde dragon }
+	categories = { mde agot_dragons }
 	default = cannibal_instinct_odds_default
 	cannibal_instinct_odds_never = {}
 	cannibal_instinct_odds_rare = {}
@@ -223,7 +262,7 @@ cannibal_instinct_odds = {
 }
 
 ride_dragon_decision_cooldown = {
-	categories = { mde dragon }
+	categories = { mde agot_dragons }
 	default = ride_dragon_decision_cooldown_default
 	ride_dragon_decision_cooldown_three_months = {}
 	ride_dragon_decision_cooldown_six_months = {}
@@ -232,11 +271,11 @@ ride_dragon_decision_cooldown = {
 	ride_dragon_decision_cooldown_two_years = {}
 	ride_dragon_decision_cooldown_default = {}
 	ride_dragon_decision_cooldown_four_years = {}
-	ride_dragon_decision_cooldown_five_years = {}
+	ride_dragon_decision_cooldown_five_years_hash_avoid = {}
 }
 
 capture_dragon_time_limit = {
-	categories = { mde dragon }
+	categories = { mde agot_dragons }
 	default = capture_dragon_time_limit_default
 	capture_dragon_time_limit_none = {}
 	capture_dragon_time_limit_90_days = {}
@@ -281,22 +320,6 @@ will_maelys_sacrifice = {
 	maelys_wont = {}
 }
 
-will_ebon_prince_form_sapphire_islands = {
-	categories = { mde scenario_modification hatching }
-	default = ebon_will
-	ebon_will = {}
-	ebon_wont = {}
-}
-
-jon_snow_appearance = {
-	categories = { mde scenario_modification hatching }
-	default = js_canon_appearance
-	js_canon_appearance = {}
-	js_purple_eyes = {}
-	js_purple_eyes_silver_hair = {}
-	js_random_appearance = {}
-}
-
 targaryen_exile_success_chance = {
 	categories = { mde scenario_modification hatching }
 	default = targaryen_exile_normal
@@ -338,7 +361,7 @@ can_landless_steal = {
 
 enable_delete_dud_eggs_decision = {
 	categories = { mde mde_misc }
-	default = enable_delete_dud_eggs_decision_yes
+	default = enable_delete_dud_eggs_decision_no
 	enable_delete_dud_eggs_decision_yes = {}
 	enable_delete_dud_eggs_decision_no = {}
 }

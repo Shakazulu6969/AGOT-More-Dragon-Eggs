@@ -30,16 +30,21 @@ global_events_settings.0001 = {
 		name = global_events_settings.0001.dragon_categories
 		trigger_event = global_events_settings.1000
 	}
-	option = { # Requires Friends and Foes
-		trigger = {
-			has_dlc_feature = friends_and_foes
-		}
-		name = global_events_settings.0001.house_feuds
-		trigger_event = agot_house_maintenance.1000
-	}
+	#AGOT Disabled AUH TODO
+	# option = { # Requires Friends and Foes
+	# 	trigger = {
+	# 		has_dlc_feature = friends_and_foes
+	# 	}
+	# 	name = global_events_settings.0001.house_feuds
+	# 	trigger_event = agot_house_maintenance.1000
+	# }
 	option = {
 		name = global_events_settings.0001.dragon_trees
 		trigger_event = agot_dragon_tree.0001
+	}
+	option = { # MDE Modified
+		name = global_events_settings.0001.dragonblood
+		trigger_event = agot_dragon_maintenance.0808
 	}
 	option = {
 		name = global_events_settings.dismiss
@@ -158,7 +163,7 @@ global_events_settings.1000 = {
 				has_variable = dragon_egg
 			}
 		}
-		trigger_event = agot_dragon_maintenance.0804
+		trigger_event = agot_dragon_maintenance.0804 # MDE Modified
 	}
 	# Show me the Dragons
 	option = {
@@ -174,7 +179,7 @@ global_events_settings.1000 = {
 		}
 		trigger_event = agot_dragon_maintenance.0800
 	}
-	option = {
+	option = { # MDE Modified
 		name = agot_dragon_maintenance.0800.dragonpits
 		trigger = {
 			mde_live_dragonpits = yes

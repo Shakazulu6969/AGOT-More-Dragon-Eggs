@@ -1451,10 +1451,10 @@ agot_travel_events.0008 = {
 			template = agot_hedgeknight_character
 			prowess = { 6 12 }
 			random_culture = {
-				culture:riverlander = { }
+				culture:riverman_main = { }
 				culture:crownlander = { }
-				culture:stormlander = { }
-				culture:valeman = { }
+				culture:stormlander_main = { }
+				culture:valeman_main = { }
 			}
 			save_scope_as = evil_bandit
 		}
@@ -1557,7 +1557,7 @@ agot_travel_events.0008 = {
 		random_list = {
 			66 = { #Successful escape
 				send_interface_toast = {
-				title = agot_travel_events.0008.c.escape
+					title = agot_travel_events.0008.c.escape
 					left_icon = root
 					add_prestige = medium_prestige_loss
 				}
@@ -2167,7 +2167,7 @@ agot_travel_events.1004 = {
 
 	option = {
 		name = agot_travel_events.1004.a
-		if = { 
+		if = { # MDE Modified
 			limit = {
 				has_game_rule = absolute_spawn
 				NOT = { has_global_variable = winterfell_dragon_egg_found }
@@ -2202,8 +2202,13 @@ agot_travel_events.1004 = {
 						trigger_event = agot_travel_events.1005
 					}
 					1 = {
+						trigger = { game_start_date > 8129.6.1 }
 						modifier = {
-							dynasty = dynasty:dynn_Targaryen
+							OR = {
+								dynasty = dynasty:dynn_Targaryen
+								dynasty = dynasty:dynn_Velaryon
+								dynasty = dynasty:dynn_Strong
+							}
 							add = 9
 						}
 						modifier = {
@@ -2228,7 +2233,7 @@ agot_travel_events.1004 = {
 
 	option = {
 		name = agot_travel_events.1004.b
-		if = { 
+		if = { # MDE Modified
 			limit = {
 				has_game_rule = absolute_spawn
 				NOT = { has_global_variable = winterfell_dragon_egg_found }
@@ -2263,8 +2268,13 @@ agot_travel_events.1004 = {
 						trigger_event = agot_travel_events.1005
 					}
 					1 = {
+						trigger = { game_start_date > 8129.6.1 }
 						modifier = {
-							dynasty = dynasty:dynn_Targaryen
+							OR = {
+								dynasty = dynasty:dynn_Targaryen
+								dynasty = dynasty:dynn_Velaryon
+								dynasty = dynasty:dynn_Strong
+							}
 							add = 9
 						}
 						modifier = {
@@ -2388,7 +2398,7 @@ agot_travel_events.1007 = {
 
 	right_portrait = {
 		character = root
-		animation = agot_egg_icefire
+		animation = agot_egg_icefire # MDE Modified
 	}
 
 	immediate = {
@@ -2892,13 +2902,6 @@ agot_travel_events.2000 = { #Dragon Ambush
 					has_trait = dragon_aggressive
 					has_trait = dragon_voracious
 				}
-			}
-		}
-		modifier = {
-			factor = 0
-			is_ai = yes
-			any_held_title = {
-				tier = tier_empire
 			}
 		}
 	}
@@ -3750,8 +3753,8 @@ agot_travel_events.3010 = { #string of duels, relevant files: common\scripted_ef
 		random_in_list = {
 			limit = {
 				NOR = {
-				this = scope:first_duelist
-				this = scope:second_duelist
+					this = scope:first_duelist
+					this = scope:second_duelist
 				}
 			}
 			list = tryouts_contestants
@@ -4194,9 +4197,9 @@ agot_travel_events.4000 = {
 	immediate = {
 		current_travel_plan = {
 			random_entourage_character = {
-					limit = {
-						is_adult = yes
-					}
+				limit = {
+					is_adult = yes
+				}
 				save_scope_as = other_traveller
 			}
 		}

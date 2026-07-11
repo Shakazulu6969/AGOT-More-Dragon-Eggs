@@ -4,15 +4,15 @@ scripted_trigger neighboring_free_city_ruler_trigger = {
 	is_available_adult = yes
 	NOR = {
 		any_ally = {
-			this = title:e_the_iron_throne.holder
+			this = title:h_the_iron_throne.holder
 		}
 		any_relation = {
 			type = friend
-			this = title:e_the_iron_throne.holder
+			this = title:h_the_iron_throne.holder
 		}
 		any_relation = {
 			type = lover
-			this = title:e_the_iron_throne.holder
+			this = title:h_the_iron_throne.holder
 		}
 		has_really_bad_opinion_of_root_trigger = yes
 	}
@@ -29,15 +29,15 @@ scripted_trigger westeros_secret_ally_trigger = {
 	is_available_adult = yes
 	NOR = {
 		any_ally = {
-			this = title:e_the_iron_throne.holder
+			this = title:h_the_iron_throne.holder
 		}
 		any_relation = {
 			type = friend
-			this = title:e_the_iron_throne.holder
+			this = title:h_the_iron_throne.holder
 		}
 		any_relation = {
 			type = lover
-			this = title:e_the_iron_throne.holder
+			this = title:h_the_iron_throne.holder
 		}
 		has_really_bad_opinion_of_root_trigger = yes
 	}
@@ -71,7 +71,6 @@ scripted_trigger targaryen_loyalist_trigger = {
 		house = dynasty:dynn_Crabb.dynasty_founder.house
 		house = dynasty:dynn_Celtigar.dynasty_founder.house
 		house = dynasty:dynn_Velaryon.dynasty_founder.house
-		house = dynasty:dynn_Scales.dynasty_founder.house
 		house = dynasty:dynn_Massey.dynasty_founder.house
 		house = dynasty:dynn_Mooton.dynasty_founder.house
 		house = dynasty:dynn_Butterwell.dynasty_founder.house
@@ -85,44 +84,7 @@ scripted_trigger targaryen_loyalist_trigger = {
 
 scripted_trigger westeros_likely_to_be_friendly_to_targaryen_exiles_trigger = {
 	has_really_bad_opinion_of_character_trigger = {
-		CHARACTER = title:e_the_iron_throne.holder
-	}
-}
-
-scripted_effect legitimist_support_add_effect = {
-	add_gold = { value = agot_targ_legit_gold_value }
-	spawn_army = {
-		men_at_arms = {
-			type = accolade_maa_vanguards
-			stacks = {
-				value = 2
-				multiply = var:legitimist_support
-			}
-		}
-		men_at_arms = {
-			type = accolade_maa_archers
-			stacks = {
-				value = 2
-				multiply = var:legitimist_support
-			}
-		}
-		men_at_arms = {
-			type = accolade_maa_lancers
-			stacks = {
-				value = var:legitimist_support
-				min = 1
-			}
-		}
-		inheritable = yes
-		uses_supply = no
-		location = root.location
-		name = ep3_legitimist_army
-	}
-	scope:petitioned_ruler = {
-		add_hook = {
-			target = root
-			type = favor_hook
-		}
+		CHARACTER = title:h_the_iron_throne.holder
 	}
 }
 
@@ -132,7 +94,10 @@ scripted_effect targ_destined_dragon_creation_effect = {
 			has_trait = dragon
 			age < 1
 		}
-		agot_clear_dragon_genetic_traits_effect = yes
+		if = {
+			limit = { agot_is_canon_dragon = no }
+			agot_clear_dragon_genetic_traits_effect = yes
+		}
 		add_trait = dragon_destined
 		add_to_global_variable_list = {
 			name = targaryen_exiles_destined_dragons
@@ -175,7 +140,7 @@ agot_targaryen_exile_invasion.0001 = {
 	}
 
 	immediate = {
-		title:e_the_iron_throne = {
+		title:h_the_iron_throne = {
 			save_scope_as = claimed_title
 		}
 		title:b_the_red_keep = { save_scope_as = capital_barony }
@@ -541,7 +506,40 @@ agot_targaryen_exile_invasion.0003 = {
 			custom_tooltip = ep3_laamps.8105.a.success
 		}
 		#debug_log = "Exiles Gold: [THIS.Char.GetGold|0]"
-		legitimist_support_add_effect = yes
+		add_gold = { value = agot_targ_legit_gold_value }
+		spawn_army = {
+			men_at_arms = {
+				type = accolade_maa_vanguards
+				stacks = {
+					value = 2
+					multiply = var:legitimist_support
+				}
+			}
+			men_at_arms = {
+				type = accolade_maa_archers
+				stacks = {
+					value = 2
+					multiply = var:legitimist_support
+				}
+			}
+			men_at_arms = {
+				type = accolade_maa_lancers
+				stacks = {
+					value = var:legitimist_support
+					min = 1
+				}
+			}
+			inheritable = yes
+			uses_supply = no
+			location = root.location
+			name = ep3_legitimist_army
+		}
+		scope:petitioned_ruler = {
+			add_hook = {
+				target = root
+				type = favor_hook
+			}
+		}
 
 		add_to_variable_list = { #used to handle root death
 			name = legitimist_supporters
@@ -848,7 +846,7 @@ agot_targaryen_exile_invasion.0300 = {
 				}
 			}
 		}
-		else_if = {
+		else_if = { # MDE Modified
 			limit = {
 				any_artifact = {
 					has_variable = dragon_egg
@@ -892,7 +890,7 @@ agot_targaryen_exile_invasion.0300 = {
 			}
 		}
 		else = {
-			set_global_variable = no_dany_eggs
+			set_global_variable = no_dany_eggs # MDE Modified
 			create_character = {
 				location = title:b_mummer_lane.title_province
 				faith = title:b_mummer_lane.faith
@@ -1120,11 +1118,9 @@ agot_targaryen_exile_invasion.0305 = {
 scripted_trigger right_personality_right_vibes_trigger = {
 	OR = {
 		ai_has_cautious_personality = yes
-		OR = {
-			has_trait = diplomat
-			has_trait = craven
-			has_trait = trusting
-		}
+		has_trait = diplomat
+		has_trait = craven
+		has_trait = trusting
 	}
 	NOR = {
 		has_trait = stubborn
@@ -1347,11 +1343,11 @@ agot_targaryen_exile_invasion.0400 = {
 		animation = rage
 	}
 	trigger = {
-		exists = title:e_the_iron_throne.holder
+		exists = title:h_the_iron_throne.holder
 		is_imprisoned = no
 		is_at_war = no
 		NOR = {
-			liege = title:e_the_iron_throne.holder
+			liege = title:h_the_iron_throne.holder
 			root = {
 				OR = {
 					is_allied_to = prev
@@ -1364,7 +1360,7 @@ agot_targaryen_exile_invasion.0400 = {
 		}
 	}
 	immediate = {
-		title:e_the_iron_throne.holder = {
+		title:h_the_iron_throne.holder = {
 			save_scope_as = iron_throne_holder
 		}
 		hidden_effect = {
@@ -1437,9 +1433,10 @@ agot_targaryen_exile_invasion.0400 = {
 		start_war = {
 			casus_belli = agot_targaryen_exile_invasion_war_cb
 			claimant = root
-			target = title:e_the_iron_throne.holder
-			target_title = title:e_the_iron_throne
-			target_title = title:k_the_crownlands
+			target = title:h_the_iron_throne.holder
+			target_title = title:h_the_iron_throne
+			target_title = title:e_the_crownlands
+			target_title = title:k_the_blackwater
 			target_title = title:d_kings_landing
 			target_title = title:c_kings_landing
 			target_title = title:k_dragonstone
@@ -1470,7 +1467,7 @@ agot_targaryen_exile_invasion.0400 = {
 	option = {
 		name = agot_targaryen_exile_invasion.0400.c # Send a message to Faegon
 		trigger = {
-			title:e_the_iron_throne.holder = {
+			title:h_the_iron_throne.holder = {
 				has_variable = is_faegon
 			}
 		}
@@ -1549,7 +1546,7 @@ agot_targaryen_exile_invasion.0401 = {
 		if = {
 			limit = {
 				scope:defender = {
-					is_character_baratheon_2 = yes
+					has_character_flag = is_Baratheon_2
 				}
 			}
 			trigger_event = agot_targaryen_exile_invasion.0402
@@ -1687,13 +1684,14 @@ agot_targaryen_exile_invasion.0500 = {
 			}
 			every_character_war = {
 				limit = {
-					primary_defender = title:e_the_iron_throne.holder
+					primary_defender = title:h_the_iron_throne.holder
 				}
 				add_attacker = root
 			}
 		}
 		add_realm_law = camp_purpose_wanderers
 		primary_title = {
+			save_title_name_change_data = { TRANSFER_VAR = yes }
 			set_title_name = d_laamp_targaryen_host_generic
 		}
 		if = {
@@ -1765,7 +1763,7 @@ agot_targaryen_exile_invasion.0410 = {
 	option = {
 		name = agot_targaryen_exile_invasion.0410.b # The Throne, but you can marry me
 		trigger = {
-			title:e_the_iron_throne.holder ?= {
+			title:h_the_iron_throne.holder ?= {
 				AND = {
 					sex_opposite_of = root
 					is_married = no
@@ -2053,9 +2051,10 @@ agot_targaryen_exile_invasion.0412 = {
 		start_war = {
 			casus_belli = agot_targaryen_exile_invasion_war_cb
 			claimant = root
-			target = title:e_the_iron_throne.holder
-			target_title = title:e_the_iron_throne
-			target_title = title:k_the_crownlands
+			target = title:h_the_iron_throne.holder
+			target_title = title:h_the_iron_throne
+			target_title = title:e_the_crownlands
+			target_title = title:k_the_blackwater
 			target_title = title:d_kings_landing
 			target_title = title:c_kings_landing
 			target_title = title:k_dragonstone
@@ -2111,9 +2110,10 @@ agot_targaryen_exile_invasion.0413 = {
 		start_war = {
 			casus_belli = agot_targaryen_exile_invasion_war_cb
 			claimant = root
-			target = title:e_the_iron_throne.holder
-			target_title = title:e_the_iron_throne
-			target_title = title:k_the_crownlands
+			target = title:h_the_iron_throne.holder
+			target_title = title:h_the_iron_throne
+			target_title = title:e_the_crownlands
+			target_title = title:k_the_blackwater
 			target_title = title:d_kings_landing
 			target_title = title:c_kings_landing
 			target_title = title:k_dragonstone
@@ -2154,6 +2154,7 @@ agot_targaryen_exile_invasion.0501 = {
 		name = agot_targaryen_exile_invasion.0501.b
 		add_realm_law = camp_purpose_wanderers
 		primary_title = {
+			save_title_name_change_data = { TRANSFER_VAR = yes }
 			set_title_name = d_laamp_targaryen_host_generic
 		}
 	}
@@ -2412,7 +2413,7 @@ agot_targaryen_exile_invasion.0601 = {
 
 scripted_effect dragon_hatching_chance_effect = {
 	hidden_effect = {
-		if = {
+		if = { # MDE Modified
 			limit = {
 				has_game_rule = targaryen_exile_guaranteed
 			}
@@ -2480,7 +2481,7 @@ scripted_effect dragon_hatching_chance_effect = {
 						scope:sacrifice ?= {
 							any_ancestor = { # kingsblood
 								even_if_dead = yes
-								highest_held_title_tier = tier_empire
+								highest_held_title_tier = tier_hegemony
 							}
 						}
 						add = 5
@@ -2732,7 +2733,6 @@ scripted_effect return_canon_dragons_to_court = {
 	hidden_effect = {
 		scope:dragon = {
 			# The agot_set_as_owned_dragon effect throws errors here
-			remove_trait = dragon_physique_good_3
 			add_character_flag = owned_dragon
 			set_employer = root
 			return_to_court = yes
@@ -2911,13 +2911,13 @@ agot_targaryen_exile_invasion.0604 = {
 			}
 			if = {
 				limit = {
-					has_global_variable = no_dany_eggs
+					has_global_variable = no_dany_eggs # MDE Modified
 					agot_canon_dragons_enabled = yes
 					OR = {
 						scope:heir_blood_donor ?= {
-							is_character_targaryen_9 = yes
+							has_character_flag = is_Targaryen_9
 						}
-						is_character_targaryen_9 = yes
+						has_character_flag = is_Targaryen_9
 					}
 				}
 				agot_spawn_drogon_effect = yes
@@ -2953,7 +2953,7 @@ agot_targaryen_exile_invasion.0604 = {
 				}
 				else_if = {
 					limit = {
-						is_character_targaryen_9 = yes
+						has_character_flag = is_Targaryen_9
 						NOT = {
 							has_character_flag = hatched_canon_dragon
 						}
@@ -2981,24 +2981,18 @@ agot_targaryen_exile_invasion.0604 = {
 				if = {
 					limit = {
 						NOT = { exists = scope:dragon_1 }
-						this != scope:dragon_2
-						this != scope:dragon_3
 					}
 					save_scope_as = dragon_1
 				}
 				else_if = {
 					limit = {
 						NOT = { exists = scope:dragon_2 }
-						this != scope:dragon_1
-						this != scope:dragon_3
 					}
 					save_scope_as = dragon_2
 				}
 				else_if = {
 					limit = {
 						NOT = { exists = scope:dragon_3 }
-						this != scope:dragon_1
-						this != scope:dragon_2
 					}
 					save_scope_as = dragon_3
 				}
@@ -3067,13 +3061,13 @@ agot_targaryen_exile_invasion.0604 = {
 				limit = {
 					this != root
 					AND = {
-						exists = title:e_the_iron_throne.holder
-						this != title:e_the_iron_throne.holder
+						exists = title:h_the_iron_throne.holder
+						this != title:h_the_iron_throne.holder
 					}
 				}
 				trigger_event = agot_targaryen_exile_invasion.0305
 			}
-			title:e_the_iron_throne.holder ?= {
+			title:h_the_iron_throne.holder ?= {
 				trigger_event = agot_targaryen_exile_invasion.0306
 			}
 		}
@@ -3098,7 +3092,7 @@ agot_targaryen_exile_invasion.0604 = {
 		}
 		if = {
 			limit = {
-				var:status_602 ?= flag:special_option_enabled
+				var:hatching_ceremony ?= flag:special_option_enabled
 			}
 			# Build Special Traits
 			if = {
@@ -3109,6 +3103,7 @@ agot_targaryen_exile_invasion.0604 = {
 					limit = {
 						has_trait = dragon
 						age < 1
+						agot_is_canon_dragon = no
 					}
 					add_trait = dragon_physique_good_3
 					add_trait = dragon_fertile
@@ -3128,6 +3123,7 @@ agot_targaryen_exile_invasion.0604 = {
 								limit = {
 									has_trait = dragon
 									age < 1
+									agot_is_canon_dragon = no
 								}
 								random_list = {
 									1 = {
@@ -3183,6 +3179,7 @@ agot_targaryen_exile_invasion.0604 = {
 					limit = {
 						has_trait = dragon
 						age < 1
+						agot_is_canon_dragon = no
 					}
 					hidden_effect = { agot_give_random_physical_traits = yes }
 				}
@@ -3201,16 +3198,16 @@ agot_targaryen_exile_invasion.0604 = {
 					limit = {
 						scope:heir_blood_donor = { is_male = yes }
 					}
-					scope:heir_blood_donor = { give_nickname = nick_the_father_of_dragons }
+					scope:heir_blood_donor = { give_nickname = nick_agot_the_father_of_dragons }
 				}
 				else = {
-					scope:heir_blood_donor = { give_nickname = nick_the_mother_of_dragons }
+					scope:heir_blood_donor = { give_nickname = nick_agot_the_mother_of_dragons }
 				}
 				if = {
 					limit = {
 						agot_canon_dragons_enabled = yes
 						scope:heir_blood_donor = {
-							is_character_targaryen_9 = yes
+							has_character_flag = is_Targaryen_9
 						}
 						any_courtier = {
 							has_trait = dragon
@@ -3328,10 +3325,10 @@ agot_targaryen_exile_invasion.0605 = {
 				limit = {
 					is_male = yes
 				}
-				give_nickname = nick_the_father_of_dragons
+				give_nickname = nick_agot_the_father_of_dragons
 			}
 			else = {
-				give_nickname = nick_the_mother_of_dragons
+				give_nickname = nick_agot_the_mother_of_dragons
 			}
 		}
 		trigger_event = agot_targaryen_exile_invasion.0606
@@ -3364,7 +3361,7 @@ agot_targaryen_exile_invasion.0606 = {
 			}
 			if = {
 				limit = {
-					is_character_targaryen_9 = yes
+					has_character_flag = is_Targaryen_9
 					agot_canon_dragons_enabled = yes
 					any_courtier = {
 						has_trait = dragon
@@ -3659,12 +3656,12 @@ agot_targaryen_exile_invasion.0805 = {
 		animation = idle
 	}
 	right_portrait = {
-		character = title:e_the_iron_throne.holder
+		character = title:h_the_iron_throne.holder
 		animation = rage
 	}
 	immediate = {
 		agot_invasions_restore_or_grant_it_claims = yes
-		title:e_the_iron_throne.holder = {
+		title:h_the_iron_throne.holder = {
 			if = {
 				limit = {
 					is_at_war = yes
@@ -3708,11 +3705,11 @@ agot_targaryen_exile_invasion.0805 = {
 		}
 		if = {
 			limit = {
-				is_at_war_with = title:e_the_iron_throne.holder
+				is_at_war_with = title:h_the_iron_throne.holder
 			}
 			every_character_war = {
 				limit = {
-					primary_defender = title:e_the_iron_throne.holder
+					primary_defender = title:h_the_iron_throne.holder
 				}
 				end_war = invalidated
 			}
@@ -3748,7 +3745,7 @@ agot_targaryen_exile_invasion.0810 = {
 	}
 }
 
-agot_targaryen_exile_invasion.9999 = {
+agot_targaryen_exile_invasion.9999 = { # MDE Modified
 	type = character_event
 	title = agot_targaryen_exile_invasion.9999.t
 	desc = agot_targaryen_exile_invasion.9999.desc

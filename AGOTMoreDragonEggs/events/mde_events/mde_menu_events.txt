@@ -1,0 +1,359 @@
+﻿namespace = mde_menu_events
+
+mde_menu_events.0001 = {
+    #type = character_event
+	theme = dragon
+    title = mde_menu_events.0001.t
+    desc = mde_menu_events.0001.desc
+	
+    window = event_window_manage_buttons
+
+    widget = {
+		gui = "event_window_button_manager"
+		container = "custom_widgets_container"
+	}
+	
+	immediate = {
+        
+    }
+    option = {
+        name = "mde_menu_events.0001.a"
+    }
+}
+
+mde_menu_events.0002 = { # MDE Modified
+	type = character_event
+	window = event_window_view_kingsguard
+	title = mde_menu_events.0002.t
+	desc = mde_menu_events.0002.desc
+
+	theme = blank_white
+	override_background = {
+		reference = agot_iron_throne
+	}
+
+	
+	widget = {
+		is_shown = {
+			is_ai = no
+		}
+		gui = "mde_character_selection_view_kingsguard"
+		container = "custom_widgets_container_right"
+	}
+	widget = {
+		is_shown = {
+			is_ai = no
+		}
+		gui = "mde_character_selection_view_kingsguard"
+		container = "custom_widgets_container"
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					exists = title:d_kingsguard
+					any_living_kingsguard = {
+						count > 0
+					}
+				}
+			}
+			
+			title:d_kingsguard = {
+				root = {
+					set_variable = { name = coa_place_holder_variable value = prev }
+				}
+			}
+			title:d_kingsguard.holder = {
+				root = {
+					set_variable = { name = temp_lord_commander value = prev }
+					if = {
+						limit = {
+							prev = {
+								has_variable = current_dragon
+							}
+						}
+						set_variable = { name = temp_commander_current_dragon value = title:d_kingsguard.holder.var:current_dragon }
+					}
+				}
+			}
+			every_living_character = {
+				limit = {
+					has_trait = kingsguard
+					NOT = { has_variable = lord_commander }
+				}
+				root = {
+					add_to_variable_list = {
+						name = current_kingsguard
+						target = prev
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_variable = kingsguard_list_builder_timer
+					}
+					this = title:h_the_iron_throne.holder
+				}
+				set_variable = {
+					name = kingsguard_list_builder_timer
+					years = 2
+				}
+				every_living_character = {
+					limit = {
+						has_character_modifier = training_for_kingsguard
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						any_relation = {
+							type = agot_dragon
+							is_alive = yes
+						}
+						mde_can_be_kingsguard_trigger = yes
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						any_character_artifact = {
+							has_variable = valyrian_steel
+						}
+						mde_can_be_kingsguard_trigger = yes
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						has_trait = trait:education_martial_prowess_5
+						mde_can_be_kingsguard_trigger = yes
+						faith = title:h_the_iron_throne.holder.faith
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						has_trait = refusing_marriage
+						mde_can_be_kingsguard_trigger = yes
+						faith = title:h_the_iron_throne.holder.faith
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						has_trait = trait:education_martial_prowess_4
+						mde_can_be_kingsguard_trigger = yes
+						OR = {
+							is_lowborn = no
+							AND = {
+								is_lowborn = yes
+								prowess > 30
+							}
+						}
+						faith = title:h_the_iron_throne.holder.faith
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						prowess > 30
+						mde_can_be_kingsguard_trigger = yes
+						is_lowborn = no
+						faith = title:h_the_iron_throne.holder.faith
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						prowess > 20
+						mde_can_be_kingsguard_trigger = yes
+						is_lowborn = no
+						faith = title:h_the_iron_throne.holder.faith
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						prowess > 15
+						mde_can_be_kingsguard_trigger = yes
+						is_lowborn = no
+						faith = title:h_the_iron_throne.holder.faith
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+				every_living_character = {
+					limit = {
+						OR = {
+							prowess > 35
+							AND = {
+								prowess > 25
+								OR = {
+									is_lowborn = no
+									has_trait = trait:education_martial_4
+								}
+							}
+						}
+						mde_can_be_kingsguard_trigger = yes
+						
+					}
+					root = {
+						add_to_variable_list = {
+							name = potential_kingsguard
+							target = prev
+						}
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = global_events_settings.dismiss
+		clear_variable_list = current_kingsguard
+		remove_variable = temp_lord_commander
+		remove_variable = temp_commander_current_dragon
+		remove_variable = coa_place_holder_variable
+		remove_variable = mde_kingsguard_button_open
+	}
+}
+
+mde_menu_events.0003 = {
+	type = character_event
+	window = event_window_view_valyrian_steel
+	title = mde_menu_events.0003.t
+	desc = mde_menu_events.0003.desc
+	theme = martial
+	override_background = {
+		reference = temple
+	}
+
+	widget = {
+		is_shown = {
+			is_ai = no
+		}
+		gui = "mde_artifact_valyrian_steel_selection"
+		container = "custom_widgets_container"
+	}
+
+	immediate = { #Doing it layered like this orders the characters nicely
+		every_artifact = {
+			limit = {
+				has_variable = valyrian_steel
+				OR = {
+					artifact_type = sword
+					artifact_type = hammer
+					artifact_type = spear
+					artifact_type = axe
+					artifact_type = mace
+					artifact_type = dagger
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					name = possible_valyrian_steel
+					target = prev
+				}
+			}
+		}
+		every_artifact = {
+			limit = {
+				has_variable = valyrian_steel
+				NOR = {
+					artifact_type = sword
+					artifact_type = hammer
+					artifact_type = spear
+					artifact_type = axe
+					artifact_type = mace
+					artifact_type = dagger
+				}
+			}
+			root = {
+				add_to_variable_list = {
+					name = possible_valyrian_steel
+					target = prev
+				}
+			}
+		}
+	}
+
+	# Coo thanks
+	option = {
+		name = global_events_settings.dismiss
+		clear_variable_list = possible_valyrian_steel
+		remove_variable = mde_valyrian_steel_button_open
+	}
+}
+
+#mde_menu_events.0004 = {
+#    type = character_event
+#	theme = dragon
+#    title = mde_menu_events.0004.t
+#    desc = mde_menu_events.0004.desc
+#	
+#    window = event_window_manage_buttons
+#
+#    widget = {
+#		gui = "event_window_ingame_gamerule_manager"
+#		container = "custom_widgets_container"
+#	}
+#	
+#	immediate = {
+#        
+#    }
+#    option = {
+#        name = "mde_menu_events.0001.a"
+#    }
+#}

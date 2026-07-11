@@ -1,0 +1,88 @@
+﻿l_french:
+
+ decision_group_type_more_eggs:0 "@dragon_destined_icon! Plus d'œufs de dragons"
+ decision_group_type_dragon_group:0 "@dragon_icon! Décisions du dragon"
+
+ move_dragon_dragonpit:0 "Déplacer le dragon vers une fosse aux dragons"
+ move_dragon_dragonpit_tooltip:0 "J'aime le déplacer, le déplacer ! J'aime bien, bouge-le !"
+ move_dragon_dragonpit_desc:0 "Cela fera apparaître le menu de sélection d'un dragon éligible, puis affichera le menu de sélection d'une fosse aux dragons éligible. Après cela, le dragon sélectionné sera déplacé vers la fosse aux dragons sélectionné."
+ move_dragon_dragonpit_confirm:0 "Continuer vers le menu"
+
+ delete_duds_decision:0 Supprimer les œufs ratés"
+ delete_duds_decision_tooltip:0 "Oeufs supprimés !"
+ delete_duds_decision_desc:0 "Cela supprimera tous les œufs ratés"
+ delete_duds_decision_confirm:0 "Confirmé"
+
+ show_dragonpits_decision:0 "Gérer les Fosses à Dragons"
+ show_dragonpits_decision_desc:0 "Voir un menu qui affichera toutes les fosses aux dragons actives, ainsi que d'autres options d'affichage du menu."
+ show_dragonpits_decision_confirm:0 "Gérer"
+
+ show_dragons_decision:0 "Gérer les dragons"
+ show_dragons_decision_desc:0 "Voir un menu qui affichera tous les dragons vivants, ainsi que d'autres options d'affichage du menu."
+ show_dragons_decision_confirm:0 "Gérer"
+
+ show_eggs_decision:0 "Gérer les œufs de dragons"
+ show_eggs_decision_desc:0 "Affichez un menu qui présente tous les œufs de dragon existants, ainsi que d'autres options d'affichage du menu."
+ show_eggs_decision_confirm:0 "Gérer"
+
+ establish_dragon_wives:0 "Établir les épouses des dragons"
+ establish_dragon_wives_tooltip:0 "Les concubines attendent"
+ establish_dragon_wives_desc:0 "Emplacement pour l'ajout d'un type de mariage spécial pour les dragonniers."
+ establish_dragon_wives_confirm:0 "C'est fait !"
+
+ more_eggs_debug_decision:0 "Débogage"
+ more_eggs_debug_decision_tooltip:0 "Les concubines attendent"
+ more_eggs_debug_decision_desc:0 "Emplacement pour l'ajout d'un type de mariage spécial pour les dragonniers."
+ more_eggs_debug_decision_confirm:0 "C'est fait !"
+ 
+ renaming_dragon_in_your_court_tt:0 "Au moins l'un d'entre eux:\n$EFFECT_LIST_BULLET$Vous êtes le compagnon de ce dragon\n$EFFECT_LIST_BULLET$Vous êtes le chef de maison du compagnon ou du cavalier de ce dragon.\nOu les deux:\n$EFFECT_LIST_BULLET$Ce dragon est possédé\n$EFFECT_LIST_BULLET$Ce dragon est dans votre court\nOu tous ces éléments:\n$EFFECT_LIST_BULLET$Ce dragon est possédé\n$EFFECT_LIST_BULLET$Ce dragon est dans une fosse aux dragons\n$EFFECT_LIST_BULLET$Le propriétaire de la fosse aux dragons est votre vassal\n$EFFECT_LIST_BULLET$Le propriétaire de la fosse aux dragons est un membre de votre famille proche"
+ renaming_dragon_in_your_family_dragonpit_tt:0 "Ou tous ces éléments:\n$EFFECT_LIST_BULLET$Ce dragon est possédé\n$EFFECT_LIST_BULLET$Ce dragon est dans une fosse aux dragons\n$EFFECT_LIST_BULLET$Le propriétaire de la fosse aux dragons est votre vassal\n$EFFECT_LIST_BULLET$Le propriétaire de la fosse aux dragons est un membre de votre famille proche"
+
+ agot_dragon_laid_clutch_1:0 "Couvées"
+ agot_laid_clutch_desc_1:0 "J'ai pondu un œuf"
+ agot_laid_clutch_desc_second_perspective_1:0 "Vous avez pondu un seul œuf"
+ agot_laid_clutch_desc_third_perspective_1:0 "[owner.GetName] a pondu un œuf"
+
+ agot_dragon_laid_clutch_2:0 "Couvées"
+ agot_laid_clutch_desc_2:0 "J'ai pondu deux œufs"
+ agot_laid_clutch_desc_second_perspective_2:0 "Vous avez pondu deux œufs"
+ agot_laid_clutch_desc_third_perspective_2:0 "[owner.GetName] a pondu deux oeufs"
+
+ agot_dragon_laid_clutch_3:0 "Couvées"
+ agot_laid_clutch_desc_3:0 "J'ai pondu trois œufs"
+ agot_laid_clutch_desc_second_perspective_3:0 "Vous avez pondu trois œufs"
+ agot_laid_clutch_desc_third_perspective_3:0 "[owner.GetName] a pondu trois œufs"
+
+ agot_dragon_laid_clutch_4:0 "Couvées"
+ agot_laid_clutch_desc_4:0 "J'ai pondu une couvée de quatre œufs"
+ agot_laid_clutch_desc_second_perspective_4:0 "Vous avez pondu quatre œufs"
+ agot_laid_clutch_desc_third_perspective_4:0 "[owner.GetName] a pondu une couvée de quatre œufss"
+
+ agot_dragon_laid_clutch_5:0 "Couvées"
+ agot_laid_clutch_desc_5:0 "J'ai pondu une couvée de cinq œufs"
+ agot_laid_clutch_desc_second_perspective_5:0 "Vous avez pondu une couvée de cinq œufs"
+ agot_laid_clutch_desc_third_perspective_5:0 "[owner.GetName] a pondu une couvée de cinq œufs"
+
+ agot_dragon_laid_clutch_6:0 "Couvées"
+ agot_laid_clutch_desc_6:0 "J'ai pondu six œufs"
+ agot_laid_clutch_desc_second_perspective_6:0 "Vous avez pondu six œufs"
+ agot_laid_clutch_desc_third_perspective_6:0 "[owner.GetName] a pondu six œufs"
+
+ agot_dragon_laid_clutch_7:0 "Couvées"
+ agot_laid_clutch_desc_7:0 "J'ai pondu une couvée de sept œufs"
+ agot_laid_clutch_desc_second_perspective_7:0 "Vous avez pondu une couvée de sept œufs"
+ agot_laid_clutch_desc_third_perspective_7:0 "[owner.GetName] a pondu une couvée de sept œufs"
+
+ agot_dragon_laid_clutch_8:0 "Couvées"
+ agot_laid_clutch_desc_8:0 "J'ai pondu huit œufs"
+ agot_laid_clutch_desc_second_perspective_8:0 "Vous avez pondu huit œufs"
+ agot_laid_clutch_desc_third_perspective_8:0 "[owner.GetName] a pondu huit œufs"
+
+ choose_dragonblood:0 "Sang du dragon"
+ choose_dragonblood_desc:0 "Vous obtiendrez une liste de toutes les personnes de sang du dragon."
+ choose_dragonblood_tooltip:0 "Vous obtiendrez une liste de toutes les personnes de sang du dragon."
+
+ mde_view_dragon_blood_value:0 "[Character.MakeScope.ScriptValue('dragonblood_percent')]% sang du dragon"
+
+
+ #Domiciles

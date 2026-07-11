@@ -1,9 +1,13 @@
 ﻿activity_dragon_hatching = {
 	is_shown = {
+	#MDE Modified
 		OR = {
 			AND = {
 				any_character_artifact = {
 					has_variable = dragon_egg
+					NOT = {
+						has_variable = destined_eggs
+					}
 				}
 				has_game_rule = extant_hatching_ceremonies_no
 				agot_dragon_population_extinct = yes
@@ -12,6 +16,9 @@
 				any_character_artifact = {
 					has_variable = dragon_egg
 					has_variable = dud_egg
+					NOT = {
+						has_variable = destined_eggs
+					}
 				}
 				agot_dragon_population_extinct = no
 				has_game_rule = extant_hatching_ceremonies_yes
@@ -19,6 +26,9 @@
 			AND = {
 				any_character_artifact = {
 					has_variable = dragon_egg
+					NOT = {
+						has_variable = destined_eggs
+					}
 				}
 				agot_dragon_population_extinct = yes
 				has_game_rule = extant_hatching_ceremonies_yes
@@ -37,9 +47,9 @@
 		trigger_else = {
 			always = yes
 		}
+		NOT = { government_has_flag = government_is_nw }
 		# DLC check
 		has_dlc_feature = tours_and_tournaments
-		has_dlc_feature = advanced_activities
 	}
 
 	can_start_showing_failures_only = {
@@ -360,6 +370,7 @@
 							}
 							skip_activity_phase = yes
 						}
+						# MDE Modified
 						else_if = {
 							limit = { has_game_rule = dragon_hatching_guaranteed }
 							set_variable = {
@@ -745,6 +756,16 @@
 						value = 600
 					}
 				}
+				if = {
+					limit = {
+						primary_title = {
+							tier = tier_hegemony
+						}
+					}
+					add = {
+						value = 800
+					}
+				}
 			}
 		}
 		prestige = {
@@ -805,6 +826,16 @@
 						value = 600
 					}
 				}
+				if = {
+					limit = {
+						primary_title = {
+							tier = tier_hegemony
+						}
+					}
+					add = {
+						value = 800
+					}
+				}
 			}
 		}
 		prestige = {
@@ -857,6 +888,7 @@
 				is_being_visited_on_tour_strict = yes
 			}
 		}
+		agot_can_be_activity_guest = yes
 	}
 
 	open_invite = no
@@ -887,10 +919,10 @@
 	# scope:special_guests = list of special guest characters
 	guest_join_chance = {
 		base = 10
+		base_activity_modifier = yes
 
-		modifier = {
-			add = 10
-		}
+		# Scripted Modifiers
+		activity_guest_shared_ai_accept_modifier = yes
 	}
 
 	# Effects run when a character enters a travel state
@@ -932,6 +964,7 @@
 	# scope:activity = the activity
 	# scope:host = host of the activity
 	on_start = {
+		# MDE Modified
 		if = {
 			limit = { has_game_rule = extant_hatching_ceremonies_yes }
 			scope:host = {
@@ -1069,7 +1102,7 @@
 				exists = province_owner
 			}
 		}
-		texture = "gfx/interface/illustrations/event_scenes/beyond_the_wall_small.dds"
+		texture = "gfx/interface/illustrations/event_scenes/beyond_the_wall.dds"
 		environment = "environment_travel_hills_settlement"
 		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
 	}
@@ -1429,7 +1462,7 @@
 		trigger = {
 			scope:host.location = scope:activity.activity_location
 		}
-		texture = "gfx/interface/illustrations/event_scenes/agot_dragonpit_wide.dds"
+		texture = "gfx/interface/illustrations/event_scenes/agot_dragonpit.dds"
 		environment = "environment_event_dungeon"
 		ambience = "event:/SFX/Events/Backgrounds/dungeon"
 	}
@@ -1606,10 +1639,38 @@
 
 activity_dragon_hatching_no_dlc = {
 	is_shown = {
-		any_character_artifact = {
-			has_variable = dragon_egg
-			NOT = {
-				has_variable = destined_eggs # TargExile/Faegon Blocker
+		# MDE Modified
+		OR = {
+			AND = {
+				any_character_artifact = {
+					has_variable = dragon_egg
+					NOT = {
+						has_variable = destined_eggs
+					}
+				}
+				has_game_rule = extant_hatching_ceremonies_no
+				agot_dragon_population_extinct = yes
+			}
+			AND = {
+				any_character_artifact = {
+					has_variable = dragon_egg
+					has_variable = dud_egg
+					NOT = {
+						has_variable = destined_eggs
+					}
+				}
+				agot_dragon_population_extinct = no
+				has_game_rule = extant_hatching_ceremonies_yes
+			}
+			AND = {
+				any_character_artifact = {
+					has_variable = dragon_egg
+					NOT = {
+						has_variable = destined_eggs
+					}
+				}
+				agot_dragon_population_extinct = yes
+				has_game_rule = extant_hatching_ceremonies_yes
 			}
 		}
 		trigger_if = {
@@ -1625,12 +1686,9 @@ activity_dragon_hatching_no_dlc = {
 		trigger_else = {
 			always = yes
 		}
-		agot_dragon_population_extinct = yes
+		NOT = { government_has_flag = government_is_nw }
 		# DLC check
-		NOT = {
-			has_dlc_feature = tours_and_tournaments
-			has_dlc_feature = advanced_activities
-		}
+		NOT = { has_dlc_feature = tours_and_tournaments }
 	}
 
 	can_start_showing_failures_only = {
@@ -1951,6 +2009,7 @@ activity_dragon_hatching_no_dlc = {
 							}
 							skip_activity_phase = yes
 						}
+						# MDE Modified
 						else_if = {
 							limit = { has_game_rule = dragon_hatching_guaranteed }
 							set_variable = {
@@ -2028,6 +2087,7 @@ activity_dragon_hatching_no_dlc = {
 										add = 20
 										var:hatching_likelihood = flag:very_high
 									}
+									# MDE Modified
 									modifier = {
 										add = 55
 										has_game_rule = dragon_hatching_very_likely
@@ -2251,10 +2311,32 @@ activity_dragon_hatching_no_dlc = {
 	planner_type = province
 
 	ai_will_do = {
-		value = 10
+		add = {
+			value = 0
+			desc = "Base"
+		}
+		if = {
+			limit = {
+				has_trait = lunatic
+			}
+			add = {
+				value = 2
+				desc = "Is lunatic"
+			}
+		}
+		if = {
+			limit = {
+				has_trait = ambitious
+				agot_has_dragonblood_heritage = yes
+			}
+			add = {
+				value = 2
+				desc = "Is ambitious"
+			}
+		}
 	}
 
-	ai_check_interval = 1
+	ai_check_interval = 60
 
 	ai_will_select_province = {
 		value = 1
@@ -2311,6 +2393,16 @@ activity_dragon_hatching_no_dlc = {
 					}
 					add = {
 						value = 600
+					}
+				}
+				if = {
+					limit = {
+						primary_title = {
+							tier = tier_hegemony
+						}
+					}
+					add = {
+						value = 800
 					}
 				}
 			}
@@ -2373,6 +2465,16 @@ activity_dragon_hatching_no_dlc = {
 						value = 600
 					}
 				}
+				if = {
+					limit = {
+						primary_title = {
+							tier = tier_hegemony
+						}
+					}
+					add = {
+						value = 800
+					}
+				}
 			}
 		}
 		prestige = {
@@ -2425,6 +2527,7 @@ activity_dragon_hatching_no_dlc = {
 				is_being_visited_on_tour_strict = yes
 			}
 		}
+		agot_can_be_activity_guest = yes
 	}
 
 	open_invite = no
@@ -2455,10 +2558,10 @@ activity_dragon_hatching_no_dlc = {
 	# scope:special_guests = list of special guest characters
 	guest_join_chance = {
 		base = 10
+		base_activity_modifier = yes
 
-		modifier = {
-			add = 10
-		}
+		# Scripted Modifiers
+		activity_guest_shared_ai_accept_modifier = yes
 	}
 
 	# Effects run when a character enters a travel state
@@ -2500,21 +2603,47 @@ activity_dragon_hatching_no_dlc = {
 	# scope:activity = the activity
 	# scope:host = host of the activity
 	on_start = {
-		scope:host = {
-			every_character_artifact = {
-				limit = {
-					has_variable = dragon_egg
-				}
-				scope:host = {
-					add_to_variable_list = {
-						name = possible_artifacts
-						target = prev
+		# MDE Modified
+		if = {
+			limit = { has_game_rule = extant_hatching_ceremonies_yes }
+			scope:host = {
+				every_character_artifact = {
+					limit = {
+						has_variable = dragon_egg
+						has_variable = dud_egg
 					}
-					if = {
-						limit = {
-							NOT = { has_variable = selected_artifact }
+					scope:host = {
+						add_to_variable_list = {
+							name = possible_artifacts
+							target = prev
 						}
-						set_variable = { name = selected_artifact value = prev }
+						if = {
+							limit = {
+								NOT = { has_variable = selected_artifact }
+							}
+							set_variable = { name = selected_artifact value = prev }
+						}
+					}
+				}
+			}
+		}
+		else = {
+			scope:host = {
+				every_character_artifact = {
+					limit = {
+						has_variable = dragon_egg
+					}
+					scope:host = {
+						add_to_variable_list = {
+							name = possible_artifacts
+							target = prev
+						}
+						if = {
+							limit = {
+								NOT = { has_variable = selected_artifact }
+							}
+							set_variable = { name = selected_artifact value = prev }
+						}
 					}
 				}
 			}
@@ -2612,7 +2741,7 @@ activity_dragon_hatching_no_dlc = {
 				exists = province_owner
 			}
 		}
-		texture = "gfx/interface/illustrations/event_scenes/beyond_the_wall_small.dds"
+		texture = "gfx/interface/illustrations/event_scenes/beyond_the_wall.dds"
 		environment = "environment_travel_hills_settlement"
 		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
 	}
@@ -2972,7 +3101,7 @@ activity_dragon_hatching_no_dlc = {
 		trigger = {
 			scope:host.location = scope:activity.activity_location
 		}
-		texture = "gfx/interface/illustrations/event_scenes/agot_dragonpit_wide.dds"
+		texture = "gfx/interface/illustrations/event_scenes/agot_dragonpit.dds"
 		environment = "environment_event_dungeon"
 		ambience = "event:/SFX/Events/Backgrounds/dungeon"
 	}

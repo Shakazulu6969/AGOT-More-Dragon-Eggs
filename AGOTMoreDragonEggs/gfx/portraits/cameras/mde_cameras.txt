@@ -1,0 +1,89 @@
+﻿camera_dragon_portrait_zero = {
+	camera = {
+		position = cylindrical{ 1 40 21 } # Radius, height, angle
+		position_node = {
+			default = dragon_origin
+		}
+
+		look_at = {	0 40 0 } # L/R, U/D, F/B
+		look_at_node = {
+			default = dragon_origin
+		}
+		fov = 50
+		camera_near_far = { 50 10000 }
+	}
+
+	unknown = "gfx/portraits/unknown_portraits/unknown_unclickable_small.dds"
+}
+
+camera_dragon_portrait_one = {
+	camera = {
+		position = cylindrical{ 1 40 21 } # Radius, height, angle
+		position_node = {
+			default = dragon_origin
+		}
+
+		look_at = {	0 40 0 } # L/R, U/D, F/B
+		look_at_node = {
+			default = dragon_origin
+		}
+		fov = 32
+		camera_near_far = { 50 10000 }
+	}
+
+	unknown = "gfx/portraits/unknown_portraits/unknown_unclickable_small.dds"
+}
+
+camera_dragon_portrait_two = {
+	camera = {
+		position = cylindrical{ 1 40 21 } # Radius, height, angle
+		position_node = {
+			default = dragon_origin
+		}
+
+		look_at = {	0 40 0 } # L/R, U/D, F/B
+		look_at_node = {
+			default = dragon_origin
+		}
+		fov = 16
+		camera_near_far = { 50 10000 }
+	}
+
+	unknown = "gfx/portraits/unknown_portraits/unknown_unclickable_small.dds"
+}
+
+camera_dragon_portrait_three = {
+	camera = {
+		position = cylindrical{ 1 40 21 } # Radius, height, angle
+		position_node = {
+			default = dragon_origin
+		}
+
+		look_at = {	0 40 0 } # L/R, U/D, F/B
+		look_at_node = {
+			default = dragon_origin
+		}
+		fov = 20
+		camera_near_far = { 50 10000 }
+	}
+
+	unknown = "gfx/portraits/unknown_portraits/unknown_unclickable_small.dds"
+}
+
+mde_camera_event_center = {
+	camera = {
+		position = cylindrical{ 270 0 5 } # Radius, height, angle
+		position_node = {
+			default = camera_torso_look_at
+		}
+
+		look_at = { 0 -15 0 } # L/R, U/D, F/B
+		look_at_node = {
+			default = camera_torso_look_at
+		}
+		fov = 30
+		camera_near_far = { 10 400 }
+	}
+
+	unknown = camera_torso
+}

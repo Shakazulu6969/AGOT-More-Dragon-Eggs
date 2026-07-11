@@ -1,8 +1,8 @@
 ﻿widget = {
 	allow_outside = yes
 	name = "event_window_dragon_viewer_tall"
-	size = { 480 320 } # Size of the insert into the event window which takes into account the margin below
-	max_height = 290
+	size = { 1520 420 } # Size of the insert into the event window which takes into account the margin below
+	max_height = 400
 	vbox = {
 		allow_outside = yes
 		margin = { 0 -24 } # Pushes the box around
@@ -12,16 +12,17 @@
 			minimumsize = { 460 307 } # Size of the container of characters
 			blockoverride "scrollbox_content"
 			{
-				vbox = {
+				dynamicgridbox = {
+					name = "dragon_grid"
+					setitemsizefromcell = yes
+					datamodel_wrap = 3
+					flipdirection = yes
 					datamodel = "[GetPlayer.MakeScope.GetList('possible_characters_view_only')]"
 					layoutpolicy_horizontal = expanding
-					margin = { -6 -8 }
-
 					item = {
-						
 						button_standard = {
 							name = "background_button"
-							size = { 436 68 }
+							size = { 500 68 }
 							using = tooltip_ws
 							layoutpolicy_vertical = expanding
 							datacontext = "[Scope.GetCharacter]"
@@ -36,12 +37,16 @@
 							tooltip_offset = { 0 0 }
 							tooltip_verticalbehavior = slide
 							tooltip_horizontalbehavior = mirror
-
+							
+							
 							portrait_head_small = {
 								scale = 0.75
 								tooltip_visible = no
 							}
+
+							
 							flowcontainer = {
+								
 								
 								position = { 70 10 }
 								text_single = {
@@ -50,26 +55,10 @@
 									using = Font_Size_Medium
 									align = center
 								}
-								#flowcontainer = {
-								#	name = "traits_tiny"
-								#	datamodel = "[Character.GetTraitIndices]"
-								#
-								#	item = {
-								#		
-								#		icon_trait = {
-								#			visible = "[Or( Trait.IsGenetic, Trait.IsInheritable )]"
-								#			datacontext = "[GetTraitForIndex(int32.GetInt)]"
-								#			blockoverride "icon_size" {
-								#				size = { 33 33 }
-								#			}
-								#			blockoverride "glow_radius" {
-								#				glow_radius = 3
-								#			}
-								#		}
-								#	}
-								#}
+								
 								container = {
 									parentanchor = left|bottom
+									
 									icon = {
 										#AGOT Modified
 										#visible = "[Not(Character.IsFemale)]"
@@ -100,12 +89,15 @@
 										texture = "gfx/interface/icons/character_status/unknown_dragon.dds"
 										tooltip = "UNKNOWN_DRAGON_TOOLTIP"
 									}
-								}
-								widget = {
 									
+								}
+								
+								
+								
+								container = {
 									widget = {
-										visible = "[GetScriptedGui('dp_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
-										position = { 0 3 }
+										visible = "[GetScriptedGui('mde_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+										position = { 0 5 }
 										parentanchor = left
 										agot_coa_house_microscopic = {
 											datacontext = "[Character.MakeScope.Var('current_rider').GetCharacter.GetHouse]"
@@ -114,8 +106,8 @@
 										}
 									}
 									widget = {
-										visible = "[GetScriptedGui('dp_dragon_is_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
-										position = { 0 3 }
+										visible = "[GetScriptedGui('mde_dragon_is_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
+										position = { 0 5 }
 										parentanchor = left
 										agot_coa_house_microscopic = {
 											datacontext = "[Character.GetEmployer.GetHouse]"
@@ -124,12 +116,65 @@
 										}
 									}
 								}
+								container = {
+									ignoreinvisible = yes
+									flowcontainer = {
+										visible = "[Or( GetScriptedGui('mde_dragon_is_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End), GetScriptedGui('mde_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End) )]"
+										ignoreinvisible = yes
+										position = { 27 7 }
+										parentanchor = left|bottom
+										name = "traits_tiny"
+										datamodel = "[Character.GetTraitIndices]"
+										
+										item = {
+											parentanchor = left
+											icon_trait = {
+												visible = "[Or( Trait.IsGenetic, Trait.IsInheritable )]"
+												datacontext = "[GetTraitForIndex(int32.GetInt)]"
+												blockoverride "icon_size" {
+													size = { 20 20 }
+												}
+												blockoverride "glow_radius" {
+													glow_radius = 3
+												}
+											}
+										}
+									}
+									
+								}
+								container = {
+									ignoreinvisible = yes
+									flowcontainer = {
+										visible = "[Not(Or( GetScriptedGui('mde_dragon_is_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End), GetScriptedGui('mde_has_dragon').IsShown(GuiScope.SetRoot(Character.MakeScope).End) ))]"
+										ignoreinvisible = yes
+										position = { 0 6 }
+										parentanchor = left|bottom
+										name = "traits_tiny"
+										datamodel = "[Character.GetTraitIndices]"
+										
+										item = {
+											parentanchor = left
+											icon_trait = {
+												visible = "[Or( Trait.IsGenetic, Trait.IsInheritable )]"
+												datacontext = "[GetTraitForIndex(int32.GetInt)]"
+												blockoverride "icon_size" {
+													size = { 20 20 }
+												}
+												blockoverride "glow_radius" {
+													glow_radius = 3
+												}
+											}
+										}
+									}
+									
+								}
+								
 							}
 							
 
 							icon = {
 								name = "dragon_icon"
-								position = { 67 35 }
+								position = { 67 37 }
 								size = { 17 17 }
 								texture = "gfx/interface/icons/icon_dragon.dds"
 								visible = "[Character.IsAlive]"
@@ -141,18 +186,18 @@
 								text = "DRAGON_PITTED_WITH_GUI"
 								tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 								using = tooltip_se
-								position = { 83 31 }
+								position = { 83 33 }
 								fontsize_min = 11
 								align = center
 							}#####
 							text_single = {
 								maximumsize = { 350 -1 }
 								name = "dragon_relation_free"
-								visible = "[GetScriptedGui('mde_relation_check_free').IsShown(GuiScope.SetRoot(Character.MakeScope).End), Not(GetScriptedGui('agot_relation_check_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End)))]"
+								visible = "[And(GetScriptedGui('mde_relation_check_free').IsShown(GuiScope.SetRoot(Character.MakeScope).End), Not(GetScriptedGui('agot_relation_check_owned').IsShown(GuiScope.SetRoot(Character.MakeScope).End)))]"
 								text = "DRAGON_WANDERING_WITH_GUI"
 								tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 								using = tooltip_se
-								position = { 83 31 }
+								position = { 83 33 }
 								fontsize_min = 11
 								align = center
 							}
@@ -163,7 +208,7 @@
 								text = "DRAGON_WANDERING_WITH_GUI"
 								tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 								using = tooltip_se
-								position = { 83 31 }
+								position = { 83 33 }
 								fontsize_min = 11
 								align = center
 							}
@@ -174,21 +219,11 @@
 								text = "DRAGON_PITTED_WITH_GUI"
 								tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 								using = tooltip_se
-								position = { 83 31 }
+								position = { 83 33 }
 								fontsize_min = 11
 								align = center
 							}
-							text_single = {
-								maximumsize = { 350 -1 }
-								name = "dragon_relation_to_bonded_unpitted"
-								visible = "[GetScriptedGui('dp_bonded_unpitted').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]"
-								text = "DRAGON_WANDERING_WITH_GUI"
-								tooltip = "EXTENDED_RELATIONS_TOOLTIP"
-								using = tooltip_se
-								position = { 83 31 }
-								fontsize_min = 11
-								align = center
-							}
+							
 							text_single = {
 								maximumsize = { 350 -1 }
 								name = "dragon_relation_to_rider"
@@ -196,7 +231,7 @@
 								text = "DRAGON_PITTED_WITH_GUI"
 								tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 								using = tooltip_se
-								position = { 83 31 }
+								position = { 83 33 }
 								fontsize_min = 11
 								align = center
 							}
@@ -207,12 +242,65 @@
 								text = "DRAGON_WANDERING_WITH_GUI"
 								tooltip = "EXTENDED_RELATIONS_TOOLTIP"
 								using = tooltip_se
-								position = { 83 31 }
+								position = { 83 33 }
 								fontsize_min = 11
 								align = center
 							}
-							
-							expand = {}
+							button_normal = {
+								name = "SEND_TO_DRAGONPIT"
+								datacontext = "[GetScriptedGui('mde_send_to_dragonpit_sgui')]"
+								visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End)]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope( 'owner', GetPlayer.MakeScope ).End)]"
+								tooltip = "SEND_TO_DRAGONPIT_TT"
+								using = tooltip_ne
+								
+								size = { 30 30 }
+								parentanchor = right|vcenter
+								position = { -10 0 }
+
+								icon_round_button_base = {}
+
+								button_send_to_dragonpit = {
+									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+									onclick = "[EventOption.Select]"
+									size = { 30 30 }
+									parentanchor = center
+
+									modify_texture = {
+										texture = "gfx/interface/icons/focuses/hud_icon_mask.dds"
+										blend_mode = alphamultiply
+									}
+
+									effectname = "NoHighlight"
+								}
+								
+								expand = {}
+							}
+							button_normal = {
+								name = "CAPTURE_WILD_DRAGON"
+								datacontext = "[GetScriptedGui('capture_wild_dragon')]"
+								visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Character.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Character.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+								tooltip = "[SelectLocalization( GetPlayer.MakeScope.Var('capture_cd').IsSet, 'CANNOT_CAPTURE_WILD_DRAGON_TT', 'CAPTURE_WILD_DRAGON_TT' )]"
+								using = tooltip_ne
+								
+								size = { 30 30 }
+								parentanchor = right|vcenter
+								position = { -10 0 }
+
+								icon_round_button_base = {}
+
+								button_capture_wild_dragon = {
+									onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Character.MakeScope ).AddScope('owner', GetPlayer.MakeScope ).End)]"
+									size = { 30 30 }
+									parentanchor = center
+
+									modify_texture = {
+										texture = "gfx/interface/icons/focuses/hud_icon_mask.dds"
+										blend_mode = alphamultiply
+									}
+								}
+							}
 						}
 					}
 					expand = {}

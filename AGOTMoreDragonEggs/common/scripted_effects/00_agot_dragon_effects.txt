@@ -63,6 +63,46 @@
 						}
 					}
 				}
+				if = {
+					limit = {
+						exists = var:current_rider
+						var:current_rider = {
+							has_trait_xp = {
+								trait = dragonrider
+								track = dragon_bond
+								value > 0
+							}
+						}
+						exists = var:pitted_dragon_location
+						trigger_if = {
+							limit = { var:current_rider = { is_landed = yes } }
+							NOT = { var:pitted_dragon_location = var:current_rider.capital_county }
+						}
+						trigger_else = {
+							trigger_if = {
+								limit = {
+									exists = var:current_rider.liege_or_court_owner
+									exists = var:current_rider.liege_or_court_owner.capital_county
+								}
+								NOT = { var:pitted_dragon_location = var:current_rider.liege_or_court_owner.capital_county }
+							}
+						}
+
+					}
+					var:current_rider ?= {
+						save_scope_as = rider
+						send_interface_toast = {
+							title = dragon_bond_weakening_toast
+							left_icon = scope:rider
+							right_icon = scope:dragon
+							add_trait_xp = {
+								trait = dragonrider
+								track = dragon_bond
+								value = -5
+							}
+						}
+					}
+				}
 			}
 			else = {
 				random_list = {
@@ -836,7 +876,7 @@ agot_bond_dragon_relation_effect = {
 		#Fucking Vaegon
 		if = {
 			limit = {
-				has_nickname = nick_the_dragonless
+				has_nickname = nick_agot_historical_the_dragonless
 			}
 			remove_nickname = yes
 		}
@@ -946,6 +986,10 @@ agot_set_as_owned_dragon = {
 		add_character_flag = owned_dragon
 		remove_variable ?= lair
 		remove_variable ?= last_visited_location
+		if = {
+			limit = { has_trait = dragon_depressed }
+			remove_trait = dragon_depressed
+		}
 	}
 }
 
@@ -1361,7 +1405,7 @@ agot_give_random_physical_traits = {
 		random_list = {
 			88 = { }
 			1 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_positive
@@ -1371,7 +1415,7 @@ agot_give_random_physical_traits = {
 				add_trait = dragon_physique_good_3
 			}
 			2 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_positive
@@ -1381,7 +1425,7 @@ agot_give_random_physical_traits = {
 				add_trait = dragon_physique_good_2
 			}
 			3 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_positive
@@ -1391,7 +1435,7 @@ agot_give_random_physical_traits = {
 				add_trait = dragon_physique_good_1
 			}
 			1 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_negative
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
@@ -1401,7 +1445,7 @@ agot_give_random_physical_traits = {
 				add_trait = dragon_physique_bad_3
 			}
 			2 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_negative
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
@@ -1411,7 +1455,7 @@ agot_give_random_physical_traits = {
 				add_trait = dragon_physique_bad_2
 			}
 			3 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_negative
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
@@ -1435,7 +1479,7 @@ agot_give_random_physical_traits = {
 		random_list = {
 			94 = { }
 			3 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_positive
@@ -1445,7 +1489,7 @@ agot_give_random_physical_traits = {
 				add_trait = dragon_swift
 			}
 			3 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_negative
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
@@ -1467,7 +1511,7 @@ agot_give_random_physical_traits = {
 		random_list = {
 			99 = { }
 			1 = {
-				modifier = {
+				modifier = { # MDE Modified
 					has_game_rule = dragon_gene_frequency_naughty_or_nice_both
 					add = dragon_gene_frequency_val
 				}
@@ -1495,7 +1539,7 @@ agot_give_random_physical_traits = {
 		random_list = {
 			94 = { }
 			3 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_positive
@@ -1505,7 +1549,7 @@ agot_give_random_physical_traits = {
 				add_trait = dragon_majestic
 			}
 			3 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_negative
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
@@ -1527,7 +1571,7 @@ agot_give_random_physical_traits = {
 		random_list = {
 			98 = { }
 			2 = {
-				modifier = {
+				modifier = { # MDE Modified
 					OR = {
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_both
 						has_game_rule = dragon_gene_frequency_naughty_or_nice_positive
@@ -1738,9 +1782,6 @@ agot_growing_dragon_cannibal_trait_chance = {
 				}
 			}
 			20 = {
-				modifier = {
-					add = cannibal_instinct_odds_val
-				}
 				modifier = {
 					add = -15
 					has_trait = dragon_supporting
@@ -1996,7 +2037,7 @@ agot_generate_dragon_nick = {
 						has_trait = dragon_physique_good_3
 					}
 				}
-				give_nickname = nick_dragon_the_radiant
+				give_nickname = nick_agot_dragon_the_radiant
 			}
 			10 = {
 				modifier = {
@@ -2010,7 +2051,7 @@ agot_generate_dragon_nick = {
 					add = 25
 					has_trait = dragon_impulsive
 				}
-				give_nickname = nick_dragon_the_terrible
+				give_nickname = nick_agot_dragon_the_terrible
 			}
 			1 = {
 				modifier = {
@@ -2021,7 +2062,7 @@ agot_generate_dragon_nick = {
 						has_trait = dragon_physique_bad_3
 					}
 				}
-				give_nickname = nick_dragon_the_sorrowful
+				give_nickname = nick_agot_dragon_the_sorrowful
 			}
 			10 = {
 				modifier = {
@@ -2035,16 +2076,16 @@ agot_generate_dragon_nick = {
 					add = 50
 					has_trait = dragon_voracious
 				}
-				give_nickname = nick_dragon_the_devourer
+				give_nickname = nick_agot_dragon_the_devourer
 			}
 			10 = {
 				modifier = {
 					add = 25
 					has_trait = dragon_accepting
 				}
-				give_nickname = nick_dragon_the_song_seeker
+				give_nickname = nick_agot_dragon_the_song_seeker
 			}
-			1 = { give_nickname = nick_dragon_the_chiefest_and_greatest_of_calamities }
+			1 = { give_nickname = nick_agot_dragon_the_chiefest_and_greatest_of_calamities }
 		}
 	}
 }
@@ -2358,64 +2399,48 @@ agot_historical_dragon_transfer_vars_to_story_cycle_effect = {
 			value = $dragon_age$
 		}
 		set_variable = {
+			name = dragon_size_base
+			value = 0
+		}
+		set_variable = {
 			name = gene_dragon_primary_color_value
 			value = $gene_dragon_primary_color_value$
 		}
 		set_variable = {
-			name = gene_dragon_secondary_hue
-			value = $gene_dragon_secondary_hue$
+			name = gene_dragon_primary_color_hue
+			value = $gene_dragon_primary_color_hue$
 		}
 		set_variable = {
 			name = gene_dragon_secondary_value
 			value = $gene_dragon_secondary_value$
 		}
 		set_variable = {
-			name = gene_dragon_tertiary_hue
-			value = $gene_dragon_tertiary_hue$
+			name = gene_dragon_secondary_hue
+			value = $gene_dragon_secondary_hue$
 		}
 		set_variable = {
 			name = gene_dragon_tertiary_value
 			value = $gene_dragon_tertiary_value$
 		}
 		set_variable = {
-			name = gene_dragon_eye_color_hue
-			value = $gene_dragon_eye_color_hue$
-		}
-		set_variable = {
-			name = gene_dragon_eye_color_value
-			value = $gene_dragon_eye_color_value$
-		}
-		set_variable = {
-			name = gene_dragon_horn_color_hue
-			value = $gene_dragon_horn_color_hue$
+			name = gene_dragon_tertiary_hue
+			value = $gene_dragon_tertiary_hue$
 		}
 		set_variable = {
 			name = gene_dragon_horn_color_value
 			value = $gene_dragon_horn_color_value$
 		}
 		set_variable = {
-			name = gene_dragon_brow_width
-			value = $gene_dragon_brow_width$
+			name = gene_dragon_horn_color_hue
+			value = $gene_dragon_horn_color_hue$
 		}
 		set_variable = {
-			name = gene_dragon_cheek_width
-			value = $gene_dragon_cheek_width$
+			name = gene_dragon_eye_color_value
+			value = $gene_dragon_eye_color_value$
 		}
 		set_variable = {
-			name = gene_dragon_chin_profile
-			value = $gene_dragon_chin_profile$
-		}
-		set_variable = {
-			name = gene_dragon_crest_depth
-			value = $gene_dragon_crest_depth$
-		}
-		set_variable = {
-			name = gene_dragon_head_roundness
-			value = $gene_dragon_head_roundness$
-		}
-		set_variable = {
-			name = gene_dragon_horns_eyebrow_length
-			value = $gene_dragon_horns_eyebrow_length$
+			name = gene_dragon_eye_color_hue
+			value = $gene_dragon_eye_color_hue$
 		}
 		set_variable = {
 			name = gene_dragon_main_horn_shape_template
@@ -2442,70 +2467,6 @@ agot_historical_dragon_transfer_vars_to_story_cycle_effect = {
 			value = $gene_dragon_wings_shading_value$
 		}
 		set_variable = {
-			name = gene_dragon_jaw_width
-			value = $gene_dragon_jaw_width$
-		}
-		set_variable = {
-			name = gene_dragon_lower_jaw_height
-			value = $gene_dragon_lower_jaw_height$
-		}
-		set_variable = {
-			name = gene_dragon_lower_jaw_width
-			value = $gene_dragon_lower_jaw_width$
-		}
-		set_variable = {
-			name = gene_dragon_old_neck
-			value = $gene_dragon_old_neck$
-		}
-		set_variable = {
-			name = gene_dragon_outer_brow_height
-			value = $gene_dragon_outer_brow_height$
-		}
-		set_variable = {
-			name = gene_dragon_snout_height
-			value = $gene_dragon_snout_height$
-		}
-		set_variable = {
-			name = gene_dragon_snout_length
-			value = $gene_dragon_snout_length$
-		}
-		set_variable = {
-			name = gene_dragon_snout_profile
-			value = $gene_dragon_snout_profile$
-		}
-		set_variable = {
-			name = gene_dragon_snout_width
-			value = $gene_dragon_snout_width$
-		}
-		set_variable = {
-			name = gene_dragon_upper_jaw_width
-			value = $gene_dragon_upper_jaw_width$
-		}
-		set_variable = {
-			name = gene_dragon_center_fin_size
-			value = $gene_dragon_center_fin_size$
-		}
-		set_variable = {
-			name = gene_dragon_back_spike_size
-			value = $gene_dragon_back_spike_size$
-		}
-		set_variable = {
-			name = gene_dragon_horns_eyebrow
-			value = $gene_dragon_horns_eyebrow$
-		}
-		set_variable = {
-			name = gene_dragon_neck_spike_size
-			value = $gene_dragon_neck_spike_size$
-		}
-		set_variable = {
-			name = gene_dragon_side_fin_size
-			value = $gene_dragon_side_fin_size$
-		}
-		set_variable = {
-			name = gene_dragon_snout_end_width
-			value = $gene_dragon_snout_end_width$
-		}
-		set_variable = {
 			name = gene_dragon_neck_length
 			value = $gene_dragon_neck_length$
 		}
@@ -2518,16 +2479,96 @@ agot_historical_dragon_transfer_vars_to_story_cycle_effect = {
 			value = $gene_dragon_wounded$
 		}
 		set_variable = {
+			name = gene_dragon_old_neck
+			value = $gene_dragon_old_neck$
+		}
+		set_variable = {
 			name = gene_dragon_tail_length
 			value = $gene_dragon_tail_length$
 		}
 		set_variable = {
-			name = gene_dragon_primary_color_hue
-			value = $gene_dragon_primary_color_hue$
+			name = gene_dragon_center_fin_size
+			value = $gene_dragon_center_fin_size$
 		}
 		set_variable = {
-			name = dragon_size_base
-			value = 0
+			name = gene_dragon_side_fin_size
+			value = $gene_dragon_side_fin_size$
+		}
+		set_variable = {
+			name = gene_dragon_crest_depth
+			value = $gene_dragon_crest_depth$
+		}
+		set_variable = {
+			name = gene_dragon_back_spike_size
+			value = $gene_dragon_back_spike_size$
+		}
+		set_variable = {
+			name = gene_dragon_neck_spike_size
+			value = $gene_dragon_neck_spike_size$
+		}
+		set_variable = {
+			name = gene_dragon_horns_eyebrow_length
+			value = $gene_dragon_horns_eyebrow_length$
+		}
+		set_variable = {
+			name = gene_dragon_horns_eyebrow
+			value = $gene_dragon_horns_eyebrow$
+		}
+		set_variable = {
+			name = gene_dragon_snout_length
+			value = $gene_dragon_snout_length$
+		}
+		set_variable = {
+			name = gene_dragon_snout_height
+			value = $gene_dragon_snout_height$
+		}
+		set_variable = {
+			name = gene_dragon_snout_width
+			value = $gene_dragon_snout_width$
+		}
+		set_variable = {
+			name = gene_dragon_snout_end_width
+			value = $gene_dragon_snout_end_width$
+		}
+		set_variable = {
+			name = gene_dragon_snout_profile
+			value = $gene_dragon_snout_profile$
+		}
+		set_variable = {
+			name = gene_dragon_chin_profile
+			value = $gene_dragon_chin_profile$
+		}
+		set_variable = {
+			name = gene_dragon_jaw_width
+			value = $gene_dragon_jaw_width$
+		}
+		set_variable = {
+			name = gene_dragon_upper_jaw_width
+			value = $gene_dragon_upper_jaw_width$
+		}
+		set_variable = {
+			name = gene_dragon_lower_jaw_width
+			value = $gene_dragon_lower_jaw_width$
+		}
+		set_variable = {
+			name = gene_dragon_lower_jaw_height
+			value = $gene_dragon_lower_jaw_height$
+		}
+		set_variable = {
+			name = gene_dragon_cheek_width
+			value = $gene_dragon_cheek_width$
+		}
+		set_variable = {
+			name = gene_dragon_head_roundness
+			value = $gene_dragon_head_roundness$
+		}
+		set_variable = {
+			name = gene_dragon_brow_width
+			value = $gene_dragon_brow_width$
+		}
+		set_variable = {
+			name = gene_dragon_outer_brow_height
+			value = $gene_dragon_outer_brow_height$
 		}
 		# Generate the dragons historical size Effect
 		set_local_variable = { name = count value = 0 }
@@ -2803,15 +2844,6 @@ agot_dragon_revival_effect = {
 						has_game_rule = dragons_anyone
 						agot_has_dragonblood_heritage = yes
 					}
-					NAND = {
-						has_game_rule = can_ai_cradle_dragon_eggs_no
-						NOR = {
-							any_close_family_member = {
-								is_ai = no
-							}
-							is_ai = no
-						}
-					}
 				}
 			}
 			set_variable = cradled_egg
@@ -2993,6 +3025,7 @@ agot_dead_dragon_effect = {
 		name = dead_dragons_list
 		target = this
 	}
+	agot_make_unpruneable = yes
 }
 
 # Template for easy use
@@ -3107,7 +3140,6 @@ agot_calculate_and_set_dragon_wild_status_effect = {
 			is_alive = yes
 			NOR = {
 				has_character_flag = in_dragonpit
-				has_character_flag = in_dragonpen
 				has_variable = travelling_from_pit
 			}
 		}

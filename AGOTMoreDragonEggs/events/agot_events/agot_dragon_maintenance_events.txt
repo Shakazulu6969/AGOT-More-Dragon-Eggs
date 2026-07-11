@@ -261,6 +261,17 @@ agot_dragon_maintenance.0100 = {
 						modifier = {
 							add = scope:dragon.taming_chance
 						}
+						modifier = {
+							add = 1000
+							scope:tamer = {
+								any_equipped_character_artifact = {
+									artifact_type = dragon_doll
+									has_variable = modelled_dragon
+									var:modelled_dragon = { save_temporary_scope_as = modelled_dragon }
+								}
+							}
+							scope:modelled_dragon ?= this
+						}
 					}
 					save_scope_as = dragon
 				}
@@ -362,6 +373,17 @@ agot_dragon_maintenance.0101 = {
 						modifier = {
 							add = scope:dragon.taming_chance
 						}
+						modifier = {
+							add = 1000
+							scope:tamer = {
+								any_equipped_character_artifact = {
+									artifact_type = dragon_doll
+									has_variable = modelled_dragon
+									var:modelled_dragon = { save_temporary_scope_as = modelled_dragon }
+								}
+							}
+							scope:modelled_dragon ?= this
+						}
 					}
 					save_scope_as = dragon
 				}
@@ -438,7 +460,6 @@ agot_dragon_maintenance.0200 = {
 	override_background = { reference = relaxing_room }
 	right_portrait = {
 		character = scope:child
-		#AGOT Added
 		trigger = {
 			scope:child = {
 				has_trait = dragon
@@ -453,10 +474,6 @@ agot_dragon_maintenance.0200 = {
 	#NAMING WIDGET
 	widgets = {
 		widget = {
-			#AGOT Modified
-			#is_shown = {
-			#	allow_naming_on_birth_of_child_trigger = { CHILD = scope:child }
-			#}
 			is_shown = {
 				OR = {
 					allow_naming_on_birth_of_child_trigger = { CHILD = scope:child }
@@ -582,7 +599,7 @@ agot_dragon_maintenance.0800 = {
 				has_variable = dragon_egg
 			}
 		}
-		trigger_event = agot_dragon_maintenance.0804
+		trigger_event = agot_dragon_maintenance.0804 # MDE Modified
 	}
 	option = { #Pits
 		name = agot_dragon_maintenance.0800.dragonpits
@@ -852,27 +869,26 @@ agot_dragon_maintenance.0802 = {
 		name = agot_dragon_maintenance.0801.a
 		trigger_event = agot_dragon_maintenance.0800
 		clear_variable_list = possible_dragon_eggs
-		remove_variable = dp_egg_button_open
+		remove_variable = mde_egg_button_open
 	}
 	option = {
 		name = global_events_settings.main_screen
 		trigger_event = global_events_settings.0001
 		clear_variable_list = possible_dragon_eggs
-		remove_variable = dp_egg_button_open
+		remove_variable = mde_egg_button_open
 
 	}
 	option = {
 		name = agot_dragon_maintenance.0804.a
 		trigger_event = agot_dragon_maintenance.0804
 		clear_variable_list = possible_dragon_eggs
-		remove_variable = dp_egg_button_open
+		remove_variable = mde_egg_button_open
 	}
-	
 	# Cool thanks
 	option = {
 		name = global_events_settings.dismiss
 		clear_variable_list = possible_dragon_eggs
-		remove_variable = dp_egg_button_open
+		remove_variable = mde_egg_button_open
 	}
 }
 # Show me the past riders
@@ -938,7 +954,7 @@ agot_dragon_maintenance.0803 = {
 	}
 }
 #Show me Eggs menu
-agot_dragon_maintenance.0804 = {
+agot_dragon_maintenance.0804 = { # MDE Modified
 	type = character_event
 	title = agot_dragon_maintenance.0804.t
 	desc = agot_dragon_maintenance.0804.desc
@@ -1080,7 +1096,7 @@ agot_dragon_maintenance.0806 = {
 }
 
 #Show me Dragonpits
-agot_dragon_maintenance.0807 = {
+agot_dragon_maintenance.0807 = { # MDE Modified
 	type = character_event
 	title = agot_dragon_maintenance.0807.t
 	desc = agot_dragon_maintenance.0807.desc
@@ -1139,6 +1155,55 @@ agot_dragon_maintenance.0807 = {
 	}
 }
 
+agot_dragon_maintenance.0808 = { # MDE Modified
+	type = character_event
+	window = agot_dragon_character_event
+	title = agot_dragon_maintenance.0808.t
+	desc = agot_dragon_maintenance.0808.desc
+
+	theme = dragon
+	override_background = { reference = agot_dragonpit }
+
+	widget = {
+		is_shown = {
+			is_ai = no
+		}
+		gui = "mde_character_selection_two_options_display_dragonblood"
+		container = "custom_widgets_container"
+	}
+
+	left_portrait = root
+	lower_left_portrait = { character = scope:dragon }
+
+	immediate = {
+		every_living_character = {
+			limit = {
+				agot_has_dragonblood_heritage = yes
+				NOT = { has_trait = dragon }
+			}
+			root = {
+				add_to_variable_list = {
+					name = possible_characters
+					target = prev
+				}
+				set_variable = { name = si_selected_character value = prev }
+			}
+		}
+	}
+
+	option = {
+		name = global_events_settings.main_screen
+		trigger_event = global_events_settings.0001
+		clear_variable_list = possible_characters
+	}
+	# Cool thanks
+	option = {
+		name = global_events_settings.dismiss
+		clear_variable_list = possible_characters
+	}
+}
+
+
 # Dragon Editor Event
 agot_dragon_maintenance.9999 = {
 	title = agot_dragon_maintenance.9999.t
@@ -1150,15 +1215,21 @@ agot_dragon_maintenance.9999 = {
 		container = "custom_widgets_container"
 	}
 	override_background = {
-		reference = agot_dragon_forest_clearing
+		reference = plains
 	}
-	immediate = {}
 	left_portrait = {
 		character = var:editing_dragon
 		animation = dragon_main
 		camera = camera_dragon_customizer
 		#Add this so dragon fits within event window
 		#outfit_tags = { linear_camera_zoom }
+	}
+	immediate = {
+		random_in_global_list = {
+			variable = gl_dragon_variable_storage
+			limit = { var:dragon_id ?= root.var:editing_dragon }
+			save_scope_as = story
+		}
 	}
 	option = {
 		name = agot_dragon_maintenance.9999.a

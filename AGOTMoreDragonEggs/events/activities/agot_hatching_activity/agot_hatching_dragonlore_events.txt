@@ -94,6 +94,31 @@ agot_dragon_hatching_dragonlore.0002 = {
 			}
 			save_scope_as = egg
 		}
+		if = { # MDE Modified
+			limit = {
+				has_global_variable = dragonstone_eggs_missing
+			}
+			random_list = {
+				1 = {
+					save_scope_value_as = {
+						name = spawn_missing_dragonstone_eggs
+						value = flag:yes
+					}
+				}
+				9 = {
+					save_scope_value_as = {
+						name = spawn_missing_dragonstone_eggs
+						value = flag:no
+					}
+				}
+			}
+		}
+		else = {
+			save_scope_value_as = {
+				name = spawn_missing_dragonstone_eggs
+				value = flag:no
+			}
+		}
 	}
 
 	trigger = {
@@ -128,7 +153,7 @@ agot_dragon_hatching_dragonlore.0002 = {
 
 			set_variable = agot_dragon_hatching_dragonlore_0002_triggered
 		}
-		if = {
+		if = { # MDE Modified
 			limit = {
 				has_game_rule = absolute_spawn
 				NAND = {
@@ -372,8 +397,8 @@ agot_dragon_hatching_dragonlore.0005 = {
 
 			set_variable = agot_dragon_hatching_dragonlore_0005_triggered
 		}
-
-		if = {
+		
+		if = { # MDE Modified
 			limit = {
 				has_game_rule = absolute_spawn
 				NOT = { has_global_variable = vhagar_egg_found }
@@ -555,7 +580,7 @@ agot_dragon_hatching_dragonlore.0007 = {
 			}
 		}
 
-		if = { 
+		if = { # MDE Modified
 			limit = {
 				has_game_rule = absolute_spawn
 				NOT = { has_global_variable = red_lake_egg_found }
@@ -610,17 +635,17 @@ agot_dragon_hatching_dragonlore.0007 = {
 							has_game_rule = very_likely_spawn
 						}
 						random_list = {
-							1 = {
+							86 = {
 								#No extra eggs
 							}
-							49 = {
+							9 = {
 								save_scope_value_as = {
 									name = egg_number
 									value = flag:two
 								}
 
 							}
-							48 = {
+							5 = {
 								save_scope_value_as = {
 									name = egg_number
 									value = flag:three
@@ -646,7 +671,7 @@ agot_dragon_hatching_dragonlore.0007 = {
 	}
 }
 
-agot_dragon_hatching_dragonlore.0008 = { #Original Red Lake/Silverwing
+agot_dragon_hatching_dragonlore.0008 = {
 	title = agot_dragon_hatching_dragonlore.0008.t
 	desc = {
 		desc = agot_dragon_hatching_dragonlore.0008.desc_intro

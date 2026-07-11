@@ -1,0 +1,254 @@
+﻿widget = {
+	allow_outside = yes
+	name = "event_window_button_manager"
+	size = { 800 430 }
+	vbox = {
+			allow_outside = yes
+			margin = { 0 -0 }
+
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				minimumsize = { 460 37 } # Size of the container of artifacts
+				blockoverride "scrollbox_content" {
+					vbox = {
+						spacing = 6
+						hbox = {
+							button_standard = {
+								size = { 245 68 }
+								using = tooltip_ws
+								layoutpolicy_vertical = expanding
+
+								enabled = "[GetScriptedGui( 'mde_show_dragonpit_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								down = "[GetScriptedGui( 'mde_show_dragonpit_button_menu_toggle' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetScriptedGui( 'mde_show_dragonpit_button_menu_toggle' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								background = {
+									using = Background_Area_Light
+									spriteborder = { 10 0 }
+									
+								}
+
+								flowcontainer = {
+									parentanchor = center|vcenter
+									icon = {
+										texture = "gfx/interface/icons/building_types/icon_building_dragonpit.dds"
+										size = { 30 30 }
+										modify_texture = {
+											name = "white_icon"
+											alpha = 1
+										}
+									}
+									text_single = {
+										fontsize = 16
+										name = "dragonpit_button"
+										text = "dragonpit_button_manager_text"
+										#using = Font_Size_Big
+										align = center
+									}
+									
+								}
+						
+
+
+			
+								tooltip_offset = { 0 0 }
+								tooltip_verticalbehavior = slide
+								tooltip_horizontalbehavior = mirror
+								tooltip = "NO_DRAGONPITS_TOOLTIP"
+								tooltip_visible = "[Not(GetScriptedGui( 'mde_show_dragonpit_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+								
+								expand = {}
+							}
+							spacer = {
+								size = { 6 6 }
+							}
+							button_standard = {
+								size = { 245 68 }
+								using = tooltip_ws
+								layoutpolicy_vertical = expanding
+
+								enabled = "[GetScriptedGui( 'mde_show_dragon_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								down = "[GetScriptedGui( 'mde_show_dragon_button_menu_toggle' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetScriptedGui( 'mde_show_dragon_button_menu_toggle' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								background = {
+									using = Background_Area_Light
+									spriteborder = { 10 0 }
+									
+								}
+
+								flowcontainer = {
+									parentanchor = center|vcenter
+									icon = {
+										texture = "gfx/interface/icons/traits/dragon_owned.dds"
+										size = { 30 30 }
+									}
+									text_single = {
+										fontsize = 16
+										name = "dragon_button"
+										text = "dragon_button_manager_text"
+										#using = Font_Size_Big
+										align = center
+									}
+								}
+						
+
+
+			
+								tooltip_offset = { 0 0 }
+								tooltip_verticalbehavior = slide
+								tooltip_horizontalbehavior = mirror
+								tooltip = "NO_DRAGONS_TOOLTIP"
+								tooltip_visible = "[Not(GetScriptedGui( 'mde_show_dragon_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+								
+								expand = {}
+							}
+							spacer = {
+								size = { 6 6 }
+							}
+							button_standard = {
+								size = { 245 68 }
+								using = tooltip_ws
+								layoutpolicy_vertical = expanding
+
+								enabled = "[GetScriptedGui( 'mde_show_egg_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								down = "[GetScriptedGui( 'mde_show_egg_button_menu_toggle' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetScriptedGui( 'mde_show_egg_button_menu_toggle' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								background = {
+									using = Background_Area_Light
+									spriteborder = { 10 0 }
+									
+								}
+
+								flowcontainer = {
+									parentanchor = center|vcenter
+									spacer = {
+										size = { 10 0 }
+									}
+									margin_widget = {
+										margin = { -33 -9 }
+										icon = {
+											texture = "gfx/interface/icons/artifact/dragon_egg_red.dds"
+											size = { 40 40 }
+											alpha = 1
+										}
+									}
+									
+									text_single = {
+										
+										fontsize = 16
+										name = "egg_button"
+										text = "egg_button_manager_text"
+										align = center|nobaseline
+									}
+									
+								}
+								tooltip_offset = { 0 0 }
+								tooltip_verticalbehavior = slide
+								tooltip_horizontalbehavior = mirror
+								tooltip = "NO_EGG_TOOLTIP"
+								tooltip_visible = "[Not(GetScriptedGui( 'mde_show_egg_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+
+								
+								expand = {}
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							button_standard = {
+								size = { 245 68 }
+								using = tooltip_ws
+								layoutpolicy_vertical = expanding
+
+								enabled = "[GetScriptedGui( 'mde_show_kingsguard_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								down = "[GetScriptedGui( 'mde_show_kingsguard_button_menu_toggle' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetScriptedGui( 'mde_show_kingsguard_button_menu_toggle' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								background = {
+									using = Background_Area_Light
+									spriteborder = { 10 0 }
+									
+								}
+
+								flowcontainer = {
+									parentanchor = center|vcenter
+									icon = {
+										texture = "gfx/interface/icons/government_types/kingsguard_government.dds"
+										size = { 30 30 }
+									}
+									text_single = {
+										fontsize = 16
+										name = "kingsguard_button"
+										text = "kingsguard_button_manager_text"
+										#using = Font_Size_Big
+										align = center
+									}
+									
+								}
+
+								tooltip_offset = { 0 0 }
+								tooltip_verticalbehavior = slide
+								tooltip_horizontalbehavior = mirror
+								tooltip = "NO_KINGSGUARD_TOOLTIP"
+								tooltip_visible = "[Not(GetScriptedGui( 'mde_show_kingsguard_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+								
+								expand = {}
+							}
+							spacer = {
+								size = { 6 6 }
+							}
+							button_standard = {
+								size = { 245 68 }
+								using = tooltip_ws
+								layoutpolicy_vertical = expanding
+
+								enabled = "[GetScriptedGui( 'mde_show_valyrian_steel_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								down = "[GetScriptedGui( 'mde_show_valyrian_steel_button_menu_toggle' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetScriptedGui( 'mde_show_valyrian_steel_button_menu_toggle' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+
+								background = {
+									using = Background_Area_Light
+									spriteborder = { 10 0 }
+									
+								}
+
+								flowcontainer = {
+									parentanchor = center|vcenter
+									icon = {
+										texture = "gfx/interface/icons/artifact/vs_longclaw_snow.dds"
+										size = { 30 30 }
+									}
+									text_single = {
+										fontsize = 16
+										name = "valyrian_steel_button"
+										text = "valyrian_steel_button_manager_text"
+										#using = Font_Size_Big
+										align = center
+									}
+									
+								}
+								
+								tooltip_offset = { 0 0 }
+								tooltip_verticalbehavior = slide
+								tooltip_horizontalbehavior = mirror
+								tooltip = "NO_VALYRIAN_STEEL_TOOLTIP"
+								tooltip_visible = "[Not(GetScriptedGui( 'mde_show_valyrian_steel_button_enabled' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+								
+								expand = {}
+							}
+							expand = {}
+						}
+					}
+
+					spacer = { size = { 0 20 } }
+				}
+			}
+		}
+}

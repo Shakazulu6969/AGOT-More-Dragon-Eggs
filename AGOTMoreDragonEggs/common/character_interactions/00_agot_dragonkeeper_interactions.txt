@@ -15,10 +15,8 @@
 			is_human = yes
 			OR = {
 				house ?= scope:actor.house
-				OR = {
-					is_child_of = scope:actor
-					is_grandchild_of = scope:actor
-				}
+				is_child_of = scope:actor
+				is_grandchild_of = scope:actor
 			}
 			age >= 5
 			NOT = {
@@ -160,9 +158,23 @@ agot_send_to_dragonpit = {
 		}
 	}
 	ai_will_do = {
+		# MDE Modified
 		base = 85
 		modifier = {
-			add = -85
+			add = -84
+			scope:recipient = {
+				# This modifier will only applied to non-tamed/bonded dragons..wild dragons.
+				NOT = {
+					any_relation = {
+						type = agot_dragon
+					}
+				}
+				has_trait = dragon_cannibal
+			}
+		}
+
+		modifier = {
+			add = -55
 			scope:recipient = {
 				# This modifier will only applied to non-tamed/bonded dragons..wild dragons.
 				NOT = {
@@ -174,9 +186,37 @@ agot_send_to_dragonpit = {
 					has_trait = dragon_aggressive
 					has_trait = dragon_defiant
 					has_trait = dragon_bloodthirsty
-					has_trait = dragon_cannibal
+				}
+			}
+		}
+
+		modifier = {
+			add = -35
+			scope:recipient = {
+				# This modifier will only applied to non-tamed/bonded dragons..wild dragons.
+				NOT = {
+					any_relation = {
+						type = agot_dragon
+					}
+				}
+				OR = {
 					dragon_size >= level_five_dragon_size
 					draconic_dread >= 80
+				}
+			}
+		}
+		modifier = {
+			add = -25
+			scope:recipient = {
+				# This modifier will only applied to non-tamed/bonded dragons..wild dragons.
+				NOT = {
+					any_relation = {
+						type = agot_dragon
+					}
+				}
+				OR = {
+					has_trait = dragon_skittish
+					has_trait = dragon_solitary
 				}
 			}
 		}
@@ -328,22 +368,11 @@ agot_grant_dragonpit_permission = {
 		base = 0
 		modifier = {
 			OR = {
-				AND = {
-					scope:actor = {
-						has_trait = ambitious
-					}
-					scope:recipient = {
-						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
-					}
-				}
-				AND = {
-					scope:actor = {
-						has_trait = trusting
-					}
-					scope:recipient = {
-						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
-					}
-				}
+				scope:actor = { has_trait = ambitious }
+				scope:actor = { has_trait = trusting }
+			}
+			scope:recipient = {
+				has_any_good_relationship_with_character_trigger = { CHARACTER = scope:actor }
 			}
 			add = 25
 		}
@@ -590,6 +619,7 @@ agot_ban_from_dragonpit = {
 		}
 		scope:recipient = {
 			is_human = yes
+			# MDE Modified
 			trigger_if = {
 				limit = {
 					scope:actor = { has_realm_law = dragonpit_ruler_law }
@@ -785,16 +815,11 @@ agot_send_egg_to_pit = {
 				limit = {
 					scope:actor = { is_ai = yes }
 				}
-				NOR = {
-					has_variable = cradled_egg
-					has_variable = selected_egg_for_hatching
+				has_none_of_variables = {
+					name = cradled_egg
+					name = selected_egg_for_hatching
+					name = dud_egg # MDE Modified
 				}
-			}
-			trigger_if = {
-				limit = {
-					agot_dragon_population_extinct = no
-				}
-				NOT = { has_variable = dud_egg }
 			}
 			NOT = { has_variable = agot_artifact_cannot_gift }
 		}
@@ -805,12 +830,9 @@ agot_send_egg_to_pit = {
 			is_human = yes
 			any_character_artifact = {
 				has_variable = dragon_egg
-				NOT = { has_variable = agot_artifact_cannot_gift }
-				trigger_if = {
-					limit = {
-						agot_dragon_population_extinct = no
-					}
-					NOT = { has_variable = dud_egg }
+				has_none_of_variables = {
+					name = agot_artifact_cannot_gift
+					name = dud_egg # MDE Modified
 				}
 			}
 			NOT = { this = scope:recipient }
@@ -870,8 +892,10 @@ agot_send_egg_to_pit = {
 						type = agot_dragon
 					}
 					any_character_artifact = {
-						has_variable = dragon_egg
-						has_variable = cradled_egg
+						has_all_variables = {
+							name = dragon_egg
+							name = cradled_egg
+						}
 					}
 					has_trait = dragonwidowed
 				}
@@ -882,19 +906,30 @@ agot_send_egg_to_pit = {
 		modifier = {
 			factor = 0
 			scope:actor = {
-				any_child = {
-					AND = {
-						agot_has_dragonblood_heritage = yes
-						any_relation = {
-							type = agot_dragon
-							count = 0
-						}
-						NOT = {
-							any_character_artifact = {
-								has_variable = dragon_egg
-								has_variable = cradled_egg
+				# MDE Modified
+				AND = {
+					any_child = {
+						AND = {
+							agot_has_dragonblood_heritage = yes
+							any_relation = {
+								type = agot_dragon
+								count = 0
+							}
+							NOT = {
+								any_character_artifact = {
+									has_all_variables = {
+										name = dragon_egg
+										name = cradled_egg
+									}
+								}
 							}
 						}
+					}
+					any_character_artifact = {
+						has_variable = dragon_egg
+						NOT = { has_variable =  cradled_egg }
+						NOT = { has_variable = pitted_egg }
+						count < 4
 					}
 				}
 			}
@@ -980,17 +1015,17 @@ agot_send_all_eggs_to_pit = {
 					scope:actor = {
 						any_courtier = {
 							OR = {
-								is_character_targaryen_16 = yes
-								is_character_targaryen_27 = yes
-								is_character_targaryen_33 = yes
-								is_character_targaryen_65 = yes
-								is_character_targaryen_78 = yes
-								is_character_targaryen_88 = yes
-								is_character_targaryen_122 = yes
-								is_character_targaryen_11 = yes
-								is_character_targaryen_12 = yes
-								is_character_blackfyre_1 = yes
-								is_character_brightflame_8 = yes
+								has_character_flag = is_Targaryen_16
+								has_character_flag = is_Targaryen_27
+								has_character_flag = is_Targaryen_33
+								has_character_flag = is_Targaryen_65
+								has_character_flag = is_Targaryen_78
+								has_character_flag = is_Targaryen_88
+								has_character_flag = is_Targaryen_122
+								has_character_flag = is_Targaryen_11
+								has_character_flag = is_Targaryen_12
+								has_character_flag = is_Blackfyre_1
+								has_character_flag = is_Brightflame_8
 							}
 						}
 					}
@@ -1024,8 +1059,10 @@ agot_retrieve_egg_from_pit = {
 
 	can_be_picked_artifact = {
 		scope:target = {
-			has_variable = dragon_egg
-			has_variable = pitted_egg
+			has_all_variables = {
+				name = dragon_egg
+				name = pitted_egg
+			}
 		}
 	}
 
@@ -1039,8 +1076,10 @@ agot_retrieve_egg_from_pit = {
 			has_court_position = head_dragonkeeper_court_position
 			is_courtier_of = scope:actor
 			any_character_artifact = {
-				has_variable = dragon_egg
-				has_variable = pitted_egg
+				has_all_variables = {
+					name = dragon_egg
+					name = pitted_egg
+				}
 			}
 		}
 	}
@@ -1068,8 +1107,10 @@ agot_retrieve_egg_from_pit = {
 						type = agot_dragon
 					}
 					any_character_artifact = {
-						has_variable = dragon_egg
-						has_variable = cradled_egg
+						has_all_variables = {
+							name = dragon_egg
+							name = cradled_egg
+						}
 					}
 					has_trait = dragonwidowed
 				}
@@ -1089,8 +1130,10 @@ agot_retrieve_egg_from_pit = {
 						}
 						NOT = {
 							any_character_artifact = {
-								has_variable = dragon_egg
-								has_variable = cradled_egg
+								has_all_variables = {
+									name = dragon_egg
+									name = cradled_egg
+								}
 							}
 						}
 					}
