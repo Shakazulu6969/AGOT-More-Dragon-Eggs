@@ -84,5 +84,19 @@
 
  mde_view_dragon_blood_value:0 "[Character.MakeScope.ScriptValue('dragonblood_percent')]% sang du dragon"
 
+show_dragon_portrait_decision:0 "Afficher le portrait du dragon"
+show_dragon_portrait_decision_tooltip:0 "Affichera le portrait du dragon."
+show_dragon_portrait_decision_desc:0 "Affiche le portrait de votre dragon dans le coin inférieur gauche de l’écran. (Remarque : les portraits n’apparaissent que lorsque le dragon atteint au moins la taille 3. Si vous ne les voyez pas, cela peut en être la raison.)"
+show_dragon_portrait_decision_confirm:0 "Afficher le portrait"
 
- #Domiciles
+hide_dragon_portrait_decision:0 "Masquer le portrait du dragon"
+hide_dragon_portrait_decision_tooltip:0 "Masquera le portrait du dragon."
+hide_dragon_portrait_decision_desc:0 "Masque le portrait de votre dragon dans le coin inférieur gauche de l’écran. (Remarque : les portraits n’apparaissent que lorsque le dragon atteint au moins la taille 3. Si vous ne les voyez pas, cela peut en être la raison.)"
+hide_dragon_portrait_decision_confirm:0 "Masquer le portrait"
+
+manage_buttons_decision:0 "Gérer les boutons"
+manage_buttons_decision_desc:0 "Ouvre le menu permettant de gérer la visibilité des boutons sur l’interface."
+manage_buttons_decision_tooltip:0 "Ouvrir le menu de gestion de la visibilité des boutons"
+manage_buttons_decision_confirm:0 "Ouvrir le menu"
+
+#Domiciles

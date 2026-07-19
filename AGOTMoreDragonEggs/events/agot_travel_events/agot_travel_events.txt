@@ -2066,7 +2066,7 @@ agot_travel_events.1001 = {
 	type = character_event
 	theme = travel
 	override_background = {
-		reference = ep2_hunt_foggy_forest
+		reference = agot_weirwood_event
 	}
 
 	right_portrait = {
@@ -2081,6 +2081,20 @@ agot_travel_events.1001 = {
 	option = {
 		name = agot_travel_events.1001.a
 		trigger_event = agot_travel_events.1002
+
+		if = {
+			limit = {
+				NOR = {
+					faith.religion = religion:the_pact_religion
+					faith = { has_doctrine = doctrine_pantheon_old_gods }
+					faith = { has_doctrine = doctrine_syncretism_the_pact }
+				}
+			}
+
+			stress_impact = {
+				zealous = medium_stress_impact_gain
+			}
+		}
 	}
 
 	option = {
@@ -2096,7 +2110,7 @@ agot_travel_events.1002 = {
 	type = character_event
 	theme = travel
 	override_background = {
-		reference = ep2_hunt_foggy_forest
+		reference = agot_weirwood_event
 	}
 
 	right_portrait = {
@@ -2114,10 +2128,40 @@ agot_travel_events.1002 = {
 			NOT = { religion = religion:the_pact_religion }
 		}
 		set_character_faith = faith:old_gods_wnw
+
+		if = {
+			limit = {
+				NOR = {
+					faith = { has_doctrine = doctrine_pantheon_old_gods }
+					faith = { has_doctrine = doctrine_syncretism_the_pact }
+				}
+			}
+
+			stress_impact = {
+				zealous = medium_stress_impact_gain
+			}
+		}
+		else = {
+			stress_impact = {
+				zealous = major_stress_impact_gain
+			}
+		}
 	}
 
 	option = {
 		name = agot_travel_events.1002.b
+		trigger = {
+			NOT = { religion = religion:the_pact_religion }
+		}
+
+		stress_impact = {
+			base = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+	}
+
+	option = {
+		name = agot_travel_events.1002.c
 		trigger = { religion = religion:the_pact_religion }
 		add_piety = medium_piety_gain
 	}

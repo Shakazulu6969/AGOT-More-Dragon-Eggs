@@ -344,7 +344,7 @@ mde_dragon_eggs_events.0006 = { #Vhagar Harrenhal Egg
 	}
 	
 	override_background = {
-		reference = agot_weirwood
+		reference = agot_weirwood_event
 	}
 
 	immediate = {
