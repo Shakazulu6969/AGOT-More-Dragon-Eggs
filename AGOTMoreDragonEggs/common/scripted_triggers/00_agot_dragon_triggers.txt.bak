@@ -15,28 +15,54 @@
 
 dragon_homed_separate_from_rider = {
 	$DRAGON$ = { save_temporary_scope_as = temp_dragon }
-	custom_description = {
-		text = dragon_homed_separate_from_rider
-		trigger_if = {
-			limit = {
-				exists = scope:temp_dragon.var:current_rider
-				exists = scope:temp_dragon.var:pitted_dragon_location
-				scope:temp_dragon.var:current_rider = { is_landed = yes }
+	trigger_if = {
+		limit = {
+			OR = {
+				scope:temp_dragon.var:current_rider ?= { is_landed = no }
+				scope:temp_dragon.var:current_rider ?= {
+					any_held_county = {
+						OR = {
+							any_county_province = {
+								has_holding_type = castle_holding
+								has_building_or_higher = generic_dragon_pit_01
+							}
+							any_county_province = {
+								OR = {
+									has_building_or_higher = dragonpit_01 # Historical Version
+									has_building = dragonpit_ruins_03 # Fully Restored Ruin Version
+									has_building = agot_dragonmont_01 # Dragonmont Version
+								}
+							}
+						}
+						count > 1
+					}
+				}
 			}
-			NOT = { scope:temp_dragon.var:pitted_dragon_location = scope:temp_dragon.var:current_rider.capital_county }
 		}
-		trigger_else_if = {
-			limit = {
-				exists = scope:temp_dragon.var:current_rider
-				exists = scope:temp_dragon.var:pitted_dragon_location
-				exists = scope:temp_dragon.var:current_rider.liege_or_court_owner
-				exists = scope:temp_dragon.var:current_rider.liege_or_court_owner.capital_county
+		custom_description = {
+			text = dragon_homed_separate_from_rider
+			trigger_if = {
+				limit = {
+					exists = scope:temp_dragon.var:pitted_dragon_location
+					scope:temp_dragon.var:current_rider = { is_landed = yes }
+				}
+				NOT = { scope:temp_dragon.var:pitted_dragon_location = scope:temp_dragon.var:current_rider.capital_county }
 			}
-			NOT = { scope:temp_dragon.var:pitted_dragon_location = scope:temp_dragon.var:current_rider.liege_or_court_owner.capital_county }
+			trigger_else_if = {
+				limit = {
+					exists = scope:temp_dragon.var:pitted_dragon_location
+					exists = scope:temp_dragon.var:current_rider.liege_or_court_owner
+					exists = scope:temp_dragon.var:current_rider.liege_or_court_owner.capital_county
+				}
+				NOT = { scope:temp_dragon.var:pitted_dragon_location = scope:temp_dragon.var:current_rider.liege_or_court_owner.capital_county }
+			}
+			trigger_else = {
+				always = no
+			}
 		}
-		trigger_else = {
-			always = no
-		}
+	}
+	trigger_else = {
+		always = no
 	}
 }
 
@@ -656,6 +682,7 @@ agot_unlanded_ai_tame_dragon_trigger = {
 	}
 }
 agot_unlanded_ai_bond_dragon_trigger = {
+	NOT = { government_has_flag = government_is_nw }
 	any_courtier_or_guest = {
 		is_landed = no
 		is_ai = yes

@@ -383,6 +383,18 @@ agot_become_the_dragon = {
 	}
 	if = {
 		limit = {
+			any_relation = {
+				type = lover
+				exists = this
+			}
+		}
+		every_relation = {
+			type = lover
+			remove_relation_lover = prev
+		}
+	}
+	if = {
+		limit = {
 			is_concubine = yes
 		}
 		this.concubinist = {
@@ -430,6 +442,7 @@ agot_become_the_dragon = {
 			remove_trait = squire
 		}
 	}
+	agot_wipe_all_patrons_effect = yes
 	if = {
 		limit = {
 			exists = house
@@ -3174,5 +3187,168 @@ agot_calculate_and_set_dragon_wild_status_effect = {
 		}
 		# Becomes wild and leaves
 		agot_dragon_flees_province = yes
+	}
+}
+
+
+# This is only to be used in the accursed movement block manager in agot_story_cycle_dragon, within the story_owner scope
+agot_move_dragon_to_bondee_or_rider_effect = {
+	if = {
+		limit = { # Dragon has somehow left rider court
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = { is_alive = yes is_ruler = yes }
+			NOT = { court_owner = $CURRENT_RIDER_OR_BONDEE$ }
+		}
+		set_employer = $CURRENT_RIDER_OR_BONDEE$
+		if = {
+			limit = { NOT = { has_character_flag = dragon_put_in_different_pit } }
+			return_to_court = yes
+			# If the dragon's owner is landed and they're not in their court, free them from the pit and send them to their owner
+			if = {
+				limit = {
+					has_character_flag = in_dragonpit
+				}
+				save_scope_as = i_am_a_dragon_in_pit
+				agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+			}
+		}
+	}
+	else_if = { # If the rider does have a dragonpit in their new capital, remove the dragon from their pit and bring them to the rider's capital's dragonpit
+		limit = {
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = yes
+				is_ai = yes # MDE Modified
+				capital_county = {
+					agot_title_is_an_active_dragonpit = yes
+				}
+			}
+			court_owner = $CURRENT_RIDER_OR_BONDEE$
+			has_character_flag = in_dragonpit
+			NOT = { var:pitted_dragon_location = $CURRENT_RIDER_OR_BONDEE$.capital_county }
+			NOT = { has_character_flag = dragon_put_in_different_pit }
+		}
+		save_scope_as = i_am_a_dragon_in_pit
+		agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+		agot_send_to_dragonpit_no_event = {
+			DRAGON = scope:i_am_a_dragon_in_pit
+			DRAGONPIT_COUNTY = $CURRENT_RIDER_OR_BONDEE$.capital_county
+		}
+		$CURRENT_RIDER_OR_BONDEE$ = {
+			capital_county = {
+				save_scope_as = capital
+			}
+			send_interface_toast = {
+				title = agot_dragon_pit_moved_to_capital_pit.t
+				custom_tooltip = agot_dragon_pit_moved_to_capital_pit.tt
+				left_icon = scope:i_am_a_dragon_in_pit
+			}
+		}
+	}
+	else_if = { # If the rider does NOT have a dragonpit, remove the dragon from their pit (which is NOT held by their rider) and bring them to the rider's new court location
+		limit = {
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = yes
+				capital_county = {
+					agot_title_is_an_active_dragonpit = no
+				}
+			}
+			court_owner = $CURRENT_RIDER_OR_BONDEE$
+			has_character_flag = in_dragonpit
+			NOT = {
+				var:pitted_dragon_location.holder = $CURRENT_RIDER_OR_BONDEE$
+			}
+			NOT = { var:pitted_dragon_location = $CURRENT_RIDER_OR_BONDEE$.capital_county }
+		}
+		save_scope_as = i_am_a_dragon_in_pit
+		agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+	}
+	else_if = { # Sometimes when freed from the pit they will stick to that location instead of returning to their ruler-rider
+		limit = {
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = yes
+			}
+			court_owner = $CURRENT_RIDER_OR_BONDEE$
+			NOR = {
+				location = $CURRENT_RIDER_OR_BONDEE$.location
+				has_character_flag = in_dragonpit
+			}
+		}
+		set_location = $CURRENT_RIDER_OR_BONDEE$.location
+	}
+	else_if = {
+		limit = { # Dragon is wandering
+			NOT = { exists = court_owner }
+		}
+		if = { # If rider is in court, make dragon join court
+			limit = {
+				exists = $CURRENT_RIDER_OR_BONDEE$
+				exists = $CURRENT_RIDER_OR_BONDEE$.court_owner
+				$CURRENT_RIDER_OR_BONDEE$ = { # Rider is courtier
+					is_alive = yes
+					is_courtier_of = court_owner
+				}
+			}
+			set_employer = $CURRENT_RIDER_OR_BONDEE$.court_owner
+			return_to_court = yes
+		}
+		else_if = {
+			limit = {
+				exists = $CURRENT_RIDER_OR_BONDEE$
+				exists = $CURRENT_RIDER_OR_BONDEE$.court_owner
+				$CURRENT_RIDER_OR_BONDEE$ = { # Rider is visiting court
+					NOT = { is_courtier_of = court_owner }
+					is_alive = yes
+				}
+			}
+			$CURRENT_RIDER_OR_BONDEE$.court_owner = {
+				add_visiting_courtier = story_owner
+			}
+		}
+		# Else dragon and rider are both wandering and can continue till rider joins a court
+	}
+	else_if = {
+		limit = { # Rider is wandering
+			exists = court_owner
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+			}
+			NOT = { exists = $CURRENT_RIDER_OR_BONDEE$.court_owner }
+		}
+		move_to_pool = yes
+		# If the dragonrider is wandering, free the dragon from the pit
+		if = {
+			limit = {
+				has_character_flag = in_dragonpit
+			}
+			save_scope_as = i_am_a_dragon_in_pit
+			agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+		}
+	}
+	else_if = {
+		limit = { # Dragon has left mutual court
+			exists = $CURRENT_RIDER_OR_BONDEE$
+			$CURRENT_RIDER_OR_BONDEE$ = {
+				is_alive = yes
+				is_ruler = no
+			}
+			NOT = { court_owner = $CURRENT_RIDER_OR_BONDEE$.court_owner }
+		}
+		set_employer = $CURRENT_RIDER_OR_BONDEE$.court_owner
+		return_to_court = yes
+		# If the dragonrider is NOT a ruler, and the dragon is NOT in the same court but IS pitted, release the dragon from the pit and move them to the rider's court
+		if = {
+			limit = {
+				has_character_flag = in_dragonpit
+			}
+			save_scope_as = i_am_a_dragon_in_pit
+			agot_remove_from_dragonpit_skip_county_effects = { DRAGON = scope:i_am_a_dragon_in_pit }
+		}
 	}
 }

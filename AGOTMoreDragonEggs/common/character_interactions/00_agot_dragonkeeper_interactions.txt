@@ -1026,6 +1026,7 @@ agot_send_all_eggs_to_pit = {
 								has_character_flag = is_Targaryen_12
 								has_character_flag = is_Blackfyre_1
 								has_character_flag = is_Brightflame_8
+								has_first_name = Aegon
 							}
 						}
 					}

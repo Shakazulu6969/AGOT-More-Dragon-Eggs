@@ -18590,7 +18590,7 @@ agot_spawn_viserion_effect = {  # (History id = dragon_viserion)
 		dynasty = none
 		trait = dragon
 		trait = dragon_destined
-		trait = dragon_physique_good_2
+		trait = dragon_majestic
 
 		random_traits = no
 		save_scope_as = dragon

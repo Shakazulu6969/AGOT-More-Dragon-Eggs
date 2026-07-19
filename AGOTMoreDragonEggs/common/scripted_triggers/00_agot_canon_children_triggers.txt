@@ -499,6 +499,7 @@ agot_canon_children_child_pregnancy_trigger = {
 		BIRTH_YEAR_MIN = $BIRTH_YEAR_MIN$
 	}
 	is_adult = yes
+	age >= 16
 	is_alive = yes
 	is_pregnant = no
 	can_have_children = yes
@@ -506,6 +507,7 @@ agot_canon_children_child_pregnancy_trigger = {
 
 	scope:canon_father = {
 		is_adult = yes
+		age >= 16
 		can_have_children = yes
 		is_imprisoned = no
 		# No booty calls at the wall

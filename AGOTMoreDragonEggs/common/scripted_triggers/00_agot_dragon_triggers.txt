@@ -13,29 +13,38 @@
 	}
 }
 
+has_more_than_one_dragonpit = {
+	any_held_county = {
+		OR = {
+			any_county_province = {
+				has_holding_type = castle_holding
+				has_building_or_higher = generic_dragon_pit_01
+			}
+			any_county_province = {
+				OR = {
+					has_building_or_higher = dragonpit_01 # Historical Version
+					has_building = dragonpit_ruins_03 # Fully Restored Ruin Version
+					has_building = agot_dragonmont_01 # Dragonmont Version
+				}
+			}
+		}
+		count > 1
+	}
+}
+
 dragon_homed_separate_from_rider = {
 	$DRAGON$ = { save_temporary_scope_as = temp_dragon }
 	trigger_if = {
 		limit = {
 			OR = {
-				scope:temp_dragon.var:current_rider ?= { is_landed = no }
-				scope:temp_dragon.var:current_rider ?= {
-					any_held_county = {
-						OR = {
-							any_county_province = {
-								has_holding_type = castle_holding
-								has_building_or_higher = generic_dragon_pit_01
-							}
-							any_county_province = {
-								OR = {
-									has_building_or_higher = dragonpit_01 # Historical Version
-									has_building = dragonpit_ruins_03 # Fully Restored Ruin Version
-									has_building = agot_dragonmont_01 # Dragonmont Version
-								}
-							}
-						}
-						count > 1
+				AND = {
+					scope:temp_dragon.var:current_rider ?= { is_landed = no }
+					scope:temp_dragon.var:current_rider.liege = {
+						has_more_than_one_dragonpit = yes
 					}
+				}
+				scope:temp_dragon.var:current_rider ?= {
+					has_more_than_one_dragonpit = yes
 				}
 			}
 		}
@@ -494,28 +503,19 @@ agot_is_dragonblood_character = {
 }
 
 agot_has_dragonblood_heritage = {
-	NOT = {
-		has_character_flag = dragon_by_horn
-	}
 	OR = {
-		OR = {
-			has_trait = dragonrider
-			has_trait = dragonless_dragonrider
-			has_trait = dragonwidowed
-			has_character_flag = historical_dragonseed
-			any_relation = { type = agot_dragon }
-			has_character_flag = dragonseed_potential_low
-			has_character_flag = dragonseed_potential_medium
-			AND = {
-				real_father.dynasty ?= dynasty
-				house ?= { has_house_modifier = dragonrider_house_modifier }
-			}
-			AND = {
-				real_mother.dynasty ?= dynasty
-				house ?= { has_house_modifier = dragonrider_house_modifier }
-			}
+		agot_is_dragonblood_character = yes
+		has_character_flag = dragonseed_potential_low
+		has_character_flag = dragonseed_potential_medium
+		AND = {
+			real_father.dynasty ?= dynasty
+			house ?= { has_house_modifier = dragonrider_house_modifier }
 		}
-		real_father ?= { #
+		AND = {
+			real_mother.dynasty ?= dynasty
+			house ?= { has_house_modifier = dragonrider_house_modifier }
+		}
+		real_father ?= {
 			agot_is_dragonblood_character = yes #1 gen
 		}
 		real_father.real_mother ?= {
@@ -1166,6 +1166,8 @@ agot_dragonrider_opponent_selection_trigger = {
 	scope:agot_dragonrider = { NOT = { any_liege_or_above = { this = scope:target_dragonrider } } }
 	NOT = { any_liege_or_above = { is_allied_in_war = scope:agot_dragonrider } }
 	scope:agot_dragonrider = { NOT = { any_liege_or_above = { is_allied_in_war = scope:target_dragonrider } } }
+	NOT = { is_allied_in_war = scope:agot_dragonrider }
+	scope:agot_dragonrider = { NOT = { is_allied_in_war = scope:target_dragonrider } }
 }
 
 agot_dragon_possible_riders_trigger = {
@@ -1371,4 +1373,28 @@ agot_dragon_has_scorpions_major_trigger = {
 	exists = location
 	exists = location.county
 	location.county.culture ?= { has_innovation = innovation_agot_anti_dragon_fighting }
+}
+
+# This is only to be used in the accursed movement block manager in agot_story_cycle_dragon, within the story_owner scope
+agot_tamed_or_bonded_dragon_is_away_from_rider = {
+	OR = {
+		AND = { # I am in a location that is not the same as my rider
+			exists = $CURRENT_RIDER_OR_BONDEE$.location
+			OR = {
+				NOT = { location = $CURRENT_RIDER_OR_BONDEE$.location }
+				AND = {
+					has_character_flag = in_dragonpit
+					NOT = { var:pitted_dragon_location = $CURRENT_RIDER_OR_BONDEE$.location.county }
+				}
+			}
+		}
+		AND = { # I am wandering and my rider is not
+			NOT = { exists = court_owner }
+			exists = $CURRENT_RIDER_OR_BONDEE$.court_owner
+		}
+		AND = { # My rider is wandering and I am not
+			NOT = { exists = $CURRENT_RIDER_OR_BONDEE$.court_owner }
+			exists = court_owner
+		}
+	}
 }
